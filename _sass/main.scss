@@ -239,3 +239,7 @@ mark,.hl{background:linear-gradient(transparent 55%,var(--mark) 55%);color:inher
 @media (max-width:900px){.hero__in{grid-template-columns:1fr;gap:36px}.author{grid-template-columns:1fr}}
 @media (max-width:760px){.tiles{grid-template-columns:1fr}.hero{padding-top:40px}.author{padding:26px 22px}}
 @media (prefers-reduced-motion:reduce){.term .cur{animation:none}}
+
+.tile__cover{position:relative;display:flex;flex-direction:column;justify-content:flex-end;padding:18px 22px;background:linear-gradient(135deg,#0E161D 0%,#12303A 100%)}
+.tile__path{position:absolute;top:14px;left:22px;font:.8rem var(--mono);color:#6C8594}
+.tile__ph{display:block;height:auto;font:650 1.7rem var(--head);color:#E4EEF2;letter-spacing:-.01em}
