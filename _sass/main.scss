@@ -327,3 +327,4 @@ body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 }
 @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.tile,.tile:hover{transition:none;transform:none}}
+.term__body{max-height:420px;scrollbar-width:thin;scrollbar-color:#2A3A46 transparent}
