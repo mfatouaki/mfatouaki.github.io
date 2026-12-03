@@ -622,3 +622,50 @@ body {
   .post-card { padding: 1.25rem; }
   .post-container { padding: 2rem 1rem 4rem; }
 }
+
+/* ============================================================
+   DARK MODE
+   ============================================================ */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg:          #0d1117;
+    --bg-card:     #161b22;
+    --text:        #e6edf3;
+    --text-muted:  #8b949e;
+    --text-light:  #6e7681;
+    --border:      #30363d;
+    --border-light:#21262d;
+    --blue-light:  rgba(15,108,189,.15);
+    --shadow-sm:   0 1px 3px rgba(0,0,0,.3), 0 1px 2px rgba(0,0,0,.2);
+    --shadow:      0 4px 16px rgba(0,0,0,.4), 0 1px 4px rgba(0,0,0,.2);
+    --shadow-lg:   0 12px 32px rgba(0,0,0,.5), 0 4px 8px rgba(0,0,0,.3);
+  }
+
+  .site-header {
+    background: rgba(13,17,23,0.92);
+  }
+
+  .hero::after {
+    background: var(--bg);
+  }
+
+  .post-body {
+    code:not(pre code) {
+      background: #1e2a3a;
+      color: #f472b6;
+      border-color: #2d3f52;
+    }
+
+    tbody tr:nth-child(even) { background: #0d1117; }
+    tbody tr:hover            { background: rgba(15,108,189,.1); }
+
+    blockquote {
+      background: rgba(15,108,189,.1);
+    }
+  }
+
+  .about-body .tag {
+    background: rgba(15,108,189,.15);
+    border-color: rgba(15,108,189,.25);
+  }
+}
