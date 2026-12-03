@@ -1,11 +1,10 @@
-<footer class="site-footer">
-  <div class="container">
-    <div class="footer-inner">
-      <span>© {{ 'now' | date: "%Y" }} Mehdi Fatouaki</span>
-      <div class="footer-links">
-        <a href="https://www.linkedin.com/in/mfatouaki" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
-      </div>
-    </div>
+<footer class="foot">
+  <div class="wrap foot__in">
+    <p>&copy; {{ 'now' | date: "%Y" }} {{ site.author.name }}</p>
+    <ul class="foot__links">
+      <li><a href="https://github.com/mfatouaki" rel="noopener">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/mfatouaki" rel="noopener">LinkedIn</a></li>
+      <li><a href="{{ '/feed.xml' | relative_url }}">RSS</a></li>
+    </ul>
   </div>
 </footer>

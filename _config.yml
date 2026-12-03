@@ -1,10 +1,10 @@
 title: Mehdi Fatouaki
-description: "Modern Workplace · Intune · Entra ID · M365 Security · SCCM"
+description: "Intune · Entra ID · Microsoft Purview · SCCM · Defender. Real-world guides and scripts for Modern Workplace and M365 security."
 url: "https://mfatouaki.github.io"
 baseurl: ""
 author:
   name: Mehdi Fatouaki
-  bio: "Modern Workplace consultant — Intune, Entra ID, M365 Security. I write about real-world deployments, things I had to figure out myself."
+  bio: "Real-world guides on Intune, Entra ID, M365 security and endpoint management. Things I had to figure out myself."
 
 # Build
 markdown: kramdown
@@ -13,7 +13,7 @@ permalink: /posts/:slug/
 
 # Plugins (supported by GitHub Pages)
 plugins:
-  - jekyll-seo-tag
+  - jekyll-feed
   - jekyll-sitemap
 
 # Defaults
@@ -24,10 +24,6 @@ defaults:
     values:
       layout: "post"
       author: "Mehdi Fatouaki"
-
-# Pagination
-paginate: 10
-paginate_path: "/page/:num/"
 
 # Exclude
 exclude:
