@@ -2,11 +2,8 @@
 layout: post
 title: "Microsoft Purview Information Protection — Complete Deployment Guide"
 date: 2024-12-02
-lang: en
 category: Security
 excerpt_text: "A complete guide to deploying Microsoft Purview Information Protection: sensitivity labels, DLP, eDiscovery, and a 5-phase deployment plan."
-lang_other_url: /posts/microsoft-purview-information-protection-guide-deploiement-complet/
-lang_other_label: Français
 slug: microsoft-purview-information-protection-complete-deployment-guide
 ---
 

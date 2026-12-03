@@ -1,30 +1,22 @@
 ---
 layout: default
 ---
-<div class="post-header">
-  <div class="container">
-    <span class="post-category">{{ page.category | default: "Security" }}</span>
-    <h1>{{ page.title }}</h1>
-    <div class="post-meta">
-      <span class="post-date">{{ page.date | date: "%B %d, %Y" }}</span>
-      <span class="post-lang">{{ page.lang | upcase | default: "EN" }}</span>
-    </div>
-    {% if page.excerpt_text %}
-    <p class="post-excerpt-lead">{{ page.excerpt_text }}</p>
-    {% endif %}
-    {% if page.lang_other_url %}
-    <div class="lang-switch">
-      Read in:
-      <a href="{{ page.lang_other_url }}" {% unless page.lang == page.lang_other %}class="active"{% endunless %}>
-        {{ page.lang_other_label | default: "English" }}
-      </a>
-    </div>
-    {% endif %}
-  </div>
-</div>
 
-<div class="container">
-  <article class="post-body">
+<article class="post-container">
+  <header class="post-header">
+    <div class="post-header-meta">
+      {% if page.category %}
+      <span class="post-category">{{ page.category }}</span>
+      {% endif %}
+      <span class="post-date">{{ page.date | date: "%B %d, %Y" }}</span>
+    </div>
+    <h1 class="post-title">{{ page.title }}</h1>
+    {% if page.excerpt_text %}
+    <p class="post-lead">{{ page.excerpt_text }}</p>
+    {% endif %}
+  </header>
+
+  <div class="post-body">
     {{ content }}
-  </article>
-</div>
+  </div>
+</article>
