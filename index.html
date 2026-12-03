@@ -21,9 +21,10 @@ title: Home
         <a class="btn btn--ghost" href="https://github.com/mfatouaki" rel="noopener">GitHub</a>
       </div>
     </div>
-    <div class="term" aria-hidden="true">
+    <div class="term" id="term" role="group" aria-label="Interactive terminal. Type help for commands.">
       <div class="term__bar"><i></i><i></i><i></i><span>PowerShell</span></div>
-<pre><span class="c">PS C:\&gt;</span> Get-Article | Group Topic
+<div class="term__body" id="term-body">
+<pre id="term-boot"><span class="c">PS C:\&gt;</span> Get-Article | Group Topic
 <span class="d">Count Name</span>
 <span class="d">----- ----</span>
 {%- for c in cats %}{% assign n = 0 %}{% for p in posts %}{% if p.category == c %}{% assign n = n | plus: 1 %}{% endif %}{% endfor %}{% assign pad = '     ' | append: n %}
@@ -31,9 +32,11 @@ title: Home
 {%- endfor %}
 
 <span class="c">PS C:\&gt;</span> Get-Article -Topic Intune | Select -First 1
-{% assign it = posts | where: "category", "Intune" | first %}<span class="d">{{ it.title }}</span>
-
-<span class="c">PS C:\&gt;</span> <span class="cur"></span></pre>
+{% assign it = posts | where: "category", "Intune" | first %}<span class="d">{{ it.title }}</span></pre>
+<div id="term-out"></div>
+<form class="term__line" id="term-form" autocomplete="off" hidden><label for="term-input" class="c">PS C:\&gt;</label><input id="term-input" type="text" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Type a command"></form>
+</div>
+<div class="term__chips" id="term-chips" hidden><span>Try:</span><button type="button" data-cmd="help">help</button><button type="button" data-cmd="ls">ls</button><button type="button" data-cmd="whoami">whoami</button><button type="button" data-cmd="certs">certs</button></div>
     </div>
   </div>
 </section>
@@ -74,3 +77,6 @@ title: Home
     </ul>
   </div>
 </section>
+
+<script type="application/json" id="term-data">[{% for p in posts %}{"t":{{ p.title | jsonify }},"u":{{ p.url | relative_url | jsonify }},"c":{{ p.category | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}]</script>
+<script src="{{ '/assets/js/terminal.js' | relative_url }}" defer></script>
