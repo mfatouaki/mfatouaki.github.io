@@ -26,7 +26,7 @@
     $$('pre', body).forEach(function (pre) {
       var host = pre.closest('.highlighter-rouge') || pre;
       var cls = (host.className.match(/language-([\w-]+)/) || [])[1] || 'code';
-      var label = { powershell: 'PowerShell', ps1: 'PowerShell', bash: 'Shell', sh: 'Shell', json: 'JSON', xml: 'XML', sql: 'SQL', kql: 'KQL', plaintext: 'Text', text: 'Text', code: 'Code', yaml: 'YAML', batch: 'Batch', python: 'Python' }[cls.toLowerCase()] || cls;
+      var label = { powershell: 'PowerShell', ps1: 'PowerShell', bash: 'Shell', sh: 'Shell', json: 'JSON', xml: 'XML', sql: 'SQL', kql: 'KQL', plaintext: 'Text', text: 'Text', code: 'Code', yaml: 'YAML', batch: 'Batch', bat: 'Command Prompt', cmd: 'Command Prompt', python: 'Python' }[cls.toLowerCase()] || cls;
       var box = document.createElement('div'); box.className = 'codebox';
       var bar = document.createElement('div'); bar.className = 'codebox__bar';
       var name = document.createElement('span'); name.textContent = label;
