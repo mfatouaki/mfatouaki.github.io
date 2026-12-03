@@ -1,22 +1,32 @@
 ---
 layout: default
 ---
-
-<article class="post-container">
-  <header class="post-header">
-    <div class="post-header-meta">
-      {% if page.category %}
-      <span class="post-category">{{ page.category }}</span>
-      {% endif %}
-      <span class="post-date">{{ page.date | date: "%B %d, %Y" }}</span>
+{% include post-stats.html html=content %}
+<article class="wrap post">
+  <header class="post__head">
+    <a class="crumb" href="{{ '/' | relative_url }}">{{ page.category }}</a>
+    <h1 class="post__title">{{ page.title }}</h1>
+    {% if page.excerpt_text %}<p class="post-lead">{{ page.excerpt_text }}</p>{% endif %}
+    <div class="post__meta">
+      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>
+      <span>{{ reading }} min read</span>
+      {% if scripts > 0 %}<span>{{ scripts }} script{% if scripts > 1 %}s{% endif %}</span>{% endif %}
+      {% if shots > 0 %}<span>{{ shots }} screenshot{% if shots > 1 %}s{% endif %}</span>{% endif %}
     </div>
-    <h1 class="post-title">{{ page.title }}</h1>
-    {% if page.excerpt_text %}
-    <p class="post-lead">{{ page.excerpt_text }}</p>
-    {% endif %}
   </header>
 
-  <div class="post-body">
-    {{ content }}
+  <div class="post__layout">
+    <div class="post-body" id="post-body">
+      {{ content }}
+    </div>
+    <nav class="toc" id="toc" aria-label="On this page" hidden>
+      <h2>On this page</h2>
+      <ol id="toc-list"></ol>
+    </nav>
   </div>
+
+  <nav class="pager" aria-label="More articles">
+    {% if page.previous %}<a class="prev" href="{{ page.previous.url | relative_url }}"><small>Newer</small><strong>{{ page.previous.title }}</strong></a>{% else %}<span></span>{% endif %}
+    {% if page.next %}<a class="next" href="{{ page.next.url | relative_url }}"><small>Older</small><strong>{{ page.next.title }}</strong></a>{% else %}<span></span>{% endif %}
+  </nav>
 </article>

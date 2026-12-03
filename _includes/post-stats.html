@@ -1,0 +1,11 @@
+{%- assign _html = include.html -%}
+{%- assign scripts = _html | split: '<pre' | size | minus: 1 -%}
+{%- assign shots = _html | split: '<img' | size | minus: 1 -%}
+{%- assign _segs = _html | split: '</pre>' -%}
+{%- assign _words = 0 -%}
+{%- for s in _segs -%}
+  {%- assign _prose = s | split: '<pre' | first | strip_html | number_of_words -%}
+  {%- assign _words = _words | plus: _prose -%}
+{%- endfor -%}
+{%- assign reading = _words | divided_by: 200.0 | ceil -%}
+{%- if reading < 1 -%}{%- assign reading = 1 -%}{%- endif -%}
