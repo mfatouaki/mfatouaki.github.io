@@ -32,6 +32,9 @@ For each managed Windows device:
 - Power BI Desktop (for visualization)
 - Internet access from the script machine (to download the patch list)
 
+![Screenshot — Prerequisites](https://mfatouaki.wordpress.com/wp-content/uploads/2024/10/image-16.png)
+
+
 ---
 
 ## The Script
@@ -145,6 +148,13 @@ Write-Host "`nSummary:"
 $summary | ForEach-Object { Write-Host "  $($_.Name): $($_.Count)" }
 ```
 
+![Screenshot — The Script](https://mfatouaki.wordpress.com/wp-content/uploads/2024/10/image-11.png)
+
+![Screenshot — The Script](https://mfatouaki.wordpress.com/wp-content/uploads/2024/10/image-12.png)
+
+![Screenshot — The Script](https://mfatouaki.wordpress.com/wp-content/uploads/2024/10/image-13.png)
+
+
 ---
 
 ## Power BI Template
@@ -157,6 +167,11 @@ A Power BI template (.pbit) is available on GitHub — it connects directly to t
 - **Trend over time** — if you run the script weekly and keep the exports, PBI stacks the history
 
 **GitHub:** [IntuneUpdateReport PBI Template](https://github.com/mfatouaki/intune-update-report) *(update with your actual repo link)*
+
+![Screenshot — Power BI Template](https://mfatouaki.wordpress.com/wp-content/uploads/2024/10/image-14.png)
+
+![Screenshot — Power BI Template](https://mfatouaki.wordpress.com/wp-content/uploads/2024/10/image-15.png)
+
 
 ---
 

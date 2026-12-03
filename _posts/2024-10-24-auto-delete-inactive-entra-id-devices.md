@@ -47,6 +47,9 @@ Note your:
 - **Application (client) ID**
 - **Client secret**
 
+![Screenshot — Step 1 — Create the App Registration](https://mfatouaki.wordpress.com/wp-content/uploads/2024/10/image-7.png)
+
+
 ---
 
 ## Step 2 — Store Credentials Securely
