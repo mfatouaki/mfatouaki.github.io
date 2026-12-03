@@ -1,12 +1,13 @@
 ---
 layout: default
-title: "Modern Workplace Blog"
+title: Modern Workplace Blog — Mehdi Fatouaki
 ---
 
 <section class="hero">
-  <div class="container">
+  <div class="hero-inner">
+    <p class="hero-eyebrow">Technical Blog</p>
     <h1>Modern Workplace &amp; M365 Security</h1>
-    <p>Real-world guides on Intune, Entra ID, Microsoft Purview, SCCM, and endpoint management. Things I had to figure out myself.</p>
+    <p class="hero-sub">Real-world guides on Intune, Entra ID, Microsoft Purview, SCCM, and endpoint management. Things I had to figure out myself.</p>
     <div class="hero-tags">
       <span class="hero-tag">Intune</span>
       <span class="hero-tag">Entra ID</span>
@@ -18,28 +19,24 @@ title: "Modern Workplace Blog"
   </div>
 </section>
 
-<section class="posts-section">
-  <div class="container">
-    <div class="section-title">Articles</div>
-
-    {% assign posts_sorted = site.posts | sort: 'date' | reverse %}
-    {% for post in posts_sorted %}
-    <article class="post-card">
-      <div class="post-meta">
-        <span class="post-category">{{ post.category | default: "Security" }}</span>
+<div class="posts-section">
+  <p class="section-label">Articles</p>
+  <div class="post-list">
+    {% assign sorted_posts = site.posts | sort: 'date' | reverse %}
+    {% for post in sorted_posts %}
+    <a class="post-card" href="{{ post.url | relative_url }}">
+      <div class="post-card-meta">
+        {% if post.category %}
+        <span class="post-category">{{ post.category }}</span>
+        {% endif %}
         <span class="post-date">{{ post.date | date: "%b %d, %Y" }}</span>
-        <span class="post-lang">{{ post.lang | upcase | default: "EN" }}</span>
       </div>
-      <h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
+      <h2>{{ post.title }}</h2>
       {% if post.excerpt_text %}
-      <p class="post-excerpt">{{ post.excerpt_text }}</p>
+      <p>{{ post.excerpt_text }}</p>
       {% endif %}
-      <a href="{{ post.url | relative_url }}" class="read-more">Read more →</a>
-    </article>
+      <span class="post-read-more">Read more</span>
+    </a>
     {% endfor %}
-
-    {% if site.posts.size == 0 %}
-    <p style="color: var(--text-muted); text-align: center; padding: 40px 0;">Articles coming soon.</p>
-    {% endif %}
   </div>
-</section>
+</div>
