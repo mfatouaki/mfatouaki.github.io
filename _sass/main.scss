@@ -271,3 +271,11 @@ mark,.hl{background:linear-gradient(transparent 55%,var(--mark) 55%);color:inher
 .term__chips button:hover{border-color:#6FD8D3;color:#6FD8D3}
 .term__body{overflow-x:hidden;scrollbar-width:thin;scrollbar-color:#33434F transparent}
 #term-out a{white-space:pre-wrap;overflow-wrap:anywhere}
+
+/* Progress + anchors */
+.progress{position:fixed;top:0;left:0;right:0;height:3px;background:var(--teal);transform-origin:0 50%;transform:scaleX(0);z-index:40}
+.post-body h2,.post-body h3{position:relative}
+.anchor{margin-left:.5em;font:500 .8em var(--mono);color:var(--muted);text-decoration:none;opacity:0;transition:opacity .15s}
+.post-body h2:hover .anchor,.post-body h3:hover .anchor,.anchor:focus-visible{opacity:1}
+.anchor:hover{color:var(--teal-ink)}
+@media (hover:none){.anchor{display:none}}

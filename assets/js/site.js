@@ -44,6 +44,16 @@
       host.style.margin = '0'; host.style.borderRadius = '0';
     });
 
+    var bar = document.createElement('div'); bar.className = 'progress'; document.body.appendChild(bar);
+    var upd = function () { var h = document.documentElement; var m = h.scrollHeight - h.clientHeight; bar.style.transform = 'scaleX(' + (m > 0 ? Math.min(1, h.scrollTop / m) : 0) + ')'; };
+    window.addEventListener('scroll', upd, { passive: true }); upd();
+
+    $$('h2[id], h3[id]', body).forEach(function (h) {
+      var a = document.createElement('a'); a.className = 'anchor'; a.href = '#' + h.id; a.textContent = '#'; a.setAttribute('aria-label', 'Copy link to this section');
+      a.addEventListener('click', function () { try { navigator.clipboard.writeText(location.origin + location.pathname + '#' + h.id); a.textContent = 'copied'; setTimeout(function () { a.textContent = '#'; }, 1400); } catch (e) {} });
+      h.appendChild(a);
+    });
+
     var heads = $$('h2, h3', body);
     var list = $('#toc-list'), toc = $('#toc');
     if (heads.length > 2 && list) {
