@@ -1,0 +1,44 @@
+---
+layout: default
+title: Articles
+permalink: /articles/
+---
+{% assign posts = site.posts | sort: 'date' | reverse %}
+<div class="wrap">
+  <section class="intro intro--page">
+    <h1>All articles</h1>
+  </section>
+
+  <div class="index">
+    <div class="topics" role="group" aria-label="Filter by topic">
+      <h2>Topics</h2>
+      <button class="topic" type="button" data-topic="all" aria-pressed="true">All <span>{{ posts.size }}</span></button>
+      {% assign cats = posts | map: 'category' | uniq | sort %}
+      {% for c in cats %}
+        {% assign n = 0 %}{% for p in posts %}{% if p.category == c %}{% assign n = n | plus: 1 %}{% endif %}{% endfor %}
+        <button class="topic" type="button" data-topic="{{ c | slugify }}" aria-pressed="false">{{ c }} <span>{{ n }}</span></button>
+      {% endfor %}
+    </div>
+
+    <ol class="rows" id="rows">
+      {% for post in posts %}
+      {% include post-stats.html html=post.content %}
+      <li class="row" data-topic="{{ post.category | slugify }}">
+        <a href="{{ post.url | relative_url }}">
+          <h2 class="row__title"><span>{{ post.title }}</span></h2>
+          <p class="row__desc">{{ post.excerpt_text }}</p>
+          <div class="row__meta">
+            <span class="row__topic">{{ post.category }}</span>
+            <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %Y" }}</time>
+          </div>
+          <div class="row__facts">
+            <span>{{ reading }} min read</span>
+            {% if scripts > 0 %}<span>{{ scripts }} script{% if scripts > 1 %}s{% endif %}</span>{% endif %}
+            {% if shots > 0 %}<span>{{ shots }} screenshot{% if shots > 1 %}s{% endif %}</span>{% endif %}
+          </div>
+        </a>
+      </li>
+      {% endfor %}
+    </ol>
+  </div>
+</div>

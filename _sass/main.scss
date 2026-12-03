@@ -188,3 +188,19 @@ mark,.hl{background:linear-gradient(transparent 55%,var(--mark) 55%);color:inher
 .badges{list-style:none;margin:2em 0 0;padding:0;display:flex;gap:20px;flex-wrap:wrap;align-items:center}
 .badges img{display:block;width:120px;height:120px;object-fit:contain}
 .about img{border:0;margin:0}
+
+/* Home tiles */
+.intro--page{padding-bottom:24px}
+.latest{padding-bottom:96px}
+.tiles{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.tile{display:flex;flex-direction:column;gap:10px;height:100%;padding:26px 26px 22px;background:var(--raised);border:1px solid var(--rule);border-radius:10px;text-decoration:none;color:inherit;transition:border-color .2s}
+.tile:hover,.tile:focus-visible{border-color:var(--teal)}
+.tile__topic{font:600 .92rem var(--head);color:var(--teal-ink)}
+.tile__title{font-family:var(--head);font-weight:650;font-size:1.35rem;line-height:1.25;margin:0}
+.tile__title span{background:linear-gradient(var(--mark),var(--mark)) 0 95%/0 .45em no-repeat;transition:background-size .25s}
+.tile:hover .tile__title span{background-size:100% .45em}
+.tile__desc{margin:0;color:var(--muted);font-size:1rem;line-height:1.55;flex:1}
+.tile__meta{font:500 .88rem var(--head);color:var(--muted)}
+.all{margin:32px 0 0}
+.all .btn{margin-top:0}
+@media (max-width:760px){.tiles{grid-template-columns:1fr}}
