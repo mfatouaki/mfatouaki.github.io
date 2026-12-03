@@ -23,14 +23,15 @@ title: Home
     </div>
     <div class="term" aria-hidden="true">
       <div class="term__bar"><i></i><i></i><i></i><span>PowerShell</span></div>
-<pre><span class="c">PS C:\&gt;</span> sc query sense
-<span class="d">SERVICE_NAME: sense</span>
-<span class="d">STATE      : 4  RUNNING</span>
+<pre><span class="c">PS C:\&gt;</span> Get-Article | Group-Object Topic | Sort-Object Name
+<span class="d">Count Name</span>
+<span class="d">----- ----</span>
+{%- for c in cats %}{% assign n = 0 %}{% for p in posts %}{% if p.category == c %}{% assign n = n | plus: 1 %}{% endif %}{% endfor %}{% assign pad = '     ' | append: n %}
+<span class="ok">{{ pad | slice: -5, 5 }}</span> {{ c }}
+{%- endfor %}
 
-<span class="c">PS C:\&gt;</span> Get-MpComputerStatus | Select AMRunningMode
-<span class="d">AMRunningMode</span>
-<span class="d">-------------</span>
-<span class="ok">Normal</span>
+<span class="c">PS C:\&gt;</span> Get-Article -Topic Intune | Select -First 1
+{% assign it = posts | where: "category", "Intune" | first %}<span class="d">{{ it.title }}</span>
 
 <span class="c">PS C:\&gt;</span> <span class="cur"></span></pre>
     </div>
