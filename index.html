@@ -23,7 +23,7 @@ title: Home
     </div>
     <div class="term" aria-hidden="true">
       <div class="term__bar"><i></i><i></i><i></i><span>PowerShell</span></div>
-<pre><span class="c">PS C:\&gt;</span> Get-Article | Group-Object Topic | Sort-Object Name
+<pre><span class="c">PS C:\&gt;</span> Get-Article | Group Topic
 <span class="d">Count Name</span>
 <span class="d">----- ----</span>
 {%- for c in cats %}{% assign n = 0 %}{% for p in posts %}{% if p.category == c %}{% assign n = n | plus: 1 %}{% endif %}{% endfor %}{% assign pad = '     ' | append: n %}
