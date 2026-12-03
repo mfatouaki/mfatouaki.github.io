@@ -269,3 +269,5 @@ mark,.hl{background:linear-gradient(transparent 55%,var(--mark) 55%);color:inher
 .term__chips{display:flex;gap:8px;align-items:center;padding:10px 14px;background:#152029;border-top:1px solid #1F2C36;font:500 .8rem var(--head);color:#8FA0AC;flex-wrap:wrap}
 .term__chips button{font:.8rem var(--mono);background:#0E161D;color:#DCE6EC;border:1px solid #2A3A46;border-radius:6px;padding:3px 10px;cursor:pointer}
 .term__chips button:hover{border-color:#6FD8D3;color:#6FD8D3}
+.term__body{overflow-x:hidden;scrollbar-width:thin;scrollbar-color:#33434F transparent}
+#term-out a{white-space:pre-wrap;overflow-wrap:anywhere}
