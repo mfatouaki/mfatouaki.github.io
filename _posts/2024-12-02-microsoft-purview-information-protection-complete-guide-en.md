@@ -135,7 +135,7 @@ The AIP scanner labels files on Windows network shares and on-premises file serv
 
 ### Architecture
 
-```
+```text
 [Scanner Server]
   ├── OS: Windows Server 2016/2019/2022
   ├── SQL Server: for the scanner database
@@ -192,7 +192,7 @@ DLP prevents unauthorized sharing of sensitive data.
 
 ### Example DLP Rule — Credit Card Numbers
 
-```
+```text
 Condition : Content contains [Credit Card Number] with confidence ≥ 85%
              AND shared with [People outside my organization]
 Action    : Block sharing

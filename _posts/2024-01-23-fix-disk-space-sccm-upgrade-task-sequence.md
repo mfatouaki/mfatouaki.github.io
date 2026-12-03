@@ -21,17 +21,17 @@ Here is how I implemented this safeguard:
 
 First, I added a **Check Readiness** step named “Check Disk Space”. I configured it to ensure a minimum of **64000 MB** (approx. 64 GB) is available.
 
-![](https://mfatouaki.wordpress.com/wp-content/uploads/2024/01/2024-01-16_17h21_14.png)
+![First, I added a Check Readiness step named “Check Disk Space”](https://mfatouaki.wordpress.com/wp-content/uploads/2024/01/2024-01-16_17h21_14.png)
 
 Crucially, I enabled the **“Continue on error”** option in the Options tab. This ensures that if the disk space check fails (returning an error), the Task Sequence doesn’t stop; instead, it allows us to trigger the cleanup script in the next step.
 
-![](https://mfatouaki.wordpress.com/wp-content/uploads/2024/01/2024-01-16_17h21_57.png)
+![Crucially, I enabled the “Continue on error” option in the Options tab](https://mfatouaki.wordpress.com/wp-content/uploads/2024/01/2024-01-16_17h21_57.png)
 
 ## Step 2: The Conditional Cleanup Script
 
 I then created a second step using the **Run PowerShell Script** type, named “DiskCleanup”.
 
-![](https://mfatouaki.wordpress.com/wp-content/uploads/2024/01/2024-01-16_17h22_28.png)
+![I then created a second step using the Run PowerShell Script type, named “DiskCleanup”](https://mfatouaki.wordpress.com/wp-content/uploads/2024/01/2024-01-16_17h22_28.png)
 
 The Logic
 
@@ -43,7 +43,7 @@ To make this step “intelligent,” I used a built-in read-only Task Sequence v
 
 In the **Options** tab of the DiskCleanup step, I added a condition so it only launches if **`_TS_CRDISK` equals “0”**.
 
-![](https://mfatouaki.wordpress.com/wp-content/uploads/2024/01/2024-01-16_17h22_56.png)
+![In the Options tab of the DiskCleanup step, I added a condition so it only launches if TSCRDISK equals “0”](https://mfatouaki.wordpress.com/wp-content/uploads/2024/01/2024-01-16_17h22_56.png)
 
 ## The PowerShell Script
 

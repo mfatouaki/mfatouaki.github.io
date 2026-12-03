@@ -15,9 +15,9 @@ Microsoft Connected Cache (MCC) is a powerful solution for optimizing network ba
 
 Before deploying, ensure your hardware meets the Microsoft recommendations based on your site size:
 
-![](https://mfatouaki.wordpress.com/wp-content/uploads/2026/03/image.png)
+![Before deploying, ensure your hardware meets the Microsoft recommendations based on your site size](https://mfatouaki.wordpress.com/wp-content/uploads/2026/03/image.png)
 
-![](https://mfatouaki.wordpress.com/wp-content/uploads/2026/03/image-1.png)
+![Before deploying, ensure your hardware meets the Microsoft recommendations based on your site size](https://mfatouaki.wordpress.com/wp-content/uploads/2026/03/image-1.png)
 
 ## **3. Prerequisites & Roles**
 
@@ -63,9 +63,9 @@ Add-AppxPackage https://aka.ms/do-mcc-ent-windows-x64
 
 Run the **Cache Node Deployment Command** provided in your Azure portal (as seen in the “Deployment” tab). If your environment uses a proxy, append the following to the command: `-proxyTlsCertificatePemFileName "Cert.PEM"`
 
-![](https://mfatouaki.wordpress.com/wp-content/uploads/2026/03/image-20.png)
+![Run the Cache Node Deployment Command provided in your Azure portal (as seen in the “Deployment” tab)](https://mfatouaki.wordpress.com/wp-content/uploads/2026/03/image-20.png)
 
-![](https://mfatouaki.wordpress.com/wp-content/uploads/2026/03/image-19.png)
+![Run the Cache Node Deployment Command provided in your Azure portal (as seen in the “Deployment” tab)](https://mfatouaki.wordpress.com/wp-content/uploads/2026/03/image-19.png)
 
 You can use the code below to define your credentials in PowerShell. The values are placeholders: do not save a real password in a script file.
 
@@ -93,7 +93,7 @@ Create a Configuration Profile for Delivery Optimization:
 
 - **DO Cache Host Source:** Set to **1** (DHCP Option 235) or **2** (DHCP Option 235 Force).
 
-![](https://mfatouaki.wordpress.com/wp-content/uploads/2026/03/image-17.png)
+![DO Cache Host Source: Set to 1 (DHCP Option 235) or 2 (DHCP Option 235 Force)](https://mfatouaki.wordpress.com/wp-content/uploads/2026/03/image-17.png)
 
 ## **6. Troubleshooting & Validation**
 
@@ -109,7 +109,7 @@ If you encounter errors, you must move into the WSL (Windows Subsystem for Linux
 
 If your logs show certificate errors (even if you specified a PEM during install), manually update the WSL certificate store:
 
-![](https://mfatouaki.wordpress.com/wp-content/uploads/2026/03/image-2.png)
+![If your logs show certificate errors (even if you specified a PEM during install), manually update the WSL](https://mfatouaki.wordpress.com/wp-content/uploads/2026/03/image-2.png)
 
 1. **Copy Certificates:** Move your Root and Intermediate certificates from a Windows folder (e.g., `C:\temp`) to the WSL store:
    `sudo cp /mnt/c/temp/Root.PEM /usr/local/share/ca-certificates/Root.crt`
@@ -124,7 +124,7 @@ You can verify the cache is functioning by attempting to pull a test file direct
 - **From a Client Device:** Use the IP address of the MCC server to verify network accessibility: `http://[HostMachine-IP-address]/filestreamingservice/files/7bc846e0-af9c-49be-a03d-bb04428c9bb5/Microsoft.png?cacheHostOrigin=dl.delivery.mp.microsoft.com`
 - **Azure Portal Check:** If successful, the Cache Node status in the Azure portal should display as **Healthy**.
 
-![](https://mfatouaki.wordpress.com/wp-content/uploads/2026/03/image-16.png)
+![Azure Portal Check: If successful, the Cache Node status in the Azure portal should display as Healthy](https://mfatouaki.wordpress.com/wp-content/uploads/2026/03/image-16.png)
 
 ### **How to Uninstall MCC**
 
