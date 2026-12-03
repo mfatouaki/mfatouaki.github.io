@@ -29,7 +29,6 @@ permalink: /articles/
           <p class="row__desc">{{ post.excerpt_text }}</p>
           <div class="row__meta">
             <span class="row__topic">{{ post.category }}</span>
-            <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %Y" }}</time>
           </div>
           <div class="row__facts">
             <span>{{ reading }} min read</span>
