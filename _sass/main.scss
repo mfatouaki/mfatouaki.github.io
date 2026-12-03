@@ -251,3 +251,6 @@ mark,.hl{background:linear-gradient(transparent 55%,var(--mark) 55%);color:inher
 .tile__title{font-size:1.35rem}
 
 .hero p.hero__tags{font-family:var(--head);font-weight:500;font-size:1.1rem;color:var(--muted)}
+
+.tool--ico{padding:0;width:38px;justify-content:center;text-decoration:none}
+@media (max-width:640px){.tool--ico{display:none}}
