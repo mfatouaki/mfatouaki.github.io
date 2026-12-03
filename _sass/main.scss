@@ -328,3 +328,17 @@ body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.tile,.tile:hover{transition:none;transform:none}}
 .term__body{max-height:420px;scrollbar-width:thin;scrollbar-color:#2A3A46 transparent}
+
+/* About polish */
+.about{max-width:720px}
+.about h1{font-size:clamp(2.2rem,5vw,3rem);letter-spacing:-.02em;margin-bottom:28px}
+.about h1::after{content:"";display:block;width:56px;height:4px;border-radius:2px;background:var(--teal);margin-top:18px}
+.about p:nth-of-type(2){font-size:1.25rem;line-height:1.55;color:var(--ink)}
+.about p{max-width:64ch}
+.badges{gap:16px;margin:2.4em 0 1.6em}
+.badges li{display:flex;align-items:center;justify-content:center;width:148px;height:148px;background:var(--raised);border:1px solid var(--rule);border-radius:14px;transition:transform .2s,border-color .2s,box-shadow .2s}
+.badges li:hover{transform:translateY(-3px);border-color:var(--teal);box-shadow:0 12px 28px rgba(0,0,0,.2)}
+.badges img{width:104px;height:104px}
+.about .btn{box-shadow:0 6px 18px color-mix(in srgb,var(--teal) 25%,transparent)}
+@media (max-width:640px){.badges li{width:calc(50% - 8px);height:132px}}
+@media (prefers-reduced-motion:reduce){.badges li,.badges li:hover{transition:none;transform:none}}
