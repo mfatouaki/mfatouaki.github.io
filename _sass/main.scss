@@ -279,3 +279,4 @@ mark,.hl{background:linear-gradient(transparent 55%,var(--mark) 55%);color:inher
 .post-body h2:hover .anchor,.post-body h3:hover .anchor,.anchor:focus-visible{opacity:1}
 .anchor:hover{color:var(--teal-ink)}
 @media (hover:none){.anchor{display:none}}
+.toc{scrollbar-width:thin;scrollbar-color:var(--rule) transparent}

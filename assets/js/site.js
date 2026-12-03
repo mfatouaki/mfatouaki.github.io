@@ -61,7 +61,7 @@
         if (!h.id) h.id = 'sec-' + i;
         var li = document.createElement('li');
         if (h.tagName === 'H3') li.className = 'sub';
-        var a = document.createElement('a'); a.href = '#' + h.id; a.textContent = h.textContent;
+        var a = document.createElement('a'); a.href = '#' + h.id; a.textContent = (h.firstChild ? h.firstChild.textContent : h.textContent).trim();
         li.appendChild(a); list.appendChild(li);
       });
       toc.hidden = false;
