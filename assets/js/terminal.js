@@ -33,7 +33,7 @@
     whoami: function () {
       line('mehdi fatouaki', 'ok'); line('Modern Workplace | Intune | Entra ID | Defender | SCCM | Purview', 'd');
     },
-    certs: function () { ['SC-100  Cybersecurity Architect Expert', 'MS-102  Microsoft 365 Administrator Expert', 'MS-700  Teams Administrator Associate', 'MS-500  Security Administrator Associate', 'MCT     Microsoft Certified Trainer'].forEach(function (l) { line(l, 'd'); }); },
+    certs: function () { ['Cybersecurity Architect Expert  (SC-100)', 'Enterprise Administrator Expert  (MS-102)', 'MS-700', 'MS-500', 'Microsoft Certified Trainer  (MCT)'].forEach(function (l) { line(l, 'd'); }); },
     github: function () { line('Opening GitHub ...', 'd'); window.open('https://github.com/mfatouaki', '_blank', 'noopener'); },
     linkedin: function () { line('Opening LinkedIn ...', 'd'); window.open('https://www.linkedin.com/in/mehdif/', '_blank', 'noopener'); },
     theme: function () { var b = document.getElementById('toggle-theme'); if (b) b.click(); line('Theme: ' + document.documentElement.getAttribute('data-theme'), 'd'); },
