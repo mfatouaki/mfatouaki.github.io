@@ -1,5 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect width="32" height="32" rx="7" fill="#14202B"/>
-  <rect x="5" y="21" width="22" height="5" rx="1" fill="#0E7C7B"/>
-  <text x="5" y="20" font-family="Arial, sans-serif" font-weight="800" font-size="15" fill="#F2F4F5">MF</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Mehdi Fatouaki">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#16303B"/>
+      <stop offset="1" stop-color="#0B141A"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="15" fill="url(#bg)"/>
+  <rect x=".75" y=".75" width="62.5" height="62.5" rx="14.25" fill="none" stroke="#3CC4BE" stroke-opacity=".35" stroke-width="1.5"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="5.2">
+    <path d="M13 46V17l12.5 17L38 17v29" stroke="#EAF5F5"/>
+    <path d="M38 17h14M38 31h11" stroke="#3CC4BE"/>
+  </g>
 </svg>
