@@ -368,3 +368,13 @@ html,body{overflow-x:clip}
 @media (max-width:440px){
   .brand span{display:none}
 }
+
+/* Mobile header v2 */
+@media (max-width:560px){
+  .brand span{display:none}
+  .bar__in{gap:8px}
+  .nav{margin-right:auto}
+  .hero__cta{gap:10px}
+  .hero__cta .btn{flex:1 1 calc(50% - 5px);text-align:center;justify-content:center}
+  .hero__cta .btn:first-child{flex-basis:100%}
+}
