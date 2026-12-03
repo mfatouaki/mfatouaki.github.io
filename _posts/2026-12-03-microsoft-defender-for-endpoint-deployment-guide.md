@@ -50,7 +50,7 @@ Then, in the Intune admin center, go to **Endpoint security > Microsoft Defender
 
 Devices that are onboarded but not enrolled in Intune can also receive endpoint security policies (security settings management). Intune enrolled devices do not use this channel. Be careful with domain controllers, and note that non-persistent VDI is not supported. To enable it, configure **Settings > Endpoints > Enforcement scope**. To test first, apply it only to devices tagged `MDE-Management`.
 
-![](https://mfatouaki.wordpress.com/wp-content/uploads/2026/12/mde-guide-enforcement-scope.png)
+![Defender for Endpoint: enforcement scope](https://mfatouaki.wordpress.com/wp-content/uploads/2026/12/mde-guide-enforcement-scope.png)
 
 ## 3. Onboarding
 
@@ -60,27 +60,27 @@ Use Intune for managed devices, and the local script for tests or a few devices.
 
 1. In the Intune admin center, go to **Endpoint security > Endpoint detection and response**.
 
-   ![](https://mfatouaki.wordpress.com/wp-content/uploads/2026/12/mde-onboarding-01.png)
+   ![Defender for Endpoint onboarding, step 1](https://mfatouaki.wordpress.com/wp-content/uploads/2026/12/mde-onboarding-01.png)
 
 2. Select **Create Policy**.
 
-   ![](https://mfatouaki.wordpress.com/wp-content/uploads/2026/12/mde-onboarding-02.png)
+   ![Defender for Endpoint onboarding, step 2](https://mfatouaki.wordpress.com/wp-content/uploads/2026/12/mde-onboarding-02.png)
 
 3. Choose the **Windows** platform and the **Endpoint detection and response** profile, then select **Create**. Enter a name and a description.
 
-   ![](https://mfatouaki.wordpress.com/wp-content/uploads/2026/12/mde-onboarding-03.png)
+   ![Defender for Endpoint onboarding, step 3](https://mfatouaki.wordpress.com/wp-content/uploads/2026/12/mde-onboarding-03.png)
 
 4. In the configuration settings, set the client configuration package type to **Auto from connector** (this option is not visible in the older screenshot below). Then configure sample sharing as your organization requires.
 
-   ![](https://mfatouaki.wordpress.com/wp-content/uploads/2026/12/mde-onboarding-05.png)
+   ![Defender for Endpoint onboarding, step 5](https://mfatouaki.wordpress.com/wp-content/uploads/2026/12/mde-onboarding-05.png)
 
 5. Assign the policy. Start with a pilot device group before you target more devices. (The next two screenshots come from the older configuration profile template; the steps are similar.)
 
-   ![](https://mfatouaki.wordpress.com/wp-content/uploads/2026/12/mde-onboarding-06.png)
+   ![Defender for Endpoint onboarding, step 6](https://mfatouaki.wordpress.com/wp-content/uploads/2026/12/mde-onboarding-06.png)
 
 6. Review the settings and select **Create**.
 
-   ![](https://mfatouaki.wordpress.com/wp-content/uploads/2026/12/mde-onboarding-08.png)
+   ![Defender for Endpoint onboarding, step 8](https://mfatouaki.wordpress.com/wp-content/uploads/2026/12/mde-onboarding-08.png)
 
 ### Method 2: Onboard with a local script
 
@@ -88,23 +88,23 @@ This method is for tests or a small number of devices (up to 10).
 
 1. In the Defender portal, go to **Settings > Endpoints**.
 
-   ![](https://mfatouaki.wordpress.com/wp-content/uploads/2026/12/mde-onboarding-10.png)
+   ![Defender for Endpoint onboarding, step 10](https://mfatouaki.wordpress.com/wp-content/uploads/2026/12/mde-onboarding-10.png)
 
 2. Open **Onboarding**, select the operating system, choose **Local Script** and download the onboarding package.
 
-   ![](https://mfatouaki.wordpress.com/wp-content/uploads/2026/12/mde-onboarding-11.png)
+   ![Defender for Endpoint onboarding, step 11](https://mfatouaki.wordpress.com/wp-content/uploads/2026/12/mde-onboarding-11.png)
 
 3. Extract the package. Open Command Prompt with **Run as administrator**.
 
-   ![](https://mfatouaki.wordpress.com/wp-content/uploads/2026/12/mde-onboarding-12.png)
+   ![Defender for Endpoint onboarding, step 12](https://mfatouaki.wordpress.com/wp-content/uploads/2026/12/mde-onboarding-12.png)
 
 4. Go to the folder of the script and run `WindowsDefenderATPLocalOnboardingScript.cmd`.
 
-   ![](https://mfatouaki.wordpress.com/wp-content/uploads/2026/12/mde-onboarding-13.png)
+   ![Defender for Endpoint onboarding, step 13](https://mfatouaki.wordpress.com/wp-content/uploads/2026/12/mde-onboarding-13.png)
 
 5. Answer the prompts (`Y` in the version shown below) and wait for the success message. Microsoft recommends this script for 10 devices or less.
 
-   ![](https://mfatouaki.wordpress.com/wp-content/uploads/2026/12/mde-onboarding-14.png)
+   ![Defender for Endpoint onboarding, step 14](https://mfatouaki.wordpress.com/wp-content/uploads/2026/12/mde-onboarding-14.png)
 
 ### Check the result
 
@@ -112,7 +112,7 @@ On the device, check that the Defender for Endpoint service (Sense) is running: 
 
 In the Defender portal, open the device list. The device should appear with the status **Onboarded**. This can take some time.
 
-![](https://mfatouaki.wordpress.com/wp-content/uploads/2026/12/mde-onboarding-15.png)
+![Defender for Endpoint onboarding, step 15](https://mfatouaki.wordpress.com/wp-content/uploads/2026/12/mde-onboarding-15.png)
 
 To generate a test alert, create the folder `C:\test-MDATP-test`, then run Microsoft's detection test in an administrator Command Prompt. The window closes automatically, and an alert should appear in the portal after about 10 minutes:
 
@@ -138,15 +138,15 @@ Most settings are in **Endpoint security**: create a policy, choose the platform
 
 Go to **Endpoint security > Security baselines > Microsoft Defender for Endpoint baseline > Create profile**. I used it for Credential Guard, device installation, DMA Guard and SmartScreen. Some SmartScreen settings in older baselines target the retired Microsoft Edge Legacy.
 
-![](https://mfatouaki.wordpress.com/wp-content/uploads/2026/12/mde-guide-credential-guard.png)
+![Defender for Endpoint: credential guard](https://mfatouaki.wordpress.com/wp-content/uploads/2026/12/mde-guide-credential-guard.png)
 
 > **Warning:** with UEFI lock, Credential Guard cannot be disabled remotely. To keep a remote rollback, choose *Enabled without lock*. Since Windows 11 22H2, eligible devices have Credential Guard enabled by default, without UEFI lock.
 
-![](https://mfatouaki.wordpress.com/wp-content/uploads/2026/12/mde-guide-device-installation.png)
+![Defender for Endpoint: device installation](https://mfatouaki.wordpress.com/wp-content/uploads/2026/12/mde-guide-device-installation.png)
 
-![](https://mfatouaki.wordpress.com/wp-content/uploads/2026/12/mde-guide-dma-guard.png)
+![Defender for Endpoint: dma guard](https://mfatouaki.wordpress.com/wp-content/uploads/2026/12/mde-guide-dma-guard.png)
 
-![](https://mfatouaki.wordpress.com/wp-content/uploads/2026/12/mde-guide-smartscreen.png)
+![Defender for Endpoint: smartscreen](https://mfatouaki.wordpress.com/wp-content/uploads/2026/12/mde-guide-smartscreen.png)
 
 ### Antivirus
 
@@ -166,13 +166,13 @@ Go to **Endpoint security > Security baselines > Microsoft Defender for Endpoint
 | Threat remediation (all severities) | Quarantine |
 | Cleaned malware retention | 60 days |
 
-![](https://mfatouaki.wordpress.com/wp-content/uploads/2026/12/mde-guide-antivirus-settings.png)
+![Defender for Endpoint: antivirus settings](https://mfatouaki.wordpress.com/wp-content/uploads/2026/12/mde-guide-antivirus-settings.png)
 
 ### Firewall
 
 **Endpoint security > Firewall**, profile **Microsoft Defender Firewall**. Enable the firewall for the Domain, Private and Public profiles, block inbound connections by default and allow outbound connections. Before disabling local rule merge, list the inbound rules your applications need (see Troubleshooting).
 
-![](https://mfatouaki.wordpress.com/wp-content/uploads/2026/12/mde-guide-firewall-settings.png)
+![Defender for Endpoint: firewall settings](https://mfatouaki.wordpress.com/wp-content/uploads/2026/12/mde-guide-firewall-settings.png)
 
 ### Attack surface reduction (ASR) rules
 
@@ -205,7 +205,7 @@ This was the target configuration:
 | Use advanced protection against ransomware | Block |
 | Block process creations from PSExec and WMI commands | Audit |
 
-![](https://mfatouaki.wordpress.com/wp-content/uploads/2026/12/mde-guide-asr-rules.png)
+![Defender for Endpoint: asr rules](https://mfatouaki.wordpress.com/wp-content/uploads/2026/12/mde-guide-asr-rules.png)
 
 Exploit protection (with a preconfigured XML file), app and browser isolation and web protection are configured in the same menu.
 
@@ -236,35 +236,35 @@ Typical values: `Normal` (active), `Passive Mode` or `EDR Block Mode`.
 
 - **Data retention:** Defender data is retained for 180 days. Advanced hunting queries cover the last 30 days. The data storage location cannot be changed without offboarding and starting again.
 
-  ![](https://mfatouaki.wordpress.com/wp-content/uploads/2026/12/mde-ops-data-retention.png)
+  ![Defender for Endpoint: data retention](https://mfatouaki.wordpress.com/wp-content/uploads/2026/12/mde-ops-data-retention.png)
 
 - **Email notifications:** for alerts and vulnerabilities. I sent High severity alerts to the security team.
 - **Device groups:** they set the automation level. A device belongs to only one group: the highest ranked group that matches.
 - **Automation level:** I used *Full – remediate threats automatically*, which Microsoft recommends. Semi-automated levels require approval for some or all actions.
 
-![](https://mfatouaki.wordpress.com/wp-content/uploads/2026/12/mde-ops-automation-levels.png)
+![Defender for Endpoint: automation levels](https://mfatouaki.wordpress.com/wp-content/uploads/2026/12/mde-ops-automation-levels.png)
 
-![](https://mfatouaki.wordpress.com/wp-content/uploads/2026/12/mde-ops-add-device-group.png)
+![Defender for Endpoint: add device group](https://mfatouaki.wordpress.com/wp-content/uploads/2026/12/mde-ops-add-device-group.png)
 
-![](https://mfatouaki.wordpress.com/wp-content/uploads/2026/12/mde-ops-device-groups.png)
+![Defender for Endpoint: device groups](https://mfatouaki.wordpress.com/wp-content/uploads/2026/12/mde-ops-device-groups.png)
 
 ### Incidents and alerts
 
 1. Open **Incidents & alerts** and select the incident.
 
-   ![](https://mfatouaki.wordpress.com/wp-content/uploads/2026/12/mde-ops-incident-details.png)
+   ![Defender for Endpoint: incident details](https://mfatouaki.wordpress.com/wp-content/uploads/2026/12/mde-ops-incident-details.png)
 
 2. Assign it, then set the status, classification, determination and a comment.
 
-   ![](https://mfatouaki.wordpress.com/wp-content/uploads/2026/12/mde-ops-manage-incident.png)
+   ![Defender for Endpoint: manage incident](https://mfatouaki.wordpress.com/wp-content/uploads/2026/12/mde-ops-manage-incident.png)
 
 3. Review the alerts and impacted devices. You can link an alert to another incident.
 
-   ![](https://mfatouaki.wordpress.com/wp-content/uploads/2026/12/mde-ops-link-alert.png)
+   ![Defender for Endpoint: link alert](https://mfatouaki.wordpress.com/wp-content/uploads/2026/12/mde-ops-link-alert.png)
 
 4. For known false positives, create a suppression rule (now called alert tuning, under **Settings > Microsoft Defender XDR > Rules**) with the smallest possible scope.
 
-   ![](https://mfatouaki.wordpress.com/wp-content/uploads/2026/12/mde-ops-suppression-rule.png)
+   ![Defender for Endpoint: suppression rule](https://mfatouaki.wordpress.com/wp-content/uploads/2026/12/mde-ops-suppression-rule.png)
 
 ### Response actions on a device
 
@@ -279,32 +279,32 @@ Typical values: `Normal` (active), `Passive Mode` or `EDR Block Mode`.
 | Exclude device | Remove duplicate or retired devices from vulnerability views |
 | Troubleshooting mode | Local admins can temporarily change protected antivirus settings, including tamper protection. It can take up to 15 minutes to start and ends after 4 hours (maximum 8 hours per device per day), then policy settings come back |
 
-![](https://mfatouaki.wordpress.com/wp-content/uploads/2026/12/mde-ops-response-actions.png)
+![Defender for Endpoint: response actions](https://mfatouaki.wordpress.com/wp-content/uploads/2026/12/mde-ops-response-actions.png)
 
-![](https://mfatouaki.wordpress.com/wp-content/uploads/2026/12/mde-ops-isolate-device.png)
+![Defender for Endpoint: isolate device](https://mfatouaki.wordpress.com/wp-content/uploads/2026/12/mde-ops-isolate-device.png)
 
-![](https://mfatouaki.wordpress.com/wp-content/uploads/2026/12/mde-ops-collect-package.png)
+![Defender for Endpoint: collect package](https://mfatouaki.wordpress.com/wp-content/uploads/2026/12/mde-ops-collect-package.png)
 
-![](https://mfatouaki.wordpress.com/wp-content/uploads/2026/12/mde-ops-action-center.png)
+![Defender for Endpoint: action center](https://mfatouaki.wordpress.com/wp-content/uploads/2026/12/mde-ops-action-center.png)
 
-![](https://mfatouaki.wordpress.com/wp-content/uploads/2026/12/mde-ops-live-response.png)
+![Defender for Endpoint: live response](https://mfatouaki.wordpress.com/wp-content/uploads/2026/12/mde-ops-live-response.png)
 
 ### Vulnerability management
 
 1. Check the dashboard and the exposure score.
 
-   ![](https://mfatouaki.wordpress.com/wp-content/uploads/2026/12/mde-ops-vulnerability-dashboard.png)
+   ![Defender for Endpoint: vulnerability dashboard](https://mfatouaki.wordpress.com/wp-content/uploads/2026/12/mde-ops-vulnerability-dashboard.png)
 
 2. Open a recommendation and select **Request remediation**. You can create a security task for Intune.
 
-   ![](https://mfatouaki.wordpress.com/wp-content/uploads/2026/12/mde-ops-security-recommendations.png)
+   ![Defender for Endpoint: security recommendations](https://mfatouaki.wordpress.com/wp-content/uploads/2026/12/mde-ops-security-recommendations.png)
 
-   ![](https://mfatouaki.wordpress.com/wp-content/uploads/2026/12/mde-ops-request-remediation.png)
+   ![Defender for Endpoint: request remediation](https://mfatouaki.wordpress.com/wp-content/uploads/2026/12/mde-ops-request-remediation.png)
 
 3. The Intune admin accepts the task in **Endpoint security > Security tasks**.
 4. After the fix, mark the activity as completed. Use **Inventories**, **Weaknesses** and **Event timeline** to follow the results.
 
-   ![](https://mfatouaki.wordpress.com/wp-content/uploads/2026/12/mde-ops-remediation-activities.png)
+   ![Defender for Endpoint: remediation activities](https://mfatouaki.wordpress.com/wp-content/uploads/2026/12/mde-ops-remediation-activities.png)
 
 ## 7. Troubleshooting
 

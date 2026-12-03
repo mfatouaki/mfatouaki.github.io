@@ -19,7 +19,7 @@ Go to [reg2ps.azurewebsites.net](https://reg2ps.azurewebsites.net/), a Registry 
 
 ##### *Here is what it looks like:*
 
-![](https://mfatouaki.wordpress.com/wp-content/uploads/2024/02/image-1.png)
+![Here is what it looks like](https://mfatouaki.wordpress.com/wp-content/uploads/2024/02/image-1.png)
 
 Copy the If-Else part and paste it into my templates below to create your remediation scripts.
 
