@@ -52,12 +52,9 @@ title: Home
   <ul class="tiles">
     {% for post in posts limit: 4 %}
     {% include post-stats.html html=post.content %}
-    {% assign parts = post.content | split: '<img src="' %}
-    <li>
+        <li>
       <a class="tile" href="{{ post.url | relative_url }}">
-        <span class="tile__cover">
-          {% if parts.size > 1 %}{% assign cover = parts[1] | split: '"' | first %}<img src="{{ cover }}" alt="" loading="lazy">{% else %}<span class="tile__ph">{{ post.category }}</span>{% endif %}
-        </span>
+        <span class="tile__cover"><span class="tile__path">~/{{ post.category | slugify }}</span><span class="tile__ph">{{ post.category }}</span></span>
         <span class="tile__body">
           <span class="tile__topic">{{ post.category }}</span>
           <h3 class="tile__title"><span>{{ post.title }}</span></h3>
