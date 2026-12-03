@@ -1,0 +1,45 @@
+---
+layout: default
+title: "Modern Workplace Blog"
+---
+
+<section class="hero">
+  <div class="container">
+    <h1>Modern Workplace &amp; M365 Security</h1>
+    <p>Real-world guides on Intune, Entra ID, Microsoft Purview, SCCM, and endpoint management. Things I had to figure out myself.</p>
+    <div class="hero-tags">
+      <span class="hero-tag">Intune</span>
+      <span class="hero-tag">Entra ID</span>
+      <span class="hero-tag">Microsoft Purview</span>
+      <span class="hero-tag">SCCM / ConfigMgr</span>
+      <span class="hero-tag">Defender</span>
+      <span class="hero-tag">Zero Trust</span>
+    </div>
+  </div>
+</section>
+
+<section class="posts-section">
+  <div class="container">
+    <div class="section-title">Articles</div>
+
+    {% assign posts_sorted = site.posts | sort: 'date' | reverse %}
+    {% for post in posts_sorted %}
+    <article class="post-card">
+      <div class="post-meta">
+        <span class="post-category">{{ post.category | default: "Security" }}</span>
+        <span class="post-date">{{ post.date | date: "%b %d, %Y" }}</span>
+        <span class="post-lang">{{ post.lang | upcase | default: "EN" }}</span>
+      </div>
+      <h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
+      {% if post.excerpt_text %}
+      <p class="post-excerpt">{{ post.excerpt_text }}</p>
+      {% endif %}
+      <a href="{{ post.url | relative_url }}" class="read-more">Read more →</a>
+    </article>
+    {% endfor %}
+
+    {% if site.posts.size == 0 %}
+    <p style="color: var(--text-muted); text-align: center; padding: 40px 0;">Articles coming soon.</p>
+    {% endif %}
+  </div>
+</section>
