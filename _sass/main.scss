@@ -245,3 +245,7 @@ mark,.hl{background:linear-gradient(transparent 55%,var(--mark) 55%);color:inher
 .tile__ph{display:block;height:auto;font:650 1.7rem var(--head);color:#E4EEF2;letter-spacing:-.01em}
 
 .hero{padding-bottom:64px}
+
+.tile__body{padding:26px 28px 24px;gap:10px}
+.tile{border-top:3px solid var(--teal)}
+.tile__title{font-size:1.35rem}

@@ -46,7 +46,6 @@ title: Home
     {% include post-stats.html html=post.content %}
         <li>
       <a class="tile" href="{{ post.url | relative_url }}">
-        <span class="tile__cover"><span class="tile__path">~/{{ post.category | slugify }}</span><span class="tile__ph">{{ post.category }}</span></span>
         <span class="tile__body">
           <span class="tile__topic">{{ post.category }}</span>
           <h3 class="tile__title"><span>{{ post.title }}</span></h3>
@@ -55,16 +54,6 @@ title: Home
         </span>
       </a>
     </li>
-    {% endfor %}
-  </ul>
-</section>
-
-<section class="wrap block" aria-labelledby="topics-h">
-  <div class="block__head"><h2 id="topics-h">Topics</h2></div>
-  <ul class="topic-cards">
-    {% for c in cats %}
-    {% assign n = 0 %}{% for p in posts %}{% if p.category == c %}{% assign n = n | plus: 1 %}{% endif %}{% endfor %}
-    <li><a href="{{ '/articles/' | relative_url }}#{{ c | slugify }}"><strong>{{ c }}</strong><span>{{ n }} article{% if n > 1 %}s{% endif %}</span></a></li>
     {% endfor %}
   </ul>
 </section>
