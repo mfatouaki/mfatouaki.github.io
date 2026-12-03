@@ -3,8 +3,8 @@ layout: default
 title: About Me
 permalink: /about/
 ---
-<div class="wrap">
-<div class="about">
+<div class="wrap" markdown="1">
+<div class="about" markdown="1">
 
 # About Me
 
