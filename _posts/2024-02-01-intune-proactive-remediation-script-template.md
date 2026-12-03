@@ -47,6 +47,9 @@ If your remediation target is a registry key, the [reg2ps](https://reg2ps.com) t
 3. Copy the generated detection and remediation scripts
 4. Adjust for your environment (threshold values, logging, exit codes)
 
+![Screenshot — reg2ps — Convert Registry Values to PowerShell Checks](https://mfatouaki.wordpress.com/wp-content/uploads/2024/02/image-1.png)
+
+
 ---
 
 ## The Template

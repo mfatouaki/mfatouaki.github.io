@@ -45,6 +45,11 @@ MCC runs inside WSL2 on a Hyper-V VM. Clients use Delivery Optimization to reque
 **Service account:**
 - Must have **"Log on as a batch job"** right on the MCC server
 
+![Screenshot — Prerequisites](https://mfatouaki.wordpress.com/wp-content/uploads/2026/03/image.png)
+
+![Screenshot — Prerequisites](https://mfatouaki.wordpress.com/wp-content/uploads/2026/03/image-1.png)
+
+
 ---
 
 ## Enabling Nested Virtualization
@@ -109,6 +114,11 @@ The script:
 
 After ~5 minutes, the Cache Node status in Azure should show **Healthy**.
 
+![Screenshot — Running the Deployment](https://mfatouaki.wordpress.com/wp-content/uploads/2026/03/image-20.png)
+
+![Screenshot — Running the Deployment](https://mfatouaki.wordpress.com/wp-content/uploads/2026/03/image-19.png)
+
+
 ---
 
 ## Client Discovery — Two Methods
@@ -135,6 +145,9 @@ For Intune-managed devices, create a **Device Configuration** profile:
 
 Assign to your target device groups. Policy applies on next sync.
 
+![Screenshot — Method 2: Intune Delivery Optimization Policy](https://mfatouaki.wordpress.com/wp-content/uploads/2026/03/image-17.png)
+
+
 ---
 
 ## Validation
@@ -159,6 +172,9 @@ Invoke-WebRequest -Uri "http://<MCC-IP>/mscomtest/wuidt.gif" -UseBasicParsing
 
 A 200 response confirms the cache is reachable. After clients start downloading, check the **Cache Node** in Azure portal — the **Traffic** tab should show bytes served from cache vs. from internet.
 
+![Screenshot — Validation](https://mfatouaki.wordpress.com/wp-content/uploads/2026/03/image-16.png)
+
+
 ---
 
 ## Troubleshooting
@@ -178,6 +194,9 @@ update-ca-certificates
 # Restart MCC
 systemctl restart mcc
 ```
+
+![Screenshot — "Unknown authority" certificate error](https://mfatouaki.wordpress.com/wp-content/uploads/2026/03/image-2.png)
+
 
 ### Cache Node stuck in "Not Healthy"
 

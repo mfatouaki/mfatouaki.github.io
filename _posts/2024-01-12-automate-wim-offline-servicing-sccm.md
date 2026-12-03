@@ -43,6 +43,19 @@ The ADR keeps the update packages in SCCM ready for injection. Configure it to:
 
 Schedule: **Weekly** — this ensures updates are downloaded promptly after Patch Tuesday.
 
+![Screenshot — Step 1 — Configure the ADR](https://mfatouaki.wordpress.com/wp-content/uploads/2024/01/image-5.png)
+
+![Screenshot — Step 1 — Configure the ADR](https://mfatouaki.wordpress.com/wp-content/uploads/2024/01/image-6.png)
+
+![Screenshot — Step 1 — Configure the ADR](https://mfatouaki.wordpress.com/wp-content/uploads/2024/01/image-7.png)
+
+![Screenshot — Step 1 — Configure the ADR](https://mfatouaki.wordpress.com/wp-content/uploads/2024/01/image-4.png)
+
+![Screenshot — Step 1 — Configure the ADR](https://mfatouaki.wordpress.com/wp-content/uploads/2024/01/image-2.png)
+
+![Screenshot — Step 1 — Configure the ADR](https://mfatouaki.wordpress.com/wp-content/uploads/2024/01/image-3.png)
+
+
 ---
 
 ## Step 2 — The Servicing Script

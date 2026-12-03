@@ -51,6 +51,15 @@ The idea is:
 [Upgrade Operating System]  ← only reached if _TS_CRDISK = 1
 ```
 
+![Screenshot — Task Sequence Logic](https://mfatouaki.wordpress.com/wp-content/uploads/2024/01/2024-01-16_17h21_14.png)
+
+![Screenshot — Task Sequence Logic](https://mfatouaki.wordpress.com/wp-content/uploads/2024/01/2024-01-16_17h21_57.png)
+
+![Screenshot — Task Sequence Logic](https://mfatouaki.wordpress.com/wp-content/uploads/2024/01/2024-01-16_17h22_28.png)
+
+![Screenshot — Task Sequence Logic](https://mfatouaki.wordpress.com/wp-content/uploads/2024/01/2024-01-16_17h22_56.png)
+
+
 ---
 
 ## The Cleanup Script

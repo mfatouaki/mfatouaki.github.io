@@ -35,6 +35,9 @@ Intune Win32 apps run as `SYSTEM`. A SYSTEM process cannot interact with the use
 C:\Program Files\Microsoft Deployment Toolkit\Templates\Distribution\Tools\x64\ServiceUI.exe
 ```
 
+![Screenshot — Prerequisites](https://mfatouaki.wordpress.com/wp-content/uploads/2026/03/image.jpg)
+
+
 ---
 
 ## The Solution Architecture
@@ -203,6 +206,9 @@ if (Test-Path $tagPath) {
 Exit 1  # PIN not set — install needed
 ```
 
+![Screenshot — Requirement Script — Set-BitlockerStartupPIN_REQ.ps1](https://mfatouaki.wordpress.com/wp-content/uploads/2026/03/image-10.png)
+
+
 ---
 
 ## Install Command
@@ -212,6 +218,9 @@ ServiceUI.exe -process:explorer.exe PowerShell.exe -ExecutionPolicy Bypass -Wind
 ```
 
 **Key parameter:** `-process:explorer.exe` tells ServiceUI to find the session where Explorer is running (the logged-on user's desktop) and inject the child process there.
+
+![Screenshot — Install Command](https://mfatouaki.wordpress.com/wp-content/uploads/2026/03/image-2.jpg)
+
 
 ---
 
@@ -223,6 +232,11 @@ ServiceUI.exe -process:explorer.exe PowerShell.exe -ExecutionPolicy Bypass -Wind
 | Detection method | File exists |
 
 This matches the tag written by the script on successful PIN setup.
+
+![Screenshot — Detection Rule](https://mfatouaki.wordpress.com/wp-content/uploads/2026/03/image-1-1.jpg)
+
+![Screenshot — Detection Rule](https://mfatouaki.wordpress.com/wp-content/uploads/2026/03/image-1.jpg)
+
 
 ---
 
