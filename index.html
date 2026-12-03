@@ -3,26 +3,94 @@ layout: default
 title: Home
 ---
 {% assign posts = site.posts | sort: 'date' | reverse %}
-<div class="wrap">
-  <section class="intro">
-    <h1>Guides and scripts for Intune, Entra ID and M365 security.</h1>
-    <p>Things I had to figure out myself, written down with the real steps, the scripts and the screenshots.</p>
-  </section>
+{% assign t_scripts = 0 %}{% assign t_shots = 0 %}
+{% for p in posts %}
+  {% assign t_scripts = p.content | split: '<pre' | size | minus: 1 | plus: t_scripts %}
+  {% assign t_shots = p.content | split: '<img' | size | minus: 1 | plus: t_shots %}
+{% endfor %}
+{% assign cats = posts | map: 'category' | uniq | sort %}
 
-  <section class="latest" aria-label="Latest articles">
-    <ul class="tiles">
-      {% for post in posts limit: 4 %}
-      {% include post-stats.html html=post.content %}
-      <li>
-        <a class="tile" href="{{ post.url | relative_url }}">
-          <span class="tile__topic">{{ post.category }}</span>
-          <h2 class="tile__title"><span>{{ post.title }}</span></h2>
-          <p class="tile__desc">{{ post.excerpt_text }}</p>
-          <span class="tile__meta">{{ post.date | date: "%b %Y" }} &nbsp;&middot;&nbsp; {{ reading }} min read{% if shots > 0 %} &nbsp;&middot;&nbsp; {{ shots }} screenshots{% endif %}</span>
-        </a>
-      </li>
-      {% endfor %}
+<section class="hero">
+  <div class="wrap hero__in">
+    <div class="hero__text">
+      <h1>Guides and scripts for Intune, Entra ID and M365 security.</h1>
+      <p>Things I had to figure out myself, written down with the real steps, the scripts and the screenshots.</p>
+      <div class="hero__cta">
+        <a class="btn" href="{{ '/articles/' | relative_url }}">Read the articles</a>
+        <a class="btn btn--ghost" href="{{ '/about/' | relative_url }}">About me</a>
+      </div>
+    </div>
+    <div class="term" aria-hidden="true">
+      <div class="term__bar"><i></i><i></i><i></i><span>PowerShell</span></div>
+<pre><span class="c">PS C:\&gt;</span> sc query sense
+<span class="d">SERVICE_NAME: sense</span>
+<span class="d">STATE      : 4  RUNNING</span>
+
+<span class="c">PS C:\&gt;</span> Get-MpComputerStatus | Select AMRunningMode
+<span class="d">AMRunningMode</span>
+<span class="d">-------------</span>
+<span class="ok">Normal</span>
+
+<span class="c">PS C:\&gt;</span> <span class="cur"></span></pre>
+    </div>
+  </div>
+  <div class="wrap">
+    <ul class="stats">
+      <li><strong>{{ posts.size }}</strong> articles</li>
+      <li><strong>{{ t_scripts }}</strong> scripts</li>
+      <li><strong>{{ t_shots }}</strong> screenshots</li>
+      <li><strong>{{ cats.size }}</strong> topics</li>
     </ul>
-    <p class="all"><a class="btn" href="{{ '/articles/' | relative_url }}">All {{ posts.size }} articles</a></p>
-  </section>
-</div>
+  </div>
+</section>
+
+<section class="wrap block" aria-labelledby="latest-h">
+  <div class="block__head">
+    <h2 id="latest-h">Latest articles</h2>
+    <a href="{{ '/articles/' | relative_url }}">All {{ posts.size }} articles</a>
+  </div>
+  <ul class="tiles">
+    {% for post in posts limit: 4 %}
+    {% include post-stats.html html=post.content %}
+    {% assign parts = post.content | split: '<img src="' %}
+    <li>
+      <a class="tile" href="{{ post.url | relative_url }}">
+        <span class="tile__cover">
+          {% if parts.size > 1 %}{% assign cover = parts[1] | split: '"' | first %}<img src="{{ cover }}" alt="" loading="lazy">{% else %}<span class="tile__ph">{{ post.category }}</span>{% endif %}
+        </span>
+        <span class="tile__body">
+          <span class="tile__topic">{{ post.category }}</span>
+          <h3 class="tile__title"><span>{{ post.title }}</span></h3>
+          <p class="tile__desc">{{ post.excerpt_text }}</p>
+          <span class="tile__meta">{{ post.date | date: "%b %Y" }} &nbsp;|&nbsp; {{ reading }} min read{% if shots > 0 %} &nbsp;|&nbsp; {{ shots }} screenshots{% endif %}</span>
+        </span>
+      </a>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+
+<section class="wrap block" aria-labelledby="topics-h">
+  <div class="block__head"><h2 id="topics-h">Topics</h2></div>
+  <ul class="topic-cards">
+    {% for c in cats %}
+    {% assign n = 0 %}{% for p in posts %}{% if p.category == c %}{% assign n = n | plus: 1 %}{% endif %}{% endfor %}
+    <li><a href="{{ '/articles/' | relative_url }}#{{ c | slugify }}"><strong>{{ c }}</strong><span>{{ n }} article{% if n > 1 %}s{% endif %}</span></a></li>
+    {% endfor %}
+  </ul>
+</section>
+
+<section class="wrap block">
+  <div class="author">
+    <div class="author__text">
+      <h2>Hi, I'm Mehdi.</h2>
+      <p>I work on Intune, endpoint management and Microsoft 365 security in large enterprise environments. This blog is what I wish I had found when I was troubleshooting at 11pm.</p>
+      <p><a href="{{ '/about/' | relative_url }}">More about me</a></p>
+    </div>
+    <ul class="author__badges">
+      <li><img src="https://mfatouaki.wordpress.com/wp-content/uploads/2024/01/mct-program-badge-208pixel.png" alt="Microsoft Certified Trainer" loading="lazy"></li>
+      <li><img src="https://mfatouaki.wordpress.com/wp-content/uploads/2024/01/image.png" alt="Cybersecurity Architect Expert" loading="lazy"></li>
+      <li><img src="https://mfatouaki.wordpress.com/wp-content/uploads/2024/01/microsoft365-enterprise-adminstrator-expert-600x600-1.png" alt="Enterprise Administrator Expert" loading="lazy"></li>
+    </ul>
+  </div>
+</section>
