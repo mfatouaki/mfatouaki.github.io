@@ -342,3 +342,7 @@ body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 .about .btn{box-shadow:0 6px 18px color-mix(in srgb,var(--teal) 25%,transparent)}
 @media (max-width:640px){.badges li{width:calc(50% - 8px);height:132px}}
 @media (prefers-reduced-motion:reduce){.badges li,.badges li:hover{transition:none;transform:none}}
+
+/* Brand logo */
+.brand{display:inline-flex;align-items:center;gap:10px}
+.brand__logo{width:30px;height:30px;border-radius:7px;display:block;box-shadow:0 2px 8px rgba(0,0,0,.25)}
