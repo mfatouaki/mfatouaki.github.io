@@ -1,239 +1,198 @@
 ---
 layout: post
-title: "Automate WIM Offline Servicing in SCCM with PowerShell"
+title: "Automate Scheduled Updates for WIM in SCCM"
 date: 2024-01-12
 category: SCCM
-excerpt_text: "Keep your SCCM boot images and OS images patched automatically with a monthly scheduled task that injects the latest Windows updates using ADR and offline servicing."
+excerpt_text: "An ADR and a scheduled PowerShell script keep the WIM used by your master task sequence up to date every month."
 slug: automate-wim-offline-servicing-sccm
 ---
 
-Manually servicing WIM images in SCCM is tedious: download the latest cumulative update, mount the WIM, inject it with DISM, unmount, update the distribution point. Miss a month and you're deploying outdated images, extending the post-deployment Windows Update time, and failing security benchmarks.
+**Introduction**
 
-This post shows how to automate the full pipeline: an Automatic Deployment Rule (ADR) that keeps the latest updates available, and a monthly scheduled task that injects them into your Windows OS image automatically.
+I created a simple workflow to automatically install updates in the WIM (Windows Imaging Format) image used by the master Task Sequence, so it stays up to date.
+This approach removes the manual burden of offline servicing and ensures your deployments are always patched from day one.
 
----
+## **Step 1: Create the Automatic Deployment Rule (ADR)**
 
-## Architecture
+First, I created an **Automatic Deployment Rule (ADR)** in the SCCM console.
+
+![](https://mfatouaki.wordpress.com/wp-content/uploads/2024/01/image-5.png)
+
+**The Logic:** Each time the rule runs and identifies new updates, it adds them to an existing software update group named **“Windows 11 updates”**. By reusing the same group, the script always knows where to look for the latest patches.
+
+![](https://mfatouaki.wordpress.com/wp-content/uploads/2024/01/image-6.png)
+
+**Search Criteria used:**
+
+- **Product:** “Windows 11”
+- **Superseded:** No
+- **Update Classification:** “Critical Updates” OR “Security Updates” OR “Updates”
+
+![](https://mfatouaki.wordpress.com/wp-content/uploads/2024/01/image-7.png)
+
+**Step 2: Schedule the Automation**
+
+I scheduled the PowerShell script to run through a **Scheduled Task** on the SCCM site server once a month, specifically on the **second Thursday**. This timing is intentional: it allows the ADR (usually triggered on Patch Tuesday) to run first and acquire the updates.
+
+![](https://mfatouaki.wordpress.com/wp-content/uploads/2024/01/image-4.png)
+
+![](https://mfatouaki.wordpress.com/wp-content/uploads/2024/01/image-2.png)
+
+The task executes the script with the following parameters to target the specific image and update group:
 
 ```
-[ADR — Windows 11 Non-superseded CU]
-  → Downloads latest Cumulative + Security updates to SUG
-      ↓
-[Scheduled Task — 2nd Thursday of month, 02:00]
-  → Mounts WIM
-  → Injects updates from SUG
-  → Schedules image update in SCCM (Offline Servicing)
-  → Emails result with log attachment
+Powershell.exe -executionpolicy bypass -file "E:\_Automation\CM_WIMAutoUpdater\WIMAutoUpdater.ps1" -OSImageName "Windows 11" -UpdateGroupName "Desktop – Windows 11 – All updates*"
 ```
 
----
+![](https://mfatouaki.wordpress.com/wp-content/uploads/2024/01/image-3.png)
 
-## Step 1 — Configure the ADR
+## **The Script**
 
-The ADR keeps the update packages in SCCM ready for injection. Configure it to:
-
-| Setting | Value |
-|---------|-------|
-| Product | Windows 11 |
-| Update classification | Critical Updates, Security Updates, Updates (General) |
-| Superseded | **Not superseded** |
-| Required | ≥ 0 (download everything that matches) |
-| Package | Dedicated package for WIM servicing updates |
-| Deployment | No deployment (this ADR is for servicing only) |
-
-Schedule: **Weekly** — this ensures updates are downloaded promptly after Patch Tuesday.
-
-![Screenshot — Step 1 — Configure the ADR](https://mfatouaki.wordpress.com/wp-content/uploads/2024/01/image-5.png)
-
-![Screenshot — Step 1 — Configure the ADR](https://mfatouaki.wordpress.com/wp-content/uploads/2024/01/image-6.png)
-
-![Screenshot — Step 1 — Configure the ADR](https://mfatouaki.wordpress.com/wp-content/uploads/2024/01/image-7.png)
-
-![Screenshot — Step 1 — Configure the ADR](https://mfatouaki.wordpress.com/wp-content/uploads/2024/01/image-4.png)
-
-![Screenshot — Step 1 — Configure the ADR](https://mfatouaki.wordpress.com/wp-content/uploads/2024/01/image-2.png)
-
-![Screenshot — Step 1 — Configure the ADR](https://mfatouaki.wordpress.com/wp-content/uploads/2024/01/image-3.png)
-
-
----
-
-## Step 2 — The Servicing Script
+Below is the script, which may require adjustments such as ***the site code, WIM name, and software update group names*** to suit your specific environment. With these modifications, the script will be ready for use.
 
 ```powershell
 <#
 .SYNOPSIS
-    Monthly WIM offline servicing for SCCM OS images.
-    Runs on the 2nd Thursday of each month at 02:00 via Task Scheduler.
-    Injects all non-superseded updates from the designated software update group.
+Updates WIM OS image with the latest software updates from SCCM.
+
+.DESCRIPTION
+This script automates the process of applying software updates to a WIM in SCCM, using the most recent update group matching a specific naming pattern.
+
+.NOTES
+Version: 1.1
+Author: Mehdi Fatouaki
+Creation Date: 01/12/2024
+Last Modified: 02/06/2024
+Dependencies: ConfigurationManager module, SMTP server access
+
+.EXAMPLE
+Ensure necessary permissions and SCCM modules are installed. Modify the OS image and Software group name as needed.
 #>
 
-# ── Config ────────────────────────────────────────────────────────────────────
-$SiteCode       = "PS1"           # Your SCCM site code
-$SiteServer     = "cm01.contoso.local"
-$ImagePackageId = "PS100042"      # Package ID of your OS image in SCCM
-$UpdateGroupName = "WIM Servicing - Windows 11"  # Software Update Group name
-$LogPath        = "C:\Logs\WIMServicing"
-$EmailFrom      = "sccm@contoso.local"
-$EmailTo        = "infra@contoso.local"
-$SmtpServer     = "smtp.contoso.local"
-# ──────────────────────────────────────────────────────────────────────────────
+param (
+    [string]$OSImageName = "Windows 11 Enterprise",
+    [string]$UpdateGroupName = "Desktop - Windows 11 - All updates*"
+)
 
-if (-not (Test-Path $LogPath)) { New-Item -ItemType Directory -Path $LogPath | Out-Null }
-$LogFile = "$LogPath\WIMServicing_$(Get-Date -Format 'yyyyMMdd_HHmmss').log"
+# Initialize variables
+$timestamp = Get-Date -Format "yyyyMMdd_HHmmss"
+$logDir = "$PSScriptRoot\Script Logs Folder"
+$logFile = "$logDir\CM-WimAutoUpdater_$timestamp.log"
+$SCCMLog = "\\path\OfflineServicingMgr.log"
 
-function Write-Log ($msg) {
-    $line = "$(Get-Date -Format 'yyyy-MM-dd HH:mm:ss') | $msg"
-    Add-Content -Path $LogFile -Value $line
-    Write-Host $line
+# Email Configuration
+$smtpServer = ""
+$fromEmail = ""
+$toEmail = ""
+$emailSubject = "Windows 11 Master Image - Monthly Update"
+
+# Ensure the log directory exists
+if (-not (Test-Path -Path $logDir)) {
+    New-Item -ItemType Directory -Path $logDir | Out-Null
 }
 
-Write-Log "Starting WIM offline servicing."
-
-# ── Load ConfigMgr module ─────────────────────────────────────────────────────
-try {
-    $ModulePath = "$env:SMS_ADMIN_UI_PATH\..\ConfigurationManager.psd1"
-    if (-not (Test-Path $ModulePath)) {
-        $ModulePath = "C:\Program Files (x86)\Microsoft Endpoint Manager\AdminConsole\bin\ConfigurationManager.psd1"
-    }
-    Import-Module $ModulePath -ErrorAction Stop
-    Write-Log "ConfigMgr module loaded."
-} catch {
-    Write-Log "ERROR: Could not load ConfigMgr module. $_"
-    Exit 1
+# Function to write to the log file
+function Write-Log {
+    param (
+        [Parameter(Mandatory = $true)]
+        [string]$Message
+    )
+    $logMessage = "$(Get-Date -Format 'yyyy-MM-dd HH:mm:ss'): $Message"
+    Add-Content -Path $logFile -Value $logMessage
 }
 
-# ── Create PSDrive ────────────────────────────────────────────────────────────
-if (-not (Get-PSDrive -Name $SiteCode -ErrorAction SilentlyContinue)) {
-    New-PSDrive -Name $SiteCode -PSProvider CMSite -Root $SiteServer | Out-Null
-}
-Set-Location "$SiteCode`:\"
-
-# ── Get the update group and updates ─────────────────────────────────────────
-try {
-    $updateGroup = Get-CMSoftwareUpdateGroup -Name $UpdateGroupName -ErrorAction Stop
-    $updates     = Get-CMSoftwareUpdate -UpdateGroupId $updateGroup.CI_ID -IsExpired $false -IsSuperseded $false
-    Write-Log "Found $($updates.Count) updates in group '$UpdateGroupName'."
-} catch {
-    Write-Log "ERROR getting updates: $_"
-    Set-Location $HOME
-    Exit 1
-}
-
-# ── Schedule offline servicing for the OS image ───────────────────────────────
-try {
-    $image = Get-CMOperatingSystemImage -Id $ImagePackageId -ErrorAction Stop
-    Write-Log "Target image: $($image.Name) [$ImagePackageId]"
-
-    # Build update ID list
-    $updateIds = $updates | Select-Object -ExpandProperty CI_ID
-
-    # Schedule the offline servicing task
-    $schedule = New-CMSchedule -Start (Get-Date) -Nonrecurring
-    Invoke-CMOperatingSystemImageServicingSchedule `
-        -OperatingSystemImageId $ImagePackageId `
-        -SoftwareUpdateId $updateIds `
-        -Schedule $schedule
-
-    Write-Log "Offline servicing scheduled for $ImagePackageId with $($updateIds.Count) updates."
-} catch {
-    Write-Log "ERROR scheduling servicing: $_"
-    Set-Location $HOME
-    Exit 1
-}
-
-Set-Location $HOME
-
-# ── Send email ────────────────────────────────────────────────────────────────
-$subject = "WIM Servicing - $(Get-Date -Format 'yyyy-MM') — $($updates.Count) updates scheduled"
-$body = @"
-<html><body style="font-family: Segoe UI, sans-serif;">
-<h2>WIM Offline Servicing Report</h2>
-<p><strong>Date:</strong> $(Get-Date -Format 'dd/MM/yyyy HH:mm')</p>
-<p><strong>Image:</strong> $($image.Name) [$ImagePackageId]</p>
-<p><strong>Updates scheduled:</strong> $($updates.Count)</p>
-<p>See the attached log for full details.</p>
-</body></html>
+# Function to send email
+function Send-Email {
+    param (
+        [string]$Body,
+        [string]$Subject
+    )
+    $htmlBody = @"
+<html>
+<body>
+    <p>Hello Team,</p>
+    <p>$Body</p>
+    <p>Please check the attached logs for further information.</p>
+    <p>Kind regards,</p>
+    <p><font color="gray"><small>This script was executed at $Timestamp on $env:COMPUTERNAME by $env:USERNAME. Script located in $PSScriptRoot</small></font></p>
+</body>
+</html>
 "@
+    # Save the current location (SCCM context)
+    $currentLocation = Get-Location
+    # Switch to the file system provider context
+    Set-Location C:\
+
+    try {
+        Send-MailMessage -To $toEmail -From $fromEmail -Subject $Subject -Body $htmlBody -BodyAsHtml -SmtpServer $smtpServer -Attachments $logFile, $SCCMLog -Encoding UTF8
+    } catch {
+        Write-Log "Failed to send email: $_"
+    }
+
+    # Switch back to the previous location (SCCM context)
+    Set-Location $currentLocation
+}
+
+# Site configuration
+$SiteCode = "insert site code here" # Site code
+$ProviderMachineName = "Primary site server FQDN name" # SMS Provider machine name
+
+# Customizations
+$initParams = @{}
+#$initParams.Add("Verbose", $true) # Uncomment this line to enable verbose logging
+#$initParams.Add("ErrorAction", "Stop") # Uncomment this line to stop the script on any errors
+
+# Do not change anything below this line
+
+# Import the ConfigurationManager.psd1 module
+if((Get-Module ConfigurationManager) -eq $null) {
+    Import-Module "$($ENV:SMS_ADMIN_UI_PATH)\..\ConfigurationManager.psd1" @initParams
+}
+
+# Connect to the site's drive if it is not already present
+if((Get-PSDrive -Name $SiteCode -PSProvider CMSite -ErrorAction SilentlyContinue) -eq $null) {
+    New-PSDrive -Name $SiteCode -PSProvider CMSite -Root $ProviderMachineName @initParams
+}
+
+# Set the current location to be the site code.
+Set-Location "$($SiteCode):\" @initParams
 
 try {
-    Send-MailMessage `
-        -From $EmailFrom `
-        -To $EmailTo `
-        -Subject $subject `
-        -Body $body `
-        -BodyAsHtml `
-        -SmtpServer $SmtpServer `
-        -Attachments $LogFile
-    Write-Log "Email sent."
+    # Log start
+    Write-Log "Script started."
+
+    # Retrieve the OS image
+    $WinImage = Get-CMOperatingSystemImage -Name $OSImageName
+    Write-Log "Retrieved OS Image: $($WinImage.Name)"
+
+    # Retrieve the latest software update group
+    $WinSUGroup = Get-CMSoftwareUpdateGroup |
+    Where-Object { $_.LocalizedDisplayName -like $UpdateGroupName } |
+    Sort-Object -Property DateCreated -Descending |
+    Select-Object -First 1
+
+    if (-not $WinSUGroup) {
+        throw "No matching software update groups found."
+    }
+
+    Write-Log "Found software update group: $($WinSUGroup.LocalizedDisplayName)"
+
+    # Schedule the update
+    $updates = Get-CMSoftwareUpdate -UpdateGroupName $WinSUGroup.LocalizedDisplayName -Fast
+    if (-not $updates) {
+        throw "No software updates found in the matching group."
+    }
+
+    New-CMOperatingSystemImageUpdateSchedule -Name $WinImage.Name -SoftwareUpdate $updates -RunNow -ContinueOnError $True -UpdateDistributionPoint $True
+    Write-Log "Update schedule created successfully"
+
+    # Send success email
+    $emailBodySuccess = "Updates scheduled successfully."
+    Send-Email -Body $emailBodySuccess -Subject "$emailSubject - Success"
+
 } catch {
-    Write-Log "Could not send email: $_"
-}
-
-Write-Log "Done."
-```
-
----
-
-## Step 3 — Schedule the Task (2nd Thursday of Each Month)
-
-Standard cron expressions can't target "2nd Thursday" directly. Use this PowerShell to register the task with a monthly trigger:
-
-```powershell
-$action = New-ScheduledTaskAction `
-    -Execute "PowerShell.exe" `
-    -Argument "-ExecutionPolicy Bypass -NonInteractive -File C:\Scripts\Invoke-WIMServicing.ps1"
-
-# Monthly trigger on the 2nd Thursday
-$trigger = New-ScheduledTaskTrigger `
-    -Weekly `
-    -WeeksInterval 1 `
-    -DaysOfWeek Thursday `
-    -At "02:00"
-
-# This creates a weekly Thursday trigger; wrap with a script check for 2nd Thursday:
-# In the script, add at the top:
-# $today = Get-Date
-# $weekOfMonth = [math]::Ceiling($today.Day / 7)
-# if ($weekOfMonth -ne 2) { Write-Host "Not 2nd Thursday, exiting."; Exit 0 }
-
-$settings = New-ScheduledTaskSettingsSet `
-    -ExecutionTimeLimit (New-TimeSpan -Hours 4) `
-    -RunOnlyIfNetworkAvailable $true
-
-Register-ScheduledTask `
-    -TaskName "SCCM WIM Offline Servicing" `
-    -Action $action `
-    -Trigger $trigger `
-    -Settings $settings `
-    -User "DOMAIN\svc-sccmadmin" `
-    -RunLevel Highest
-```
-
-**2nd Thursday check** — add this at the top of the script:
-```powershell
-$weekOfMonth = [math]::Ceiling((Get-Date).Day / 7)
-if ($weekOfMonth -ne 2) {
-    Write-Host "Not 2nd Thursday of the month. Exiting."
-    Exit 0
+    Write-Log "An error occurred: $_"
+    $emailBodyFailure = "Failed to schedule updates : $_"
+    Send-Email -Body $emailBodyFailure -Subject "$emailSubject - Failure"
 }
 ```
-
----
-
-## Monitoring
-
-After the script runs, verify in the SCCM console:
-- **Software Library** → **Operating System Images** → right-click → **Properties** → **Servicing Schedule**
-- Status shows **Scheduled**, then **Completed** once processing finishes
-- Check **DistMgr.log** and **PkgXferMgr.log** on the site server for distribution point update progress
-
----
-
-## Notes
-
-- Offline servicing can take 30–90 minutes depending on the number of updates and the image size
-- Always keep a backup copy of your .wim before the first automated run
-- Test with a non-production image package first
-- The `Invoke-CMOperatingSystemImageServicingSchedule` cmdlet requires SCCM admin console + appropriate rights on the site
-- If your image has multiple indices (e.g. Home + Pro), SCCM services all indices in the WIM by default
