@@ -1,32 +1,32 @@
 ---
 layout: default
-title: About
+title: About Me
 permalink: /about/
 ---
 <div class="wrap">
 <div class="about">
 
-# About
+# About Me
 
-I work with the Microsoft Modern Workplace stack: Intune, Entra ID, Microsoft 365 security, SCCM and endpoint management. My daily work is Windows 10/11 migrations, Zero Trust, Autopilot, Conditional Access and Defender.
+Hey 👋
 
-This blog is my technical reference. Each article covers something I had to research, that was not clearly documented, or that I solved the hard way. I write it for myself as much as for anyone with the same problem.
+I'm a Modern Workplace consultant, my day-to-day is Intune, endpoint management, and Microsoft 365 security in large enterprise environments.
 
-Scripts are tested, and personal data is removed from every screenshot.
+Over the years I've worked on a lot of real-world projects: Windows 10 to 11 migrations, Zero Trust rollouts, Autopilot deployments, co-management with SCCM, Entra ID hardening… the kind of stuff that looks simple on paper but gets messy fast in production.
 
-## Certifications
+On this blog, I share what actually works: lessons learned, technical guides, and the things I wish I'd found documented somewhere when I was troubleshooting at 11pm.
 
-<ul class="chips">
-  <li>SC-100</li><li>MS-102</li><li>MS-700</li><li>MS-500</li><li>MCT</li>
+If you're working on similar projects, or just want to exchange on Modern Workplace topics, feel free to reach out.
+
+Email: <a href="mailto:mehdi.fatouaki.pro@gmail.com">mehdi.fatouaki.pro@gmail.com</a>
+
+<ul class="badges">
+  <li><img src="https://mfatouaki.wordpress.com/wp-content/uploads/2024/01/mct-program-badge-208pixel.png" alt="Microsoft Certified Trainer (MCT)" loading="lazy"></li>
+  <li><img src="https://mfatouaki.wordpress.com/wp-content/uploads/2024/01/image.png" alt="Microsoft Certified: Cybersecurity Architect Expert" loading="lazy"></li>
+  <li><img src="https://mfatouaki.wordpress.com/wp-content/uploads/2024/01/microsoft365-enterprise-adminstrator-expert-600x600-1.png" alt="Microsoft 365 Certified: Enterprise Administrator Expert" loading="lazy"></li>
 </ul>
 
-## Topics
-
-<ul class="chips">
-  <li>Intune</li><li>SCCM / ConfigMgr</li><li>Entra ID</li><li>Conditional Access</li><li>Autopilot</li><li>Microsoft Defender</li><li>Microsoft Purview</li><li>PowerShell / Graph API</li>
-</ul>
-
-<a class="btn" href="https://www.linkedin.com/in/mfatouaki" rel="noopener">Connect on LinkedIn</a>
+<a class="btn" href="https://www.linkedin.com/in/mehdif/" rel="noopener">LinkedIn</a>
 
 </div>
 </div>
