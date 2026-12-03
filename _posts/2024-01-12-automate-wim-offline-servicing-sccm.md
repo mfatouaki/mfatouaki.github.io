@@ -7,12 +7,12 @@ excerpt_text: "An ADR and a scheduled PowerShell script keep the WIM used by you
 slug: automate-wim-offline-servicing-sccm
 ---
 
-**Introduction**
+## Introduction
 
 I created a simple workflow to automatically install updates in the WIM (Windows Imaging Format) image used by the master Task Sequence, so it stays up to date.
 This approach removes the manual burden of offline servicing and ensures your deployments are always patched from day one.
 
-## **Step 1: Create the Automatic Deployment Rule (ADR)**
+## Step 1: Create the Automatic Deployment Rule (ADR)
 
 First, I created an **Automatic Deployment Rule (ADR)** in the SCCM console.
 
@@ -30,7 +30,7 @@ First, I created an **Automatic Deployment Rule (ADR)** in the SCCM console.
 
 ![](https://mfatouaki.wordpress.com/wp-content/uploads/2024/01/image-7.png)
 
-**Step 2: Schedule the Automation**
+## Step 2: Schedule the Automation
 
 I scheduled the PowerShell script to run through a **Scheduled Task** on the SCCM site server once a month, specifically on the **second Thursday**. This timing is intentional: it allows the ADR (usually triggered on Patch Tuesday) to run first and acquire the updates.
 
@@ -46,7 +46,7 @@ Powershell.exe -executionpolicy bypass -file "E:\_Automation\CM_WIMAutoUpdater\W
 
 ![](https://mfatouaki.wordpress.com/wp-content/uploads/2024/01/image-3.png)
 
-## **The Script**
+## The Script
 
 Below is the script, which may require adjustments such as ***the site code, WIM name, and software update group names*** to suit your specific environment. With these modifications, the script will be ready for use.
 

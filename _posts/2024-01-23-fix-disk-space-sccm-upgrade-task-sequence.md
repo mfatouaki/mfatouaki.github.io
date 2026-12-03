@@ -7,7 +7,7 @@ excerpt_text: "Add a disk space check and a conditional cleanup script to your S
 slug: fix-disk-space-sccm-upgrade-task-sequence
 ---
 
-**Introduction**
+## Introduction
 
 During large-scale Windows upgrade projects, disk space is often a blocking issue, especially when using Task Sequences.
 
@@ -17,7 +17,7 @@ To address this, I implemented a disk check and cleanup process directly within 
 
 Here is how I implemented this safeguard:
 
-## **Step 1: The Readiness Check**
+## Step 1: The Readiness Check
 
 First, I added a **Check Readiness** step named “Check Disk Space”. I configured it to ensure a minimum of **64000 MB** (approx. 64 GB) is available.
 
@@ -27,7 +27,7 @@ Crucially, I enabled the **“Continue on error”** option in the Options tab. 
 
 ![](https://mfatouaki.wordpress.com/wp-content/uploads/2024/01/2024-01-16_17h21_57.png)
 
-**Step 2: The Conditional Cleanup Script**
+## Step 2: The Conditional Cleanup Script
 
 I then created a second step using the **Run PowerShell Script** type, named “DiskCleanup”.
 
@@ -45,7 +45,7 @@ In the **Options** tab of the DiskCleanup step, I added a condition so it only l
 
 ![](https://mfatouaki.wordpress.com/wp-content/uploads/2024/01/2024-01-16_17h22_56.png)
 
-**The PowerShell Script**
+## The PowerShell Script
 
 Here is the script I used to clear out common “junk” files (Temp folders, CCMCache, and Windows Update logs) to reach the required 64 GB of free space.
 
