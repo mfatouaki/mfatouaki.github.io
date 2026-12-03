@@ -7,11 +7,11 @@ excerpt_text: "Convert registry changes to PowerShell with reg2ps and reuse a de
 slug: intune-proactive-remediation-script-template
 ---
 
-**Introduction**
+## Introduction
 
 If you need to change a registry key on a device with PowerShell, this article will help you. Note: Microsoft now calls Proactive Remediations “Remediations” in Intune.
 
-**Steps**
+## Steps
 
 First, set the keys manually on a computer and export them.
 
@@ -23,7 +23,7 @@ Go to [reg2ps.azurewebsites.net](https://reg2ps.azurewebsites.net/), a Registry 
 
 Copy the If-Else part and paste it into my templates below to create your remediation scripts.
 
-### **Proactive Remediation Templates**
+## Proactive Remediation Templates
 
 1. **DETECTION SCRIPT**
 
