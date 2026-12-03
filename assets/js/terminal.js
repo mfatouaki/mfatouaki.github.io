@@ -18,7 +18,7 @@
   }
   var cmds = {
     help: function () {
-      ['Commands:', '  ls [topic]    list articles (topics: ' + topicsList() + ')', '  open <n>      open article number n', '  whoami        who writes this blog', '  certs         certifications', '  github        open GitHub', '  linkedin      open LinkedIn', '  theme         switch light / dark', '  clear         clear the screen'].forEach(function (l) { line(l, 'd'); });
+      ['Commands:', '  ls [topic]    list articles (topics: ' + topicsList() + ')', '  grep <word>   search inside all articles', '  stack         tools I work with', '  open <n>      open article number n', '  whoami        who writes this blog', '  certs         certifications', '  github        open GitHub', '  linkedin      open LinkedIn', '  theme         switch light / dark', '  clear         clear the screen'].forEach(function (l) { line(l, 'd'); });
     },
     ls: function (a) {
       var t = (a[0] || '').toLowerCase(), n = 0;
@@ -37,6 +37,31 @@
     github: function () { line('Opening GitHub ...', 'd'); window.open('https://github.com/mfatouaki', '_blank', 'noopener'); },
     linkedin: function () { line('Opening LinkedIn ...', 'd'); window.open('https://www.linkedin.com/in/mehdif/', '_blank', 'noopener'); },
     theme: function () { var b = document.getElementById('toggle-theme'); if (b) b.click(); line('Theme: ' + document.documentElement.getAttribute('data-theme'), 'd'); },
+    stack: function () {
+      [['Intune', 'Win32 apps, remediations, Autopilot'], ['Entra ID', 'Conditional Access, device lifecycle'], ['Defender', 'MDE onboarding, ASR, policies'], ['SCCM', 'Task sequences, WIM servicing'], ['Purview', 'Labels, DLP, eDiscovery'], ['PowerShell', 'Graph API, automation']].forEach(function (r) { line((r[0] + '          ').slice(0, 11) + r[1], 'd'); });
+    },
+    grep: function (a) {
+      var q = a.join(' ').toLowerCase();
+      if (!q) return line('Usage: grep <word>', 'err');
+      var url = document.getElementById('search').getAttribute('data-index');
+      line('Searching ' + posts.length + ' articles ...', 'd');
+      fetch(url).then(function (r) { return r.json(); }).then(function (d) {
+        var n = 0;
+        d.forEach(function (p) {
+          var t = (p.text || ''), i = t.toLowerCase().indexOf(q), ti = p.title.toLowerCase().indexOf(q);
+          if (i < 0 && ti < 0) return;
+          n++;
+          var row = document.createElement('div'), a2 = document.createElement('a');
+          a2.href = p.url; a2.textContent = p.title; row.appendChild(a2); out.appendChild(row);
+          if (i >= 0) line('  ...' + t.slice(Math.max(0, i - 40), i + q.length + 50).replace(/\s+/g, ' ') + '...', 'd');
+        });
+        if (!n) line('No match for: ' + q, 'err');
+        body.scrollTop = body.scrollHeight;
+      });
+    },
+    sudo: function () { line('Nice try. You are not an administrator here.', 'err'); },
+    rm: function () { line('Access denied. Tamper protection is on.', 'err'); },
+    exit: function () { line('There is nowhere to go. Try: ls', 'd'); },
     clear: function () { out.innerHTML = ''; var b = document.getElementById('term-boot'); if (b) b.remove(); }
   };
   cmds.cat = cmds.open; cmds.dir = cmds.ls; cmds.cls = cmds.clear; cmds['?'] = cmds.help;
@@ -54,5 +79,17 @@
     else if (e.key === 'Tab') { e.preventDefault(); var v = input.value.toLowerCase(); if (v) { var m = Object.keys(cmds).filter(function (k) { return k.indexOf(v) === 0; }); if (m.length === 1) input.value = m[0]; } }
   });
   term.addEventListener('click', function (e) { if (e.target.tagName !== 'A' && !window.getSelection().toString()) input.focus({ preventScroll: true }); });
+    // auto-typed intro command
+  if (!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+    var intro = 'whoami', k = 0;
+    setTimeout(function () {
+      if (input.value || hist.length) return;
+      var iv = setInterval(function () {
+        if (input.value.length > k) { clearInterval(iv); return; }
+        input.value = intro.slice(0, ++k);
+        if (k === intro.length) { clearInterval(iv); setTimeout(function () { if (input.value === intro) { input.value = ''; run(intro); } }, 400); }
+      }, 90);
+    }, 1200);
+  }
   chips.addEventListener('click', function (e) { var c = e.target.getAttribute && e.target.getAttribute('data-cmd'); if (c) run(c); });
 })();
