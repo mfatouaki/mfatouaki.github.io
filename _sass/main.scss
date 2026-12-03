@@ -254,3 +254,18 @@ mark,.hl{background:linear-gradient(transparent 55%,var(--mark) 55%);color:inher
 
 .tool--ico{padding:0;width:38px;justify-content:center;text-decoration:none}
 @media (max-width:640px){.tool--ico{display:none}}
+
+/* Interactive terminal */
+.term__body{max-height:330px;overflow-y:auto;cursor:text}
+.term__body pre{padding-bottom:0}
+#term-out{padding:0 20px;font:.84rem/1.7 var(--mono);color:#DCE6EC;white-space:pre-wrap;word-break:break-word}
+#term-out .c{color:#6FD8D3}#term-out .d{color:#9FB0BB}#term-out .ok{color:#8BE28B}#term-out .err{color:#F0A0A0}
+#term-out a{color:#DCE6EC;text-decoration:none;white-space:pre}
+#term-out a:hover,#term-out a:focus-visible{color:#6FD8D3;text-decoration:underline}
+.term__line{display:flex;gap:8px;align-items:center;padding:0 20px 18px;font:.84rem/1.7 var(--mono)}
+.term__line label{color:#6FD8D3;white-space:nowrap}
+.term__line input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:#DCE6EC;font:inherit;caret-color:#6FD8D3;padding:0}
+.term:focus-within{border-color:#2B8F8B;box-shadow:0 18px 50px rgba(14,32,43,.22),0 0 0 2px rgba(60,196,190,.35)}
+.term__chips{display:flex;gap:8px;align-items:center;padding:10px 14px;background:#152029;border-top:1px solid #1F2C36;font:500 .8rem var(--head);color:#8FA0AC;flex-wrap:wrap}
+.term__chips button{font:.8rem var(--mono);background:#0E161D;color:#DCE6EC;border:1px solid #2A3A46;border-radius:6px;padding:3px 10px;cursor:pointer}
+.term__chips button:hover{border-color:#6FD8D3;color:#6FD8D3}
