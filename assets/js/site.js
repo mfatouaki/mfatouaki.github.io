@@ -20,6 +20,8 @@
     });
   });
 
+  if (location.hash && topics.length) { var h = location.hash.slice(1); topics.forEach(function (b) { if (b.getAttribute('data-topic') === h) b.click(); }); }
+
   /* Post: code boxes, TOC, lightbox */
   var body = $('#post-body');
   if (body) {
