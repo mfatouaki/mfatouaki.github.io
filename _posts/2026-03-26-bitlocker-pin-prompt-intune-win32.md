@@ -29,7 +29,6 @@ First, ensure your Intune configuration profile is set to allow the use of a PIN
 To ensure the PIN prompt appears in the user’s interactive session rather than the background, we use **ServiceUI.exe**.
 
 - **Install command:** ServiceUI.exe -process:explorer.exe Install.bat.
-- **Uninstall command:** ServiceUI.exe -process:explorer.exe Install.bat.
 - **Install behavior:** Set to **System**.
 - **Device restart behavior:** App install may force a device restart.
 
