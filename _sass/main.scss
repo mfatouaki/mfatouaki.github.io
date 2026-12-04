@@ -486,3 +486,17 @@ body :is(h1,h2,h3,h4){font-weight:500!important;letter-spacing:-.02em}
 .hero .btn--ghost{background:transparent;color:var(--ink);border:1px solid var(--rule)}
 .hero .btn--ghost:hover{background:var(--raised);color:var(--ink);border-color:var(--ink)}
 @media (max-width:760px){.hero{padding:44px 0 48px}.hero__cta .btn--ghost{flex-basis:100%}}
+
+/* Articles page: same ls-style rows as home */
+.rows .row a{grid-template-columns:104px minmax(0,1fr);column-gap:28px;row-gap:5px;padding:22px 10px;align-items:baseline;transition:background .15s}
+.rows .row a:hover,.rows .row a:focus-visible{background:var(--raised)}
+.rows .row__meta{grid-column:1;grid-row:1/4;align-self:start;text-align:left;display:block;font:500 .82rem var(--mono);padding-top:3px}
+.rows .row__topic{color:var(--muted);font-weight:500}
+.rows .row__title{grid-column:2;grid-row:1;font-size:1.2rem;font-weight:500}
+.rows .row__desc{grid-column:2;grid-row:2;font-size:.97rem}
+.rows .row__facts{grid-column:2;grid-row:3;font:.8rem var(--mono);gap:14px}
+@media (max-width:760px){
+ .rows .row a{grid-template-columns:1fr;padding:20px 4px}
+ .rows .row__meta,.rows .row__title,.rows .row__desc,.rows .row__facts{grid-column:1;grid-row:auto}
+}
+.rows .row{padding-left:0;border-left:0}.rows .row:hover{border-left-color:transparent}
