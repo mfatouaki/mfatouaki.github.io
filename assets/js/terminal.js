@@ -78,17 +78,5 @@
     else if (e.key === 'Tab') { e.preventDefault(); var v = input.value.toLowerCase(); if (v) { var m = Object.keys(cmds).filter(function (k) { return k.indexOf(v) === 0; }); if (m.length === 1) input.value = m[0]; } }
   });
   term.addEventListener('click', function (e) { if (e.target.tagName !== 'A' && !window.getSelection().toString()) input.focus({ preventScroll: true }); });
-    // auto-typed intro command
-  if (!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) {
-    var intro = 'help', k = 0;
-    setTimeout(function () {
-      if (input.value || hist.length) return;
-      var iv = setInterval(function () {
-        if (input.value.length > k) { clearInterval(iv); return; }
-        input.value = intro.slice(0, ++k);
-        if (k === intro.length) { clearInterval(iv); setTimeout(function () { if (input.value === intro) { input.value = ''; run(intro); } }, 400); }
-      }, 90);
-    }, 1200);
-  }
   chips.addEventListener('click', function (e) { var c = e.target.getAttribute && e.target.getAttribute('data-cmd'); if (c) run(c); });
 })();
