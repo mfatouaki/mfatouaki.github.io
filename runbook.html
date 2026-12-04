@@ -1,13 +1,13 @@
 ---
 layout: default
-title: Toolbox
-permalink: /toolbox/
+title: Runbook
+permalink: /runbook/
 ---
-{% assign items = site.data.toolbox %}
+{% assign items = site.data.runbook %}
 {% assign topics = items | map: 'topic' | uniq %}
 <div class="wrap tbx">
   <section class="intro intro--page">
-    <h1>Toolbox</h1>
+    <h1>Runbook</h1>
     <p class="tbx__lead">{{ items.size }} commands and log paths I use when troubleshooting Intune, Entra ID, Defender and SCCM. Read-only unless the note says otherwise.</p>
   </section>
 
