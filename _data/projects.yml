@@ -1,4 +1,4 @@
-- name: PSADT-JSON-version-2
+- name: PSADT-JSON-deployment-Template
   title: PSADT JSON deployment template
   note: One reusable PSAppDeployToolkit package. Describe install, uninstall, prerequisites and detection in app.json. Exports the Intune detection script from the same file.
   tags: [PSADT, Intune, PowerShell]
