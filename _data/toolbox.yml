@@ -37,7 +37,7 @@
 
 - topic: Entra ID
   title: Is there a Primary Refresh Token?
-  note: AzureAdPrt : YES means the user has a valid PRT. NO explains most silent SSO failures.
+  note: AzureAdPrt YES means the user has a valid PRT. NO explains most silent SSO failures.
   cmd: |
     dsregcmd /status | Select-String "AzureAdPrt"
 
