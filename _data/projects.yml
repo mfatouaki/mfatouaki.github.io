@@ -1,3 +1,7 @@
+- name: Intune-Bios-Manager
+  title: Intune BIOS manager
+  note: Builds HP and Dell BIOS packages, publishes them to Intune as Win32 apps with Graph, and installs them with battery, BitLocker and restart checks.
+  tags: [Intune, BIOS, PowerShell, Graph]
 - name: PSADT-JSON-deployment-Template
   title: PSADT JSON deployment template
   note: One reusable PSAppDeployToolkit package. Describe install, uninstall, prerequisites and detection in app.json. Exports the Intune detection script from the same file.
