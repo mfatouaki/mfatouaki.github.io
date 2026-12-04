@@ -113,9 +113,9 @@ Auto-labeling automatically applies labels to content matching SIT (Sensitive In
 
 ### Two Modes
 
-**Client-side (simulation)** — The label is suggested to the user in Office.
+**Client-side** — Applied when users edit documents or write emails in Office apps. The label is recommended or applied, and the user decides to accept or reject it.
 
-**Service-side (automatic)** — The label is applied directly in SharePoint/OneDrive/Exchange, with no user action.
+**Service-side (automatic)** — The label is applied directly to content at rest in SharePoint/OneDrive/Exchange, with no user action. This is the mode that supports **simulation**.
 
 ### Configuration
 
@@ -123,7 +123,7 @@ Auto-labeling automatically applies labels to content matching SIT (Sensitive In
 2. Create a new policy
 3. Choose workloads (Exchange, SharePoint, OneDrive)
 4. Define conditions using built-in or custom SITs
-5. **Always run in simulation mode first** before going live
+5. **Always run the policy in simulation mode first** before going live (service-side policies)
 
 > Always run the **simulation** for 7 to 14 days before enabling auto-labeling in production. Analyze results in Activity Explorer.
 
@@ -145,7 +145,8 @@ The AIP scanner labels files on Windows network shares and on-premises file serv
 
 ### Supported Operating Systems
 
-- Windows 10 / 11
+The scanner runs on Windows Server only:
+
 - Windows Server 2012 R2, 2016, 2019, 2022
 
 ### Installation and Configuration
