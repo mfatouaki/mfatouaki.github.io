@@ -1,32 +1,19 @@
 - name: SCCM-Driver-Bios-Manager
   title: SCCM driver and BIOS manager
   note: Builds HP driver and BIOS packages in ConfigMgr, then applies them in a task sequence. BIOS updates have no downgrade, no forced restart and a BitLocker check.
-  tags: [SCCM, PowerShell, HP]
-- name: Intune-App-Automation
-  title: Intune app automation
-  note: Scripts to package and publish apps to Intune without manual steps.
-  tags: [Intune, PowerShell]
-- name: PSADT-JSON-version-2
-  title: PSADT JSON configuration
-  note: Drive PowerShell App Deployment Toolkit installs from a JSON file instead of editing scripts.
-  tags: [PSADT, PowerShell]
+  tags:
+  - SCCM
+  - PowerShell
+  - HP
 - name: Intune---Bitlocker-PIN-Prompt
   title: BitLocker PIN prompt
   note: Ask users to set a BitLocker startup PIN, deployed as a Win32 app from Intune.
-  tags: [BitLocker, Intune]
+  tags:
+  - BitLocker
+  - Intune
 - name: Intune-Windows-Update-Compliace-Power-BI-Report-
   title: Windows Update compliance report
   note: Power BI report on Windows Update compliance from Intune data.
-  tags: [Power BI, Intune]
-- name: OneDrive_BlockedFilesHandler
-  title: OneDrive blocked files handler
-  note: Find and handle files that OneDrive blocks from syncing.
-  tags: [OneDrive, PowerShell]
-- name: M365-Scripts-Library
-  title: M365 scripts library
-  note: Scripts for Microsoft 365 administration.
-  tags: [M365, PowerShell]
-- name: Powershell-Scripts
-  title: PowerShell scripts
-  note: PowerShell scripts I use as a Modern Desktop Engineer.
-  tags: [PowerShell]
+  tags:
+  - Power BI
+  - Intune
