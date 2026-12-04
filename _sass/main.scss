@@ -507,3 +507,7 @@ body :is(h1,h2,h3,h4){font-weight:500!important;letter-spacing:-.02em}
 .foot__sync{margin:4px 0 0;font:.78rem var(--mono);color:var(--muted)}
 
 .fun{display:block;max-width:100%;height:auto;margin:32px 0;border-radius:8px}
+
+.author__cta{margin-top:0;white-space:nowrap}
+.author p:last-of-type{margin-bottom:0}
+@media (max-width:900px){.author__cta{justify-self:start}}
