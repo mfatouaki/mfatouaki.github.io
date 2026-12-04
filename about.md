@@ -26,7 +26,7 @@ Email: <a href="mailto:mehdi.fatouaki.pro@gmail.com">mehdi.fatouaki.pro@gmail.co
   <li><img src="https://mfatouaki.wordpress.com/wp-content/uploads/2024/01/microsoft365-enterprise-adminstrator-expert-600x600-1.png" alt="Microsoft 365 Certified: Enterprise Administrator Expert" loading="lazy"></li>
 </ul>
 
-<a class="btn" href="https://www.linkedin.com/in/mehdif/" rel="noopener">LinkedIn</a>
+<div class="about__cta"><a class="btn" href="https://www.linkedin.com/in/mehdif/" rel="noopener">LinkedIn</a> <a class="btn btn--ghost" href="https://github.com/mfatouaki" rel="noopener">GitHub</a></div>
 
 </div>
 </div>

@@ -500,3 +500,6 @@ body :is(h1,h2,h3,h4){font-weight:500!important;letter-spacing:-.02em}
  .rows .row__meta,.rows .row__title,.rows .row__desc,.rows .row__facts{grid-column:1;grid-row:auto}
 }
 .rows .row{padding-left:0;border-left:0}.rows .row:hover{border-left-color:transparent}
+
+.about__cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}.about__cta .btn{margin-top:0}
+.about .btn--ghost:hover{background:var(--raised);color:var(--ink);border-color:var(--ink)}
