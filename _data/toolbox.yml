@@ -128,3 +128,63 @@
   note: Merges the ETL traces into one text file on the desktop.
   cmd: |
     Get-WindowsUpdateLog -LogPath "$env:USERPROFILE\Desktop\WindowsUpdate.log"
+
+- topic: Intune
+  title: Export the Autopilot hardware hash
+  note: Run as administrator on the device. The script comes from the PowerShell Gallery.
+  cmd: |
+    Install-Script -Name Get-WindowsAutopilotInfo -Force
+    Get-WindowsAutopilotInfo -OutputFile C:\HWID\AutopilotHWID.csv
+
+- topic: Intune
+  title: Autopilot event log
+  note: Shows the deployment steps and the error code when the OOBE or ESP fails.
+  cmd: |
+    Get-WinEvent -LogName "Microsoft-Windows-ModernDeployment-Diagnostics-Provider/Autopilot" -MaxEvents 30 |
+      Format-Table TimeCreated, Id, Message -Wrap
+
+- topic: Intune
+  title: List non-compliant devices
+  note: Needs the Microsoft.Graph.DeviceManagement module and DeviceManagementManagedDevices.Read.All. Read only.
+  cmd: |
+    Connect-MgGraph -Scopes "DeviceManagementManagedDevices.Read.All"
+    Get-MgDeviceManagementManagedDevice -Filter "complianceState eq 'noncompliant'" -All |
+      Select-Object DeviceName, UserPrincipalName, OperatingSystem, ComplianceState
+
+- topic: Entra ID
+  title: List Conditional Access policies and their state
+  note: Needs the Microsoft.Graph.Identity.SignIns module and Policy.Read.All. Read only.
+  cmd: |
+    Connect-MgGraph -Scopes "Policy.Read.All"
+    Get-MgIdentityConditionalAccessPolicy | Select-Object DisplayName, State
+
+- topic: Entra ID
+  title: Device registration event log
+  note: Join and registration errors, including Windows Hello for Business provisioning problems.
+  cmd: |
+    Get-WinEvent -LogName "Microsoft-Windows-User Device Registration/Admin" -MaxEvents 30 |
+      Format-Table TimeCreated, Id, Message -Wrap
+
+- topic: Windows
+  title: Reset the Windows Hello container
+  note: Deletes the user's Hello PIN and keys on this device. The user must set up Hello again. Run in the user session.
+  cmd: |
+    certutil -DeleteHelloContainer
+
+- topic: Windows
+  title: Windows Update policies applied to the device
+  note: Compare these values with your Intune update rings and feature update profiles.
+  cmd: |
+    Get-ItemProperty "HKLM:\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate" -ErrorAction SilentlyContinue
+
+- topic: Windows
+  title: Windows version and build
+  note: WindowsVersion gives the release, for example 24H2.
+  cmd: |
+    Get-ComputerInfo | Select-Object WindowsProductName, WindowsVersion, OsBuildNumber
+
+- topic: Windows
+  title: Is Delivery Optimization using the cache server?
+  note: Look at BytesFromCacheServer against BytesFromHttp to see if Connected Cache is serving the download.
+  cmd: |
+    Get-DeliveryOptimizationStatus | Format-List FileId, Status, BytesFromCacheServer, BytesFromHttp

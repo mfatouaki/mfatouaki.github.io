@@ -24,6 +24,18 @@ layout: default
     </nav>
   </div>
 
+  {% assign related = site.posts | where: "category", page.category | where_exp: "p", "p.url != page.url" %}
+  {% if related.size > 0 %}
+  <section class="related" aria-labelledby="related-h">
+    <h2 id="related-h">More on {{ page.category }}</h2>
+    <ul>
+      {% for p in related limit: 2 %}
+      <li><a href="{{ p.url | relative_url }}"><strong>{{ p.title }}</strong><span>{{ p.excerpt_text }}</span></a></li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+
   <nav class="pager" aria-label="More articles">
     {% if page.previous %}<a class="prev" href="{{ page.previous.url | relative_url }}"><small>Newer</small><strong>{{ page.previous.title }}</strong></a>{% else %}<span></span>{% endif %}
     {% if page.next %}<a class="next" href="{{ page.next.url | relative_url }}"><small>Older</small><strong>{{ page.next.title }}</strong></a>{% else %}<span></span>{% endif %}
