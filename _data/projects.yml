@@ -1,3 +1,7 @@
+- name: Intune-App-Automation
+  title: Intune app automation
+  note: Keeps third-party Win32 apps up to date in Intune. Checks vendor sources, verifies the installer, packages it and publishes it with Graph, with supersedence and your assignments. WPF console and 34 app profiles.
+  tags: [Intune, Win32, PowerShell, Graph]
 - name: Intune-Bios-Manager
   title: Intune BIOS manager
   note: Builds HP and Dell BIOS packages, publishes them to Intune as Win32 apps with Graph, and installs them with battery, BitLocker and restart checks.
