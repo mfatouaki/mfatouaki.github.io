@@ -476,3 +476,13 @@ body :is(h1,h2,h3,h4){font-weight:500!important;letter-spacing:-.02em}
  .tiles .tile__topic,.tiles .tile__title,.tiles .tile__desc,.tiles .tile__meta{grid-column:1;grid-row:auto}
  .tiles li:first-child .tile__title{font-size:1.4rem}
 }
+
+/* Hero: more presence */
+.hero{padding:96px 0 88px}
+.hero h1{font-size:clamp(2rem,4.4vw,3.3rem);line-height:1.12;margin:0 0 22px}
+.hero p.hero__lead{font-family:var(--body);font-size:1.25rem;line-height:1.55;color:var(--ink);max-width:34ch;margin:0 0 14px}
+.hero p.hero__tags{margin:0 0 6px;font-size:.95rem}
+.hero__cta{margin-top:32px}
+.hero .btn--ghost{background:transparent;color:var(--ink);border:1px solid var(--rule)}
+.hero .btn--ghost:hover{background:var(--raised);color:var(--ink);border-color:var(--ink)}
+@media (max-width:760px){.hero{padding:44px 0 48px}.hero__cta .btn--ghost{flex-basis:100%}}
