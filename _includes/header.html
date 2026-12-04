@@ -3,6 +3,7 @@
     <a class="brand" href="{{ '/' | relative_url }}"><img class="brand__logo" src="{{ '/assets/img/logo.svg' | relative_url }}" alt="" width="30" height="30"><span>Mehdi Fatouaki</span></a>
     <nav class="nav" aria-label="Main">
       <a href="{{ '/articles/' | relative_url }}"{% if page.url == '/articles/' or page.layout == 'post' %} aria-current="page"{% endif %}>Articles</a>
+      <a href="{{ '/toolbox/' | relative_url }}"{% if page.url == '/toolbox/' %} aria-current="page"{% endif %}>Toolbox</a>
       <a href="{{ '/about/' | relative_url }}"{% if page.url == '/about/' %} aria-current="page"{% endif %}>About</a>
     </nav>
     <div class="tools">
