@@ -51,13 +51,6 @@
       Select-Object DisplayName, OperatingSystem, ApproximateLastSignInDateTime
 
 - topic: Defender
-  title: Antivirus status
-  note: AMRunningMode shows Normal, Passive or EDR Block mode. Check signature age first.
-  cmd: |
-    Get-MpComputerStatus | Select-Object AMServiceEnabled, RealTimeProtectionEnabled, AMRunningMode,
-      AntivirusSignatureVersion, AntivirusSignatureLastUpdated
-
-- topic: Defender
   title: Effective Defender settings
   note: What the device actually applies after Intune, GPO and local settings are merged.
   cmd: |
@@ -70,32 +63,12 @@
     Get-ItemProperty "HKLM:\SOFTWARE\Microsoft\Windows Advanced Threat Protection\Status" | Select-Object OnboardingState
     Get-Service Sense
 
-- topic: Defender
-  title: Update signatures and run a quick scan
-  note: Handy to confirm the device can reach Microsoft update sources.
-  cmd: |
-    Update-MpSignature
-    Start-MpScan -ScanType QuickScan
-
-- topic: SCCM
-  title: Most recent client logs
-  note: Logs live in C:\Windows\CCM\Logs. Start with PolicyAgent, CcmMessaging, CoManagementHandler and WUAHandler.
-  cmd: |
-    Get-ChildItem C:\Windows\CCM\Logs | Sort-Object LastWriteTime -Descending |
-      Select-Object -First 10 Name, LastWriteTime
-
 - topic: SCCM
   title: Trigger a client action
   note: 021 machine policy retrieval, 022 policy evaluation, 113 software updates scan, 108 software updates deployment evaluation.
   cmd: |
     Invoke-CimMethod -Namespace root\ccm -ClassName SMS_Client -MethodName TriggerSchedule `
       -Arguments @{ sScheduleID = '{00000000-0000-0000-0000-000000000021}' }
-
-- topic: SCCM
-  title: Client installation log
-  note: First place to look when ccmsetup fails or the client does not install.
-  cmd: |
-    Get-Content C:\Windows\ccmsetup\Logs\ccmsetup.log -Tail 50
 
 - topic: SCCM
   title: Co-management workload decisions
@@ -123,12 +96,6 @@
   cmd: |
     gpresult /h "$env:TEMP\gpresult.html" /f
 
-- topic: Windows
-  title: Readable Windows Update log
-  note: Merges the ETL traces into one text file on the desktop.
-  cmd: |
-    Get-WindowsUpdateLog -LogPath "$env:USERPROFILE\Desktop\WindowsUpdate.log"
-
 - topic: Intune
   title: Export the Autopilot hardware hash
   note: Run as administrator on the device. The script comes from the PowerShell Gallery.
@@ -142,21 +109,6 @@
   cmd: |
     Get-WinEvent -LogName "Microsoft-Windows-ModernDeployment-Diagnostics-Provider/Autopilot" -MaxEvents 30 |
       Format-Table TimeCreated, Id, Message -Wrap
-
-- topic: Intune
-  title: List non-compliant devices
-  note: Needs the Microsoft.Graph.DeviceManagement module and DeviceManagementManagedDevices.Read.All. Read only.
-  cmd: |
-    Connect-MgGraph -Scopes "DeviceManagementManagedDevices.Read.All"
-    Get-MgDeviceManagementManagedDevice -Filter "complianceState eq 'noncompliant'" -All |
-      Select-Object DeviceName, UserPrincipalName, OperatingSystem, ComplianceState
-
-- topic: Entra ID
-  title: List Conditional Access policies and their state
-  note: Needs the Microsoft.Graph.Identity.SignIns module and Policy.Read.All. Read only.
-  cmd: |
-    Connect-MgGraph -Scopes "Policy.Read.All"
-    Get-MgIdentityConditionalAccessPolicy | Select-Object DisplayName, State
 
 - topic: Entra ID
   title: Device registration event log
@@ -172,19 +124,8 @@
     certutil -DeleteHelloContainer
 
 - topic: Windows
-  title: Windows Update policies applied to the device
-  note: Compare these values with your Intune update rings and feature update profiles.
-  cmd: |
-    Get-ItemProperty "HKLM:\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate" -ErrorAction SilentlyContinue
-
-- topic: Windows
-  title: Windows version and build
-  note: WindowsVersion gives the release, for example 24H2.
-  cmd: |
-    Get-ComputerInfo | Select-Object WindowsProductName, WindowsVersion, OsBuildNumber
-
-- topic: Windows
   title: Is Delivery Optimization using the cache server?
   note: Look at BytesFromCacheServer against BytesFromHttp to see if Connected Cache is serving the download.
   cmd: |
     Get-DeliveryOptimizationStatus | Format-List FileId, Status, BytesFromCacheServer, BytesFromHttp
+
