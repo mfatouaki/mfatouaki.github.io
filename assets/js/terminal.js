@@ -18,7 +18,7 @@
   }
   var cmds = {
     help: function () {
-      ['Commands:', '  ls [topic]    list articles (topics: ' + topicsList() + ')', '  grep <word>   search inside all articles', '  stack         tools I work with', '  open <n>      open article number n', '  whoami        who writes this blog', '  certs         certifications', '  github        open GitHub', '  linkedin      open LinkedIn', '  theme         switch light / dark', '  clear         clear the screen'].forEach(function (l) { line(l, 'd'); });
+      ['Commands:', '  ls [topic]    list articles (topics: ' + topicsList() + ')', '  grep <word>   search inside all articles', '  stack         tools I work with', '  open <n>      open article number n', '  whoami        who writes this blog', '  github        open GitHub', '  linkedin      open LinkedIn', '  theme         switch light / dark', '  clear         clear the screen'].forEach(function (l) { line(l, 'd'); });
     },
     ls: function (a) {
       var t = (a[0] || '').toLowerCase(), n = 0;
@@ -33,7 +33,6 @@
     whoami: function () {
       line('mehdi fatouaki', 'ok'); line('Modern Workplace | Intune | Entra ID | Defender | SCCM | Purview', 'd');
     },
-    certs: function () { ['Cybersecurity Architect Expert  (SC-100)', 'Enterprise Administrator Expert  (MS-102)', 'MS-700', 'MS-500', 'Microsoft Certified Trainer  (MCT)'].forEach(function (l) { line(l, 'd'); }); },
     github: function () { line('Opening GitHub ...', 'd'); window.open('https://github.com/mfatouaki', '_blank', 'noopener'); },
     linkedin: function () { line('Opening LinkedIn ...', 'd'); window.open('https://www.linkedin.com/in/mehdif/', '_blank', 'noopener'); },
     theme: function () { var b = document.getElementById('toggle-theme'); if (b) b.click(); line('Theme: ' + document.documentElement.getAttribute('data-theme'), 'd'); },
