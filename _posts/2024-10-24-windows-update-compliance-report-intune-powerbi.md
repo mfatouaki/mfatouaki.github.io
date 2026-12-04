@@ -5,6 +5,8 @@ date: 2024-10-24
 category: Intune
 excerpt_text: "Intune reporting can be slow. Build your own Windows Update compliance report from a device export, with a Power BI template."
 slug: windows-update-compliance-report-intune-powerbi
+cover: https://mfatouaki.wordpress.com/wp-content/uploads/2024/10/image-16.png
+cover_alt: "App registration API permissions page"
 ---
 
 Tired of Waiting for Intune? Build Your Own Windows Update Compliance Report

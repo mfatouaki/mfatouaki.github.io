@@ -5,6 +5,8 @@ date: 2026-03-26
 category: Intune
 excerpt_text: "Deploy Microsoft Connected Cache: hardware, installation, DHCP and Intune configuration, and troubleshooting."
 slug: setting-up-microsoft-connected-cache-mcc-for-enterprise
+cover: https://mfatouaki.wordpress.com/wp-content/uploads/2026/03/image.png
+cover_alt: "Microsoft Connected Cache sizing table"
 ---
 
 ## **1. Introduction**
