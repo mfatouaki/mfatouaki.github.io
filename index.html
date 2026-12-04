@@ -55,6 +55,7 @@ title: Home
           <h3 class="tile__title"><span>{{ post.title }}</span></h3>
           <p class="tile__desc">{{ post.excerpt_text }}</p>
           <span class="tile__meta">{{ reading }} min read{% if shots > 0 %} &nbsp;|&nbsp; {{ shots }} screenshots{% endif %}</span>
+          {% if forloop.first and post.cover %}<span class="tile__thumb"><img src="{{ post.cover }}" alt="{{ post.cover_alt }}" width="1006" height="592" loading="eager"></span>{% endif %}
         </span>
       </a>
     </li>
