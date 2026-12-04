@@ -42,10 +42,10 @@ title: Home
 <section class="wrap block" aria-labelledby="latest-h">
   <div class="block__head">
     <h2 id="latest-h">Latest articles</h2>
-    <a href="{{ '/articles/' | relative_url }}">All {{ posts.size }} articles</a>
+    <a href="{{ '/articles/' | relative_url }}">All articles</a>
   </div>
   <ul class="tiles">
-    {% for post in posts limit: 4 %}
+    {% for post in posts limit: 8 %}
     {% include post-stats.html html=post.content %}
         <li>
       <a class="tile" href="{{ post.url | relative_url }}">
