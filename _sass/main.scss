@@ -503,3 +503,5 @@ body :is(h1,h2,h3,h4){font-weight:500!important;letter-spacing:-.02em}
 
 .about__cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}.about__cta .btn{margin-top:0}
 .about .btn--ghost:hover{background:var(--raised);color:var(--ink);border-color:var(--ink)}
+
+.foot__sync{margin:4px 0 0;font:.78rem var(--mono);color:var(--muted)}

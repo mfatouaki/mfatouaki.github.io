@@ -58,8 +58,11 @@
         body.scrollTop = body.scrollHeight;
       });
     },
-    sudo: function () { line('Nice try. You are not an administrator here.', 'err'); },
-    rm: function () { line('Access denied. Tamper protection is on.', 'err'); },
+    sudo: function () { line('Nice try. This is PowerShell.', 'err'); },
+    rm: function () { line('Blocked by Conditional Access. Contact your administrator.', 'err'); },
+    coffee: function () { line('Compliance state: Not compliant. Coffee level: 0.', 'd'); },
+    reboot: function () { line('Restart pending. Please save your work. (Nobody did.)', 'd'); },
+    ping: function () { line('Request timed out. Policy sync can take up to 8 hours.', 'd'); },
     exit: function () { line('There is nowhere to go. Try: ls', 'd'); },
     clear: function () { out.innerHTML = ''; var b = document.getElementById('term-boot'); if (b) b.remove(); }
   };
