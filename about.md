@@ -20,8 +20,6 @@ If you're working on similar projects, or just want to exchange on Modern Workpl
 
 Email: <a href="mailto:mehdi.fatouaki.pro@gmail.com">mehdi.fatouaki.pro@gmail.com</a>
 
-<img class="fun" src="{{ '/assets/img/coffee.svg' | relative_url }}" alt="Animated device status card. With an empty coffee cup the device is not compliant. After a coffee it is compliant." width="420" height="140" loading="lazy">
-
 <ul class="badges">
   <li><img src="https://mfatouaki.wordpress.com/wp-content/uploads/2024/01/mct-program-badge-208pixel.png" alt="Microsoft Certified Trainer (MCT)" loading="lazy"></li>
   <li><img src="https://mfatouaki.wordpress.com/wp-content/uploads/2024/01/image.png" alt="Microsoft Certified: Cybersecurity Architect Expert" loading="lazy"></li>
