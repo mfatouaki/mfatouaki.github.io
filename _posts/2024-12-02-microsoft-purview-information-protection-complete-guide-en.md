@@ -152,20 +152,23 @@ The scanner runs on Windows Server only:
 ### Installation and Configuration
 
 ```powershell
-# 1. Install the AIP client module
-Install-Module -Name AIPService
+# 1. Install the full Information Protection client on the Windows Server first
+#    (it provides the PurviewInformationProtection module)
 
 # 2. Install the scanner
-Install-AIPScanner -SqlServerInstance "SQLSERVER\Instance" -Cluster "ClusterName"
+Install-Scanner -SqlServerInstance "SQLSERVER\Instance" -Cluster "ClusterName"
 
-# 3. Authenticate the scanner
-Set-AIPAuthentication -AppId "<AppId>" -AppSecret "<Secret>" -TenantId "<TenantId>"
+# 3. Authenticate the scanner (app registered in Microsoft Entra ID)
+Set-Authentication -AppId "<AppId>" -AppSecret "<Secret>" -TenantId "<TenantId>" -DelegatedUser "<scanner@contoso.com>"
 
-# 4. Configure repositories
-Add-AIPScannerRepository -Path "\\server\share"
+# 4. Discovery first: no enforcement
+Set-ScannerContentScan -Schedule Manual -DiscoverInformationTypes PolicyOnly -Enforce Off
 
-# 5. Run a discovery scan
-Start-AIPScan -Reset
+# 5. Add a repository
+Add-ScannerRepository -OverrideContentScanJob Off -Path "\\server\share"
+
+# 6. Run a scan cycle
+Start-Scan
 ```
 
 ---
@@ -207,6 +210,8 @@ Exception : Group [Finance-Authorized]
 ## eDiscovery
 
 Microsoft Purview offers three levels of eDiscovery depending on your license.
+
+> This section describes the current eDiscovery experience in the Microsoft Purview portal. Microsoft retired the classic eDiscovery experiences, including classic Content Search, on August 31, 2025.
 
 ### Levels and Licenses
 
