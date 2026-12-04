@@ -64,6 +64,16 @@ title: Home
 </section>
 
 <section class="wrap block">
+  <a class="toolband" href="{{ '/toolbox/' | relative_url }}">
+    <div>
+      <h2>Toolbox</h2>
+      <p>{{ site.data.toolbox.size }} commands and log paths for troubleshooting Intune, Entra ID, Defender and SCCM. Copy, paste, done.</p>
+    </div>
+    <pre class="toolband__code" aria-hidden="true"><code>dsregcmd /status | Select-String "AzureAdPrt"</code></pre>
+  </a>
+</section>
+
+<section class="wrap block">
   <div class="author">
     <div class="author__text">
       <h2>Hi, I'm Mehdi.</h2>
