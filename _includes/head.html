@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="{{ '/assets/img/og.png' | absolute_url }}">
 <meta name="theme-color" content="#0B0D10" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#F4EFE6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
 {% if page.layout == 'post' %}
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"TechArticle","headline":{{ page.title | jsonify }},"description":{{ page_desc | strip_html | jsonify }},"image":"{{ '/assets/img/og.png' | absolute_url }}","mainEntityOfPage":"{{ page.url | absolute_url }}","author":{"@type":"Person","name":"{{ site.author.name }}","url":"{{ '/about/' | absolute_url }}"},"publisher":{"@type":"Person","name":"{{ site.author.name }}"}}
@@ -36,7 +36,7 @@
     var t = null;
     try { t = localStorage.getItem('theme'); } catch (e) {}
     if (t !== 'dark' && t !== 'light') {
-      t = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      t = 'dark';
     }
     document.documentElement.setAttribute('data-theme', t);
   })();
@@ -44,7 +44,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=JetBrains+Mono:wght@400..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
 <link rel="icon" type="image/svg+xml" href="{{ '/assets/img/favicon.svg' | relative_url }}">
 <link rel="icon" type="image/png" sizes="64x64" href="{{ '/assets/img/favicon.png' | relative_url }}">
