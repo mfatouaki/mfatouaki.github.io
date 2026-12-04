@@ -1,3 +1,7 @@
+- name: PSADT-JSON-version-2
+  title: PSADT JSON deployment template
+  note: One reusable PSAppDeployToolkit package. Describe install, uninstall, prerequisites and detection in app.json. Exports the Intune detection script from the same file.
+  tags: [PSADT, Intune, PowerShell]
 - name: SCCM-Driver-Bios-Manager
   title: SCCM driver and BIOS manager
   note: Builds HP driver and BIOS packages in ConfigMgr, then applies them in a task sequence. BIOS updates have no downgrade, no forced restart and a BitLocker check.
