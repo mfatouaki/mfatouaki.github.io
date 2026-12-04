@@ -10,7 +10,7 @@ permalink: /about/
 
 Hey 👋
 
-I'm a Modern Workplace consultant, my day-to-day is Intune, endpoint management, and Microsoft 365 security in large enterprise environments.
+I'm a Modern Workplace consultant, my day-to-day is Intune, endpoint management, and Microsoft 365 security.
 
 Over the years I've worked on a lot of real-world projects: Windows 10 to 11 migrations, Zero Trust rollouts, Autopilot deployments, co-management with SCCM, Entra ID hardening… the kind of stuff that looks simple on paper but gets messy fast in production.
 
