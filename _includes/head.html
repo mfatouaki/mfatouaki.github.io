@@ -11,7 +11,23 @@
 <meta property="og:type" content="{% if page.layout == 'post' %}article{% else %}website{% endif %}">
 <meta property="og:url" content="{{ page.url | absolute_url }}">
 <meta property="og:site_name" content="{{ site.title }}">
-<meta name="twitter:card" content="summary">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="{{ '/assets/img/og.png' | absolute_url }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{{ '/assets/img/og.png' | absolute_url }}">
+<meta name="theme-color" content="#0F1418" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F2F4F5" media="(prefers-color-scheme: light)">
+{% if page.layout == 'post' %}
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"TechArticle","headline":{{ page.title | jsonify }},"description":{{ page_desc | strip_html | jsonify }},"image":"{{ '/assets/img/og.png' | absolute_url }}","mainEntityOfPage":"{{ page.url | absolute_url }}","author":{"@type":"Person","name":"{{ site.author.name }}","url":"{{ '/about/' | absolute_url }}"},"publisher":{"@type":"Person","name":"{{ site.author.name }}"}}
+</script>
+{% else %}
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","name":"{{ site.title }}","url":"{{ '/' | absolute_url }}","author":{"@type":"Person","name":"{{ site.author.name }}","url":"{{ '/about/' | absolute_url }}","sameAs":["https://github.com/mfatouaki","https://www.linkedin.com/in/mehdif/"],"knowsAbout":["Microsoft Intune","Microsoft Entra ID","Microsoft Purview","Microsoft Defender","Configuration Manager","PowerShell"]}}
+</script>
+{% endif %}
 
 {% feed_meta %}
 
