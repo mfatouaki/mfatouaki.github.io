@@ -80,7 +80,7 @@
   term.addEventListener('click', function (e) { if (e.target.tagName !== 'A' && !window.getSelection().toString()) input.focus({ preventScroll: true }); });
     // auto-typed intro command
   if (!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) {
-    var intro = 'whoami', k = 0;
+    var intro = 'help', k = 0;
     setTimeout(function () {
       if (input.value || hist.length) return;
       var iv = setInterval(function () {
