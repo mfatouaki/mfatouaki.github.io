@@ -42,7 +42,6 @@ title: Home
 <section class="wrap block" aria-labelledby="latest-h">
   <div class="block__head">
     <h2 id="latest-h">Latest articles</h2>
-    <a href="{{ '/articles/' | relative_url }}">All articles</a>
   </div>
   <ul class="tiles">
     {% for post in posts limit: 8 %}
@@ -59,6 +58,7 @@ title: Home
     </li>
     {% endfor %}
   </ul>
+  <p class="more"><a class="btn" href="{{ '/articles/' | relative_url }}">All articles</a></p>
 </section>
 
 <section class="wrap block">
