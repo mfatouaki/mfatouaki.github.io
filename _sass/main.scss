@@ -435,3 +435,12 @@ html,body{overflow-x:clip}
 .proj__tags span{font-family:var(--mono);font-size:.74rem;padding:2px 9px;border:1px solid var(--rule);border-radius:999px;color:var(--muted)}
 @media (max-width:760px){.proj{grid-template-columns:minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){.proj__card{transition:none}.proj__card:hover{transform:none}}
+
+/* Mobile header v3: nav on its own row so four links always fit */
+@media (max-width:560px){
+  .bar__in{flex-wrap:wrap;height:auto;row-gap:2px;padding-block:8px 4px}
+  .brand{order:1}
+  .tools{order:2;margin-left:auto}
+  .nav{order:3;flex:1 0 100%;margin-right:0;justify-content:space-between;border-top:1px solid var(--rule);padding-top:4px}
+  .nav a{flex:1 1 0;text-align:center;padding:8px 4px;font-size:.92rem}
+}
