@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 140" role="img" aria-label="Animated device status card. With an empty coffee cup the device is not compliant. After a coffee it is compliant.">
+<style>
+text{font-family:ui-monospace,Consolas,'DejaVu Sans Mono',monospace}
+.fill{transform-box:fill-box;transform-origin:center bottom;animation:cup 7s ease-in-out infinite}
+.bad{animation:bad 7s steps(1) infinite}
+.good{animation:good 7s steps(1) infinite}
+.steam{animation:steam 7s ease-in-out infinite}
+@keyframes cup{0%,12%{transform:scaleY(0)}45%,88%{transform:scaleY(1)}100%{transform:scaleY(0)}}
+@keyframes bad{0%{opacity:1}48%{opacity:0}95%{opacity:1}100%{opacity:1}}
+@keyframes good{0%{opacity:0}48%{opacity:1}95%{opacity:0}100%{opacity:0}}
+@keyframes steam{0%,40%{opacity:0}55%,85%{opacity:.7}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.fill{animation:none;transform:scaleY(1)}.bad{animation:none;opacity:0}.good{animation:none;opacity:1}.steam{animation:none;opacity:.7}}
+</style>
+<rect x=".5" y=".5" width="419" height="139" rx="8" fill="#0B0D10" stroke="#2A3138"/>
+<g transform="translate(40,34)">
+<clipPath id="c"><path d="M0 12h60v34a14 14 0 0 1-14 14H14A14 14 0 0 1 0 46z"/></clipPath>
+<rect class="fill" x="0" y="12" width="60" height="48" fill="#C9A27A" clip-path="url(#c)"/>
+<path d="M0 12h60v34a14 14 0 0 1-14 14H14A14 14 0 0 1 0 46zM60 20h8a8 8 0 0 1 0 22h-8" fill="none" stroke="#E6EDF3" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<g class="steam" fill="none" stroke="#8D96A0" stroke-width="2.5" stroke-linecap="round"><path d="M18 2c-5 5 5 5 0 10"/><path d="M34 2c-5 5 5 5 0 10"/></g>
+</g>
+<text x="140" y="52" font-size="12" fill="#8D96A0">Device: DESKTOP-MEHDI</text>
+<text class="bad" x="140" y="82" font-size="16" fill="#F0A0A0">Compliance: Not compliant</text>
+<text class="bad" x="140" y="106" font-size="12" fill="#8D96A0">Reason: coffee level 0</text>
+<text class="good" x="140" y="82" font-size="16" fill="#E6EDF3">Compliance: Compliant</text>
+<text class="good" x="140" y="106" font-size="12" fill="#8D96A0">Reason: coffee level 100</text>
+</svg>
