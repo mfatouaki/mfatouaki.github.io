@@ -15,7 +15,7 @@ title: Home
     <div class="hero__text">
       <h1>Modern Workplace &amp; M365 Security</h1>
       <p class="hero__lead">Guides, scripts and fixes from real Intune and Microsoft 365 projects.</p>
-      <p class="hero__tags">Intune | Entra ID | Defender | SCCM | Purview</p>
+      <p class="hero__tags"><span data-topic="intune">Intune</span><span data-topic="entra-id">Entra ID</span><span data-topic="defender">Defender</span><span data-topic="sccm">SCCM</span><span data-topic="purview">Purview</span></p>
       <div class="hero__cta">
         <a class="btn" href="{{ '/articles/' | relative_url }}">Read the articles</a>
         <a class="btn btn--ghost" href="{{ '/projects/' | relative_url }}">See the projects</a>
@@ -49,7 +49,7 @@ title: Home
     {% for post in posts limit: 8 %}
     {% include post-stats.html html=post.content %}
         <li>
-      <a class="tile" href="{{ post.url | relative_url }}">
+      <a class="tile" data-topic="{{ post.category | slugify }}" href="{{ post.url | relative_url }}">
         <span class="tile__body">
           <span class="tile__topic">{{ post.category }}</span>
           <h3 class="tile__title"><span>{{ post.title }}</span></h3>

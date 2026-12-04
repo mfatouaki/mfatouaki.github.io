@@ -4,7 +4,7 @@ layout: default
 {% include post-stats.html html=content %}
 <article class="wrap post">
   <header class="post__head">
-    <a class="crumb" href="{{ '/articles/' | relative_url }}">{{ page.category }}</a>
+    <a class="crumb" data-topic="{{ page.category | slugify }}" href="{{ '/articles/' | relative_url }}">{{ page.category }}</a>
     <h1 class="post__title">{{ page.title }}</h1>
     {% if page.excerpt_text %}<p class="post-lead">{{ page.excerpt_text }}</p>{% endif %}
     <div class="post__meta">
