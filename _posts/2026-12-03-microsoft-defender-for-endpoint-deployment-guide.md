@@ -5,8 +5,6 @@ date: 2026-12-03
 category: Security
 excerpt_text: "Deploy Defender for Endpoint on Windows: prerequisites, onboarding with Intune or a script, security policies, antivirus migration, daily operations and troubleshooting."
 slug: microsoft-defender-for-endpoint-deployment-guide
-cover: https://mfatouaki.wordpress.com/wp-content/uploads/2026/12/mde-guide-enforcement-scope.png
-cover_alt: "Defender portal, Endpoints settings: enforcement scope for configuration management"
 ---
 
 This guide shows how to deploy Microsoft Defender for Endpoint (MDE) on Windows: prerequisites, initial settings, onboarding, security policies, migration from a third-party antivirus, daily operations and troubleshooting.

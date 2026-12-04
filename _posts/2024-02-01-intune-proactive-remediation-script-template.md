@@ -5,8 +5,6 @@ date: 2024-02-01
 category: Intune
 excerpt_text: "Convert registry changes to PowerShell with reg2ps and reuse a detection and remediation template for Intune."
 slug: intune-proactive-remediation-script-template
-cover: https://mfatouaki.wordpress.com/wp-content/uploads/2024/02/image-1.png
-cover_alt: "Registry to PowerShell converter page"
 ---
 
 ## Introduction
