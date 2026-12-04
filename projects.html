@@ -1,0 +1,22 @@
+---
+layout: default
+title: Projects
+permalink: /projects/
+---
+<div class="wrap">
+  <section class="intro intro--page">
+    <h1>Projects</h1>
+    <p class="tbx__lead">Open source scripts and tools from my day-to-day work on Intune and Microsoft 365. Everything is on GitHub.</p>
+  </section>
+  <ul class="proj">
+    {% for p in site.data.projects %}
+    <li>
+      <a class="proj__card" href="https://github.com/mfatouaki/{{ p.name }}" rel="noopener">
+        <h2>{{ p.title }}</h2>
+        <p>{{ p.note }}</p>
+        <span class="proj__tags">{% for t in p.tags %}<span>{{ t }}</span>{% endfor %}</span>
+      </a>
+    </li>
+    {% endfor %}
+  </ul>
+</div>
