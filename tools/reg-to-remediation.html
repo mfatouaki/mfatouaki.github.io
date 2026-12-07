@@ -1,10 +1,11 @@
 ---
 layout: default
 title: Reg to Remediation
-permalink: /tools/
+permalink: /tools/reg-to-remediation/
 excerpt_text: "Paste a .reg export and get a PowerShell check script and fix script, ready for Intune Remediations. Runs in your browser."
 ---
 <div class="wrap r2p">
+  {% include tool-crumb.html %}
   <section class="intro intro--page">
     <h1>Reg to Remediation</h1>
     <p class="tbx__lead">Paste a <code>.reg</code> export. Get a PowerShell script that checks the settings, or one that fixes them. Made for Intune Remediations. It runs in your browser and nothing is uploaded.</p>
@@ -51,4 +52,4 @@ excerpt_text: "Paste a .reg export and get a PowerShell check script and fix scr
     <p>Read the script before you deploy it. A key removed with <code>[-HKEY_...]</code> is deleted with everything below it.</p>
   </section>
 </div>
-<script src="{{ '/assets/js/reg2ps.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+<script src="{{ '/assets/js/reg-to-remediation.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>

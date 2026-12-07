@@ -1,0 +1,23 @@
+---
+layout: default
+title: Tools
+permalink: /tools/
+excerpt_text: "Browser tools for Intune and Microsoft 365 admins: registry to remediation scripts, Win32 detection scripts, IME log analysis and a runbook. Everything runs locally."
+---
+<div class="wrap">
+  <section class="intro intro--page">
+    <h1>Tools</h1>
+    <p class="tbx__lead">Small tools for Intune and Microsoft 365 admins. They run in your browser, nothing is uploaded.</p>
+  </section>
+  <ul class="proj">
+    {% for t in site.data.tools %}
+    <li>
+      <a class="proj__card" href="{{ t.url | relative_url }}">
+        <h2>{{ t.title }}</h2>
+        <p>{{ t.note }}</p>
+        <span class="proj__tags">{% for g in t.tags %}<span>{{ g }}</span>{% endfor %}</span>
+      </a>
+    </li>
+    {% endfor %}
+  </ul>
+</div>

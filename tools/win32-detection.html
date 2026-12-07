@@ -1,0 +1,47 @@
+---
+layout: default
+title: Win32 detection script
+permalink: /tools/win32-detection/
+excerpt_text: "Build a custom detection script for an Intune Win32 app from file, registry, uninstall entry and MSI product code rules. Runs in your browser."
+---
+<div class="wrap r2p">
+  {% include tool-crumb.html %}
+  <section class="intro intro--page">
+    <h1>Win32 detection script</h1>
+    <p class="tbx__lead">Build the custom detection script for an Intune Win32 app. Add one or more rules. The app is detected when all rules match. It runs in your browser and nothing is uploaded.</p>
+  </section>
+
+  <div class="r2p__grid">
+    <div class="r2p__pane">
+      <div class="r2p__head">
+        <h2 class="r2p__h">Rules</h2>
+        <span class="r2p__btns"><button class="btn-sm" type="button" id="w32-add">Add rule</button></span>
+      </div>
+      <div class="w32__rules" id="w32-rules"></div>
+    </div>
+    <div class="r2p__pane r2p__pane--out">
+      <div class="r2p__head">
+        <h2 class="r2p__h">PowerShell</h2>
+        <span class="r2p__btns">
+          <button class="btn-sm" type="button" id="w32-copy">Copy</button>
+          <button class="btn-sm" type="button" id="w32-save">Download .ps1</button>
+        </span>
+      </div>
+      <pre class="r2p__code" id="w32-out" tabindex="0" aria-label="Generated detection script"><code></code></pre>
+    </div>
+  </div>
+  <p class="r2p__status" id="w32-status" role="status" aria-live="polite"></p>
+
+  <section class="r2p__notes">
+    <h2>Use it in Intune</h2>
+    <ol>
+      <li>In the Win32 app, open <strong>Detection rules</strong> and set <strong>Rules format</strong> to <strong>Use a custom detection script</strong>.</li>
+      <li>Upload the <code>.ps1</code> file. Leave <strong>Run script as 32-bit process on 64-bit clients</strong> on <strong>No</strong>, so <code>HKLM\SOFTWARE</code> is read in the 64-bit view.</li>
+      <li>Keep <strong>Enforce script signature check</strong> on <strong>No</strong> unless the script is signed.</li>
+    </ol>
+    <p>Intune treats the app as detected when the script exits with 0 and writes something to STDOUT. Any other result means not detected. The script prints <code>Detected</code> and exits 0 only when every rule matches.</p>
+    <p>Versions are compared as <code>[version]</code> values. A value such as <code>23.01</code> is read as 23.1, and a single number such as <code>7</code> is read as 7.0.</p>
+  </section>
+</div>
+<script src="{{ '/assets/js/tool-common.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+<script src="{{ '/assets/js/win32-detection.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>

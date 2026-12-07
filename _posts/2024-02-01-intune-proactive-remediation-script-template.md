@@ -15,7 +15,7 @@ If you need to change a registry key on a device with PowerShell, this article w
 ## Steps
 
 1. Set the keys manually on a test computer, then export them from Regedit as a `.reg` file.
-2. Open the [Reg to Remediation](/tools/) tool and paste the content of the `.reg` file, or open the file.
+2. Open the [Reg to Remediation](/tools/reg-to-remediation/) tool and paste the content of the `.reg` file, or open the file.
 3. Pick **Check** to get the detection script. Pick **Fix** to get the remediation script. Copy them or download them as `.ps1` files.
 4. In Intune, go to **Devices, Scripts and remediations, Remediations** and create a new one. Upload the check script as the detection script and the fix script as the remediation script.
 5. Turn on **Run script in 64-bit PowerShell**. For `HKEY_CURRENT_USER` keys, run the scripts with the logged-on credentials.

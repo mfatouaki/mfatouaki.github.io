@@ -1,0 +1,71 @@
+---
+layout: default
+title: IME log analyzer
+permalink: /tools/ime-log-analyzer/
+excerpt_text: "Open IntuneManagementExtension.log in your browser. Filter errors and warnings, group by app or policy ID, and decode exit codes and HRESULTs. Nothing is uploaded."
+---
+<div class="wrap ime">
+  {% include tool-crumb.html %}
+  <section class="intro intro--page">
+    <h1>IME log analyzer</h1>
+    <p class="tbx__lead">Open <code>IntuneManagementExtension.log</code> or <code>AgentExecutor.log</code>. Filter errors and warnings, follow one app or policy ID, and decode exit codes and HRESULTs. The file is read in your browser and nothing is uploaded.</p>
+  </section>
+
+  <div class="ime__load" id="ime-drop">
+    <div class="r2p__btns">
+      <label class="btn-sm" for="ime-file">Open log file</label>
+      <input class="sr-only" type="file" id="ime-file" accept=".log,.txt,text/plain">
+      <button class="btn-sm" type="button" id="ime-paste-btn" aria-expanded="false" aria-controls="ime-paste">Paste text</button>
+      <button class="btn-sm" type="button" id="ime-sample">Example</button>
+      <button class="btn-sm" type="button" id="ime-clear">Clear</button>
+    </div>
+    <p class="ime__hint" id="ime-name">Drop a log file here, or open one. Default location: <code>C:\ProgramData\Microsoft\IntuneManagementExtension\Logs</code></p>
+    <div id="ime-paste" hidden>
+      <label class="sr-only" for="ime-text">Log text</label>
+      <textarea id="ime-text" spellcheck="false" placeholder="Paste log lines here"></textarea>
+      <button class="btn-sm" type="button" id="ime-parse">Analyze pasted text</button>
+    </div>
+  </div>
+
+  <div id="ime-result" hidden>
+    <dl class="ime__stats" id="ime-stats"></dl>
+
+    <section class="ime__codes" id="ime-codes-wrap" hidden>
+      <h2>Exit codes and HRESULTs</h2>
+      <div class="ime__tablewrap">
+        <table class="ime__table">
+          <thead><tr><th scope="col">Code</th><th scope="col">Count</th><th scope="col">Meaning</th><th scope="col"><span class="sr-only">Filter</span></th></tr></thead>
+          <tbody id="ime-codes"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="ime__entries">
+      <h2>Entries</h2>
+      <div class="ime__filters">
+        <span class="seg" role="group" aria-label="Level">
+          <button type="button" data-lvl="0" aria-pressed="true">All</button>
+          <button type="button" data-lvl="2" aria-pressed="false">Warnings and errors</button>
+          <button type="button" data-lvl="3" aria-pressed="false">Errors</button>
+        </span>
+        <label class="ime__f"><span class="sr-only">Search</span><input id="ime-q" type="search" placeholder="Search, e.g. 0x87D1041C" autocomplete="off" spellcheck="false"></label>
+        <label class="ime__f"><span class="sr-only">App or policy ID</span><select id="ime-id"><option value="">All app and policy IDs</option></select></label>
+        <button class="btn-sm" type="button" id="ime-copy">Copy shown lines</button>
+      </div>
+      <p class="r2p__status" id="ime-count" role="status" aria-live="polite"></p>
+      <ol class="ime__list" id="ime-list"></ol>
+      <button class="btn-sm" type="button" id="ime-more" hidden>Show more</button>
+    </section>
+  </div>
+
+  <section class="r2p__notes">
+    <h2>Notes</h2>
+    <ul>
+      <li>The analyzer reads the CMTrace format that the Intune Management Extension writes. Plain text logs are read line by line, and the level is guessed from the words error, fail, exception and warn.</li>
+      <li>IDs are every GUID found in the messages: app IDs, policy IDs and also device or tenant IDs. Pick one to follow its lines. Names are shown when the log carries them next to the ID.</li>
+      <li>Exit codes come from text such as <code>exit code 1603</code>. HRESULTs come from values such as <code>0x80070005</code>. For <code>0x8007xxxx</code> values the Win32 error is the last four hex digits.</li>
+    </ul>
+  </section>
+</div>
+<script src="{{ '/assets/js/tool-common.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+<script src="{{ '/assets/js/ime-log-analyzer.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>

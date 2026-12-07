@@ -1,0 +1,16 @@
+- title: Reg to Remediation
+  url: /tools/reg-to-remediation/
+  note: Paste a .reg export. Get the detection script and the remediation script for Intune Remediations.
+  tags: [Intune, Registry, PowerShell]
+- title: Win32 detection script
+  url: /tools/win32-detection/
+  note: Build a custom detection script for a Win32 app from file, registry, uninstall entry and MSI product code rules.
+  tags: [Intune, Win32, PowerShell]
+- title: IME log analyzer
+  url: /tools/ime-log-analyzer/
+  note: Drop IntuneManagementExtension.log. Filter errors, group by app or policy ID, decode exit codes and HRESULTs.
+  tags: [Intune, IME, Troubleshooting]
+- title: Runbook
+  url: /runbook/
+  note: Commands, registry paths and log locations I use when troubleshooting Intune, Entra ID, Defender and SCCM.
+  tags: [Reference, Troubleshooting]

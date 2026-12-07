@@ -3,8 +3,15 @@
     <a class="brand" href="{{ '/' | relative_url }}" aria-label="Home"><img class="brand__logo" src="{{ '/assets/img/logo.svg' | relative_url }}" alt="" width="32" height="32"><span>Mehdi Fatouaki</span></a>
     <nav class="nav" aria-label="Main">
       <a href="{{ '/articles/' | relative_url }}"{% if page.url == '/articles/' or page.layout == 'post' %} aria-current="page"{% endif %}>Articles</a>
-      <a href="{{ '/runbook/' | relative_url }}"{% if page.url == '/runbook/' %} aria-current="page"{% endif %}>Runbook</a>
-      <a href="{{ '/tools/' | relative_url }}"{% if page.url == '/tools/' %} aria-current="page"{% endif %}>Tools</a>
+      {% assign in_tools = false %}{% if page.url contains '/tools' or page.url == '/runbook/' %}{% assign in_tools = true %}{% endif %}
+      <div class="menu" id="tools-menu-wrap">
+        <button class="menu__btn{% if in_tools %} is-active{% endif %}" type="button" id="tools-menu-btn" aria-expanded="false" aria-controls="tools-menu" aria-haspopup="true">Tools <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2.5 4.5 3.500 3.500 3.500-3.500"/></svg></button>
+        <ul class="menu__list" id="tools-menu" hidden>
+          <li><a href="{{ '/tools/' | relative_url }}"{% if page.url == '/tools/' %} aria-current="page"{% endif %}><strong>All tools</strong></a></li>
+          {% for t in site.data.tools %}<li><a href="{{ t.url | relative_url }}"{% if page.url == t.url %} aria-current="page"{% endif %}><strong>{{ t.title }}</strong></a></li>
+          {% endfor %}
+        </ul>
+      </div>
       <a href="{{ '/projects/' | relative_url }}"{% if page.url == '/projects/' %} aria-current="page"{% endif %}>Projects</a>
       <a href="{{ '/about/' | relative_url }}"{% if page.url == '/about/' %} aria-current="page"{% endif %}>About</a>
     </nav>
