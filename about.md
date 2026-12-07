@@ -5,10 +5,9 @@ permalink: /about/
 ---
 <div class="wrap" markdown="1">
 <div class="about" markdown="1">
+<div class="about__main" markdown="1">
 
 # About Me
-
-Hey 👋
 
 I'm a Modern Workplace consultant, my day-to-day is Intune, endpoint management, and Microsoft 365 security.
 
@@ -20,13 +19,15 @@ If you're working on similar projects, or just want to exchange on Modern Workpl
 
 Email: <a href="mailto:contact@mehdifatouaki.com">contact@mehdifatouaki.com</a>
 
+</div>
+<aside class="about__side" aria-label="Certifications and contact">
+{% include availability.html %}
 <ul class="badges">
   <li><img src="https://mfatouaki.wordpress.com/wp-content/uploads/2024/01/mct-program-badge-208pixel.png" alt="Microsoft Certified Trainer (MCT)" loading="lazy"></li>
   <li><img src="https://mfatouaki.wordpress.com/wp-content/uploads/2024/01/image.png" alt="Microsoft Certified: Cybersecurity Architect Expert" loading="lazy"></li>
   <li><img src="https://mfatouaki.wordpress.com/wp-content/uploads/2024/01/microsoft365-enterprise-adminstrator-expert-600x600-1.png" alt="Microsoft 365 Certified: Enterprise Administrator Expert" loading="lazy"></li>
 </ul>
-
 <div class="about__cta"><a class="btn" href="https://www.linkedin.com/in/mehdif/" rel="noopener">LinkedIn</a> <a class="btn btn--ghost" href="https://github.com/mfatouaki" rel="noopener">GitHub</a></div>
-
+</aside>
 </div>
 </div>
