@@ -1,0 +1,52 @@
+---
+layout: default
+title: Registry to PowerShell
+permalink: /tools/
+excerpt_text: "Paste a .reg export and get a PowerShell check script and fix script, ready for Intune Remediations. Runs in your browser."
+---
+<div class="wrap r2p">
+  <section class="intro intro--page">
+    <h1>Registry to PowerShell</h1>
+    <p class="tbx__lead">Paste a <code>.reg</code> export. Get a PowerShell script that checks the settings, or one that fixes them. Made for Intune Remediations. It runs in your browser and nothing is uploaded.</p>
+  </section>
+
+  <div class="r2p__bar">
+    <div class="tbx__chips" role="group" aria-label="Script type">
+      <button class="chip" type="button" data-mode="check" aria-pressed="true">Check script</button>
+      <button class="chip" type="button" data-mode="fix" aria-pressed="false">Fix script</button>
+    </div>
+    <div class="r2p__actions">
+      <button class="btn-sm" type="button" id="r2p-sample">Load an example</button>
+      <label class="btn-sm" for="r2p-file">Open .reg file</label>
+      <input class="sr-only" type="file" id="r2p-file" accept=".reg,text/plain">
+    </div>
+  </div>
+
+  <div class="r2p__grid">
+    <div class="r2p__pane">
+      <label for="r2p-in">Registry (.reg)</label>
+      <textarea id="r2p-in" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="Windows Registry Editor Version 5.00&#10;&#10;[HKEY_LOCAL_MACHINE\SOFTWARE\Example]&#10;&quot;Enabled&quot;=dword:00000001"></textarea>
+    </div>
+    <div class="r2p__pane r2p__pane--out">
+      <div class="r2p__head">
+        <label for="r2p-out">PowerShell</label>
+        <span><button class="btn-sm" type="button" id="r2p-copy">Copy</button> <button class="btn-sm" type="button" id="r2p-save">Download .ps1</button></span>
+      </div>
+      <textarea id="r2p-out" readonly spellcheck="false"></textarea>
+    </div>
+  </div>
+  <p class="r2p__status" id="r2p-status" role="status" aria-live="polite">Paste a .reg export to start.</p>
+  <p class="r2p__warn" id="r2p-warn" role="alert" hidden></p>
+
+  <section class="r2p__notes">
+    <h2>Use it in Intune</h2>
+    <ol>
+      <li>Go to <strong>Devices, Scripts and remediations, Remediations</strong> and create a new one.</li>
+      <li>Upload the check script as the detection script and the fix script as the remediation script.</li>
+      <li>Turn on <strong>Run script in 64-bit PowerShell</strong>. Without it, <code>HKLM\SOFTWARE</code> is redirected to the 32-bit view.</li>
+      <li>For <code>HKEY_CURRENT_USER</code> keys, run the scripts with the logged-on credentials.</li>
+    </ol>
+    <p>Read the script before you deploy it. A key removed with <code>[-HKEY_...]</code> is deleted with everything below it.</p>
+  </section>
+</div>
+<script src="{{ '/assets/js/reg2ps.js' | relative_url }}" defer></script>
