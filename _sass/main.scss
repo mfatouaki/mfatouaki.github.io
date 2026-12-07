@@ -121,6 +121,18 @@ h1,h2,h3,h4{font-family:var(--display);font-weight:700;letter-spacing:-.025em;te
 .term__chips button{font:.875rem var(--mono);background:var(--code-bg);color:#DCE7F1;border:1px solid #28394B;border-radius:4px;padding:0 12px;min-height:32px;cursor:pointer}
 .term__chips button:hover{border-color:#8DB4FF;color:#8DB4FF}
 
+/* Certifications in the hero */
+.certs{list-style:none;display:flex;gap:10px;margin:28px 0 0;padding:0}
+.certs li{display:flex;align-items:center;justify-content:center;width:64px;height:64px;background:#FFFFFF;border:1px solid var(--rule);border-radius:8px}
+.certs img{width:48px;height:48px;object-fit:contain;display:block}
+
+/* Topics on the home page */
+.topicgrid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
+.topicgrid__item{border-top:2px solid var(--ink);padding-top:16px;display:flex;flex-direction:column;align-items:flex-start}
+.topicgrid__item h3{font-size:1.25rem;font-weight:720;margin:0 0 8px}
+.topicgrid__item p{margin:0 0 12px;color:var(--muted);font-size:1rem;line-height:1.55}
+.topicgrid__item a{margin-top:auto;display:inline-block;padding:6px 0;font-weight:600}
+
 /* Blocks on the home page */
 .block{padding:68px 0 0}
 .block__head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:22px}
@@ -181,6 +193,10 @@ h1,h2,h3,h4{font-family:var(--display);font-weight:700;letter-spacing:-.025em;te
 .progress{position:fixed;top:0;left:0;right:0;height:3px;background:var(--accent);transform-origin:0 50%;transform:scaleX(0);z-index:40}
 .post{padding:60px 0 80px}
 .post__head{max-width:780px;margin-bottom:36px}
+.breadcrumb{display:flex;align-items:center;flex-wrap:wrap;gap:0 10px;margin-bottom:12px;font-size:.95rem;color:var(--muted)}
+.breadcrumb a{padding:6px 0;color:var(--muted);text-decoration:none}
+.breadcrumb a:hover{color:var(--ink);text-decoration:underline}
+.breadcrumb .crumb{color:var(--ink)}
 .crumb{display:inline-flex;align-items:center;font-weight:600;font-size:.98rem;color:var(--ink);text-decoration:none}
 .crumb:hover{color:var(--accent)}
 .post__title{font-weight:760;font-size:clamp(2.1rem,4.8vw,3.3rem);line-height:1.04;letter-spacing:-.035em;margin:14px 0 18px}
@@ -353,6 +369,7 @@ h1,h2,h3,h4{font-family:var(--display);font-weight:700;letter-spacing:-.025em;te
 }
 @media (max-width:760px){
   .hero{padding:48px 0 52px}
+  .topicgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .tiles .tile__body,.rows .row a{grid-template-columns:minmax(0,1fr);row-gap:6px;padding:20px 4px 20px 18px}
   .tiles .tile__topic,.tiles .tile__title,.tiles .tile__desc,.tiles .tile__meta,.rows .row__meta,.rows .row__title,.rows .row__desc,.rows .row__facts{grid-column:1;grid-row:auto}
   .tiles .tile__topic,.rows .row__meta{padding-top:0}
@@ -378,6 +395,7 @@ h1,h2,h3,h4{font-family:var(--display);font-weight:700;letter-spacing:-.025em;te
   .hero__cta .btn{flex:1 1 calc(50% - 6px);text-align:center}
   .panel{grid-template-columns:repeat(2,minmax(0,1fr))}
   .term pre{font-size:.875rem;padding:14px 14px 18px}
+  .topicgrid{grid-template-columns:minmax(0,1fr)}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}

@@ -19,6 +19,11 @@ title: Home
         <a class="btn" href="{{ '/articles/' | relative_url }}">Read the articles</a>
         <a class="btn btn--ghost" href="{{ '/projects/' | relative_url }}">See the projects</a>
       </div>
+      <ul class="certs" aria-label="Microsoft certifications">
+        <li><img src="https://mfatouaki.wordpress.com/wp-content/uploads/2024/01/mct-program-badge-208pixel.png" alt="Microsoft Certified Trainer (MCT)" width="56" height="56"></li>
+        <li><img src="https://mfatouaki.wordpress.com/wp-content/uploads/2024/01/image.png" alt="Microsoft Certified: Cybersecurity Architect Expert" width="56" height="56"></li>
+        <li><img src="https://mfatouaki.wordpress.com/wp-content/uploads/2024/01/microsoft365-enterprise-adminstrator-expert-600x600-1.png" alt="Microsoft 365 Certified: Enterprise Administrator Expert" width="56" height="56"></li>
+      </ul>
     </div>
     <div class="term" id="term" role="group" aria-label="Interactive terminal. Type help for commands.">
       <div class="term__bar"><i></i><i></i><i></i><span>PowerShell</span></div>
@@ -38,6 +43,22 @@ title: Home
 <div class="term__chips" id="term-chips" hidden><span>Try:</span><button type="button" data-cmd="help">help</button></div>
     </div>
   </div>
+</section>
+
+<section class="wrap block">
+  <div class="block__head">
+    <h2>Topics</h2>
+  </div>
+  <ul class="topicgrid">
+    {% for c in cats %}
+    {% assign n = 0 %}{% for p in posts %}{% if p.category == c %}{% assign n = n | plus: 1 %}{% endif %}{% endfor %}
+    <li class="topicgrid__item">
+      <h3>{{ c }}</h3>
+      <p>{{ site.data.topics[c] }}</p>
+      <a href="{{ '/articles/' | relative_url }}#{{ c | slugify }}">{{ n }} article{% if n > 1 %}s{% endif %}</a>
+    </li>
+    {% endfor %}
+  </ul>
 </section>
 
 <section class="wrap block">
