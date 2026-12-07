@@ -270,12 +270,6 @@ h1,h2,h3,h4{font-family:var(--display);font-weight:700;letter-spacing:-.025em;te
 .about__side .badges li{width:calc(50% - 8px);height:auto;aspect-ratio:1}
 .about__side .badges img{width:68%;height:68%}
 .about__side .about__cta{margin-top:20px}
-/* Availability (home and About) */
-.avail{display:flex;align-items:center;justify-content:space-between;gap:16px 24px;flex-wrap:wrap}
-.avail .avail__text{margin:0;font-weight:600;color:var(--ink);max-width:none}
-.avail .btn{margin-top:0}
-.author .avail{grid-column:1/-1;padding-top:26px;border-top:1px solid var(--rule)}
-.about__side .avail{flex-direction:column;align-items:flex-start;padding:20px;border:1px solid var(--rule);border-radius:8px;margin-bottom:20px}
 .fun{display:block;max-width:100%;height:auto;margin:32px 0;border-radius:6px}
 .lost{padding:96px 0 120px;max-width:640px}
 .lost h1{font-weight:750;font-size:clamp(2rem,4.4vw,2.8rem);line-height:1.1;margin:0 0 14px}

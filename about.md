@@ -21,7 +21,6 @@ Email: <a href="mailto:contact@mehdifatouaki.com">contact@mehdifatouaki.com</a>
 
 </div>
 <aside class="about__side" aria-label="Certifications and contact">
-{% include availability.html %}
 <ul class="badges">
   <li><img src="https://mfatouaki.wordpress.com/wp-content/uploads/2024/01/mct-program-badge-208pixel.png" alt="Microsoft Certified Trainer (MCT)" loading="lazy"></li>
   <li><img src="https://mfatouaki.wordpress.com/wp-content/uploads/2024/01/image.png" alt="Microsoft Certified: Cybersecurity Architect Expert" loading="lazy"></li>
