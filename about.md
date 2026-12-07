@@ -9,27 +9,28 @@ permalink: /about/
 
 # About Me
 
-I'm a Modern Workplace consultant, my day-to-day is Intune, endpoint management, and Microsoft 365 security.
+I'm a Modern Workplace consultant. I have 9 years in IT, and the last 6 on Intune and SCCM. My day-to-day is endpoint management and Microsoft 365 security.
 
-Over the years I've worked on a lot of real-world projects: Windows 10 to 11 migrations, Zero Trust rollouts, Autopilot deployments, co-management with SCCM, Entra ID hardening… the kind of stuff that looks simple on paper but gets messy fast in production.
+## What I worked on
 
-On this blog, I share what actually works: lessons learned, technical guides, and the things I wish I'd found documented somewhere when I was troubleshooting at 11pm.
+- Co-management of 5000+ devices with SCCM and Intune
+- Windows Autopilot deployments (hybrid join)
+- Windows 10 to 11 migrations
+- Conditional Access, MFA and Entra ID hardening
+- Microsoft Defender and Zero Trust rollouts
+- App packaging and deployment for Intune
 
-## Projects I built
+## Certifications
 
-Tools I wrote for my own deployments and now share as open source.
+Microsoft Certified Trainer (MCT), Cybersecurity Architect Expert (SC-100), Microsoft 365 Enterprise Administrator Expert (MS-102), plus MS-700 and MS-500.
 
-<ul class="about__projects">
-{%- for p in site.data.projects limit:4 %}
-  <li><a href="https://github.com/mfatouaki/{{ p.name }}" rel="noopener"><strong>{{ p.title }}</strong></a><span>{{ p.note | truncate: 130 }}</span></li>
-{%- endfor %}
-</ul>
+## This blog
 
-<a href="{{ '/projects/' | relative_url }}">All projects</a> · <a href="{{ '/tools/' | relative_url }}">Browser tools</a>
+I share what works in production: lessons learned, technical guides, and the things I wish I had found documented when I was troubleshooting at 11pm.
 
-## Work with me
+## Contact
 
-I'm open to new missions and collaborations on Intune, Entra ID, SCCM and Microsoft 365 security. If you have a project like the ones above, or want to exchange on Modern Workplace topics, contact me.
+For work or technical questions, contact me.
 
 <p class="about__cta"><a class="btn" href="mailto:contact@mehdifatouaki.com">Email me</a> <a class="btn btn--ghost" href="https://www.linkedin.com/in/mehdif/" rel="noopener">LinkedIn</a></p>
 
