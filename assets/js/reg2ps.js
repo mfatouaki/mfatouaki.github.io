@@ -4,7 +4,25 @@
   var $ = function (id) { return document.getElementById(id); };
   var src = $('r2p-in'), out = $('r2p-out'), status = $('r2p-status'), warnBox = $('r2p-warn');
   if (!src || !out) return;
-  var mode = 'check';
+  var mode = 'check', result = '', codeEl = out.querySelector('code');
+  var HINT = { check: 'Check script: exits 0 when every setting matches, 1 when something differs.', fix: 'Fix script: applies every setting and exits 0 on success.' };
+  function esc(t) { return t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  var TOK = /(#[^\r\n]*)|('(?:[^']|'')*'|"(?:[^"`]|`.)*")|(\$[A-Za-z_]\w*)|\b(function|try|catch|if|else|exit|return|param)\b|\b([A-Z][a-z]+-[A-Za-z]+)\b|(\s-[A-Za-z]+\b)/g;
+  function highlight(t) {
+    var o = '', last = 0, m;
+    TOK.lastIndex = 0;
+    while ((m = TOK.exec(t))) {
+      o += esc(t.slice(last, m.index));
+      var cls = m[1] ? 'c' : m[2] ? 's' : m[3] ? 'nv' : m[4] ? 'k' : m[5] ? 'nf' : 'o';
+      o += '<span class="' + cls + '">' + esc(m[0]) + '</span>';
+      last = m.index + m[0].length;
+    }
+    return o + esc(t.slice(last));
+  }
+  function show(t) {
+    result = t;
+    codeEl.innerHTML = t ? highlight(t) : '<span class="r2p__ph">The script appears here.</span>';
+  }
 
   /* ---------- parser ---------- */
   function unquote(s) {
@@ -201,11 +219,11 @@
     var text = src.value.trim();
     warnBox.textContent = '';
     warnBox.hidden = true;
-    if (!text) { out.value = ''; status.textContent = 'Paste a .reg export to start.'; return; }
+    if (!text) { show(''); status.textContent = 'Paste a .reg export to start.'; return; }
     var p = parse(text), c = counts(p);
-    if (!c.keys) { out.value = ''; status.textContent = 'No registry key found. A key looks like [HKEY_LOCAL_MACHINE\\SOFTWARE\\Example].'; return; }
-    out.value = generate(p, mode);
-    status.textContent = c.keys + ' key' + (c.keys > 1 ? 's' : '') + ', ' + c.values + ' value' + (c.values === 1 ? '' : 's') + (p.warnings.length ? ', ' + p.warnings.length + ' warning' + (p.warnings.length > 1 ? 's' : '') : '') + '.';
+    if (!c.keys) { show(''); status.textContent = 'No registry key found. A key looks like [HKEY_LOCAL_MACHINE\\SOFTWARE\\Example].'; return; }
+    show(generate(p, mode));
+    status.textContent = HINT[mode] + ' ' + c.keys + ' key' + (c.keys > 1 ? 's' : '') + ', ' + c.values + ' value' + (c.values === 1 ? '' : 's') + (p.warnings.length ? ', ' + p.warnings.length + ' warning' + (p.warnings.length > 1 ? 's' : '') : '') + ' found.';
     if (p.warnings.length) { warnBox.textContent = p.warnings.slice(0, 8).join(' '); warnBox.hidden = false; }
   }
   Array.prototype.forEach.call(document.querySelectorAll('[data-mode]'), function (b) {
@@ -235,6 +253,7 @@
     ].join('\n');
     render();
   });
+  $('r2p-clear').addEventListener('click', function () { src.value = ''; render(); src.focus(); });
   $('r2p-file').addEventListener('change', function (e) {
     var f = e.target.files && e.target.files[0]; if (!f) return;
     var r = new FileReader();
@@ -249,14 +268,14 @@
   });
   var copyBtn = $('r2p-copy');
   copyBtn.addEventListener('click', function () {
-    if (!out.value) return;
+    if (!result) return;
     var done = function () { copyBtn.textContent = 'Copied'; setTimeout(function () { copyBtn.textContent = 'Copy'; }, 1600); };
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(out.value).then(done, function () { out.select(); });
-    else { out.select(); try { document.execCommand('copy'); done(); } catch (e) {} }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(result.replace(/\r\n/g, '\n')).then(done, function () {});
+    else { var r = document.createRange(); r.selectNodeContents(codeEl); var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r); try { document.execCommand('copy'); done(); } catch (e) {} }
   });
   $('r2p-save').addEventListener('click', function () {
-    if (!out.value) return;
-    var blob = new Blob(['\uFEFF' + out.value], { type: 'text/plain;charset=utf-8' });
+    if (!result) return;
+    var blob = new Blob(['\uFEFF' + result], { type: 'text/plain;charset=utf-8' });
     var a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
     a.download = mode === 'check' ? 'check-registry.ps1' : 'fix-registry.ps1';

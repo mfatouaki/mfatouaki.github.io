@@ -10,29 +10,31 @@ excerpt_text: "Paste a .reg export and get a PowerShell check script and fix scr
     <p class="tbx__lead">Paste a <code>.reg</code> export. Get a PowerShell script that checks the settings, or one that fixes them. Made for Intune Remediations. It runs in your browser and nothing is uploaded.</p>
   </section>
 
-  <div class="r2p__bar">
-    <div class="tbx__chips" role="group" aria-label="Script type">
-      <button class="chip" type="button" data-mode="check" aria-pressed="true">Check script</button>
-      <button class="chip" type="button" data-mode="fix" aria-pressed="false">Fix script</button>
-    </div>
-    <div class="r2p__actions">
-      <button class="btn-sm" type="button" id="r2p-sample">Load an example</button>
-      <label class="btn-sm" for="r2p-file">Open .reg file</label>
-      <input class="sr-only" type="file" id="r2p-file" accept=".reg,text/plain">
-    </div>
-  </div>
-
   <div class="r2p__grid">
     <div class="r2p__pane">
-      <label for="r2p-in">Registry (.reg)</label>
+      <div class="r2p__head">
+        <label for="r2p-in">Registry (.reg)</label>
+        <span class="r2p__btns">
+          <button class="btn-sm" type="button" id="r2p-sample">Example</button>
+          <label class="btn-sm" for="r2p-file">Open file</label>
+          <input class="sr-only" type="file" id="r2p-file" accept=".reg,text/plain">
+          <button class="btn-sm" type="button" id="r2p-clear">Clear</button>
+        </span>
+      </div>
       <textarea id="r2p-in" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="Windows Registry Editor Version 5.00&#10;&#10;[HKEY_LOCAL_MACHINE\SOFTWARE\Example]&#10;&quot;Enabled&quot;=dword:00000001"></textarea>
     </div>
     <div class="r2p__pane r2p__pane--out">
       <div class="r2p__head">
-        <label for="r2p-out">PowerShell</label>
-        <span><button class="btn-sm" type="button" id="r2p-copy">Copy</button> <button class="btn-sm" type="button" id="r2p-save">Download .ps1</button></span>
+        <span class="seg" role="group" aria-label="Script type">
+          <button type="button" data-mode="check" aria-pressed="true">Check</button>
+          <button type="button" data-mode="fix" aria-pressed="false">Fix</button>
+        </span>
+        <span class="r2p__btns">
+          <button class="btn-sm" type="button" id="r2p-copy">Copy</button>
+          <button class="btn-sm" type="button" id="r2p-save">Download .ps1</button>
+        </span>
       </div>
-      <textarea id="r2p-out" readonly spellcheck="false"></textarea>
+      <pre class="r2p__code" id="r2p-out" tabindex="0" aria-label="Generated PowerShell script"><code></code></pre>
     </div>
   </div>
   <p class="r2p__status" id="r2p-status" role="status" aria-live="polite">Paste a .reg export to start.</p>
