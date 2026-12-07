@@ -52,7 +52,7 @@ title: Home
   <ul class="topicgrid">
     {% for c in cats %}
     {% assign n = 0 %}{% for p in posts %}{% if p.category == c %}{% assign n = n | plus: 1 %}{% endif %}{% endfor %}
-    <li class="topicgrid__item">
+    <li class="topicgrid__item" data-topic="{{ c | slugify }}">
       <h3>{{ c }}</h3>
       <p>{{ site.data.topics[c] }}</p>
       <a href="{{ '/articles/' | relative_url }}#{{ c | slugify }}">{{ n }} article{% if n > 1 %}s{% endif %}</a>

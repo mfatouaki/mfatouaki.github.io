@@ -27,6 +27,13 @@
   --dot:rgba(227,235,242,.12);
 }
 [data-topic]{--tc:var(--accent)}
+[data-topic="intune"]{--tc:var(--c-intune)}
+[data-topic="entra-id"]{--tc:var(--c-entra)}
+[data-topic="security"]{--tc:var(--c-security)}
+[data-topic="defender"]{--tc:var(--c-defender)}
+[data-topic="sccm"]{--tc:var(--c-sccm)}
+[data-topic="purview"]{--tc:var(--c-purview)}
+[data-topic="windows"]{--tc:var(--c-windows)}
 
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:clip}
@@ -52,6 +59,7 @@ h1,h2,h3,h4{font-family:var(--display);font-weight:700;letter-spacing:-.025em;te
 .bar__in{width:min(1120px,100% - 40px);margin-inline:auto;height:64px;display:flex;align-items:center;gap:28px}
 .brand{display:inline-flex;align-items:center;gap:11px;font-family:var(--display);font-weight:700;font-size:1.12rem;letter-spacing:-.02em;color:var(--ink);text-decoration:none}
 .brand__logo{width:32px;height:32px;border-radius:7px;display:block}
+[data-theme="dark"] .brand__logo{box-shadow:0 0 0 1px #3A4A5B}
 .nav{display:flex;gap:4px;margin-right:auto}
 .nav a{font-weight:500;font-size:.98rem;color:var(--muted);text-decoration:none;display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:4px}
 .nav a:hover{color:var(--ink)}
@@ -100,6 +108,7 @@ h1,h2,h3,h4{font-family:var(--display);font-weight:700;letter-spacing:-.025em;te
 
 /* Terminal (always dark) */
 .term{background:var(--code-bg);border-radius:8px;overflow:hidden;border:1px solid #223446;box-shadow:0 22px 50px -18px rgba(8,20,32,.55)}
+[data-theme="dark"] .term{border-color:#34495F;box-shadow:0 0 0 1px rgba(141,180,255,.06),0 22px 50px -18px rgba(0,0,0,.7)}
 .term__bar{display:flex;align-items:center;gap:7px;padding:11px 14px;background:var(--code-bar);font:500 .78rem var(--body);color:#9FB0BF}
 .term__bar i{width:11px;height:11px;border-radius:50%;background:#28394B}
 .term__bar span{margin-left:10px}
@@ -128,7 +137,8 @@ h1,h2,h3,h4{font-family:var(--display);font-weight:700;letter-spacing:-.025em;te
 
 /* Topics on the home page */
 .topicgrid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
-.topicgrid__item{border-top:2px solid var(--ink);padding-top:16px;display:flex;flex-direction:column;align-items:flex-start}
+.topicgrid__item{border-top:3px solid var(--tc);padding-top:16px;display:flex;flex-direction:column;align-items:flex-start}
+.topicgrid__item h3::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--tc);margin-right:8px;vertical-align:2px}
 .topicgrid__item h3{font-size:1.25rem;font-weight:720;margin:0 0 8px}
 .topicgrid__item p{margin:0 0 12px;color:var(--muted);font-size:1rem;line-height:1.55}
 .topicgrid__item a{margin-top:auto;display:inline-block;padding:6px 0;font-weight:600}
