@@ -1,6 +1,6 @@
 <header class="bar">
   <div class="bar__in">
-    <a class="brand" href="{{ '/' | relative_url }}"><img class="brand__logo" src="{{ '/assets/img/logo.svg' | relative_url }}" alt="Home" width="30" height="30"></a>
+    <a class="brand" href="{{ '/' | relative_url }}" aria-label="Home"><img class="brand__logo" src="{{ '/assets/img/logo.svg' | relative_url }}" alt="" width="32" height="32"><span>Mehdi Fatouaki</span></a>
     <nav class="nav" aria-label="Main">
       <a href="{{ '/articles/' | relative_url }}"{% if page.url == '/articles/' or page.layout == 'post' %} aria-current="page"{% endif %}>Articles</a>
       <a href="{{ '/runbook/' | relative_url }}"{% if page.url == '/runbook/' %} aria-current="page"{% endif %}>Runbook</a>

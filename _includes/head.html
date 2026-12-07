@@ -17,7 +17,8 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="{{ '/assets/img/og.png' | absolute_url }}">
-<meta name="theme-color" content="#0B0D10">
+<meta name="theme-color" content="#EEF1EF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B141D" media="(prefers-color-scheme: dark)">
 {% if page.layout == 'post' %}
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"TechArticle","headline":{{ page.title | jsonify }},"description":{{ page_desc | strip_html | jsonify }},"image":"{{ '/assets/img/og.png' | absolute_url }}","mainEntityOfPage":"{{ page.url | absolute_url }}","author":{"@type":"Person","name":"{{ site.author.name }}","url":"{{ '/about/' | absolute_url }}"},"publisher":{"@type":"Person","name":"{{ site.author.name }}"}}
@@ -35,15 +36,14 @@
     var t = null;
     try { t = localStorage.getItem('theme'); } catch (e) {}
     if (t !== 'dark' && t !== 'light') {
-      t = 'dark';
+      t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
     }
     document.documentElement.setAttribute('data-theme', t);
   })();
 </script>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=JetBrains+Mono:wght@400..700&display=swap" rel="stylesheet">
+<link rel="preload" href="{{ '/assets/fonts/bricolage-grotesque-latin-wght-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ '/assets/fonts/ibm-plex-sans-latin-400-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
 <link rel="icon" type="image/svg+xml" href="{{ '/assets/img/favicon.svg' | relative_url }}">
 <link rel="icon" type="image/png" sizes="64x64" href="{{ '/assets/img/favicon.png' | relative_url }}">

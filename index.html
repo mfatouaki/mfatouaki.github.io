@@ -15,7 +15,11 @@ title: Home
     <div class="hero__text">
       <h1>Modern Workplace &amp; M365 Security</h1>
       <p class="hero__lead">Guides, scripts and fixes from real Intune and Microsoft 365 projects.</p>
-      <p class="hero__tags"><span data-topic="intune">Intune</span><span data-topic="entra-id">Entra ID</span><span data-topic="defender">Defender</span><span data-topic="sccm">SCCM</span><span data-topic="purview">Purview</span></p>
+      <ul class="panel" aria-label="Browse by topic">
+        {%- for c in cats %}{% assign n = 0 %}{% for p in posts %}{% if p.category == c %}{% assign n = n | plus: 1 %}{% endif %}{% endfor %}
+        <li><a class="port" data-topic="{{ c | slugify }}" href="{{ '/articles/' | relative_url }}#{{ c | slugify }}"><span class="port__sock" aria-hidden="true"></span><span class="port__name">{{ c }}</span><span class="port__n">{{ n }} article{% if n > 1 %}s{% endif %}</span></a></li>
+        {%- endfor %}
+      </ul>
       <div class="hero__cta">
         <a class="btn" href="{{ '/articles/' | relative_url }}">Read the articles</a>
         <a class="btn btn--ghost" href="{{ '/projects/' | relative_url }}">See the projects</a>
