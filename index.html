@@ -46,25 +46,6 @@ title: Home
 </section>
 
 <section class="wrap block">
-  <ul class="tiles">
-    {% for post in posts limit: 8 %}
-    {% include post-stats.html html=post.content %}
-        <li>
-      <a class="tile" data-topic="{{ post.category | slugify }}" href="{{ post.url | relative_url }}">
-        <span class="tile__body">
-          <span class="tile__topic">{{ post.category }}</span>
-          <h3 class="tile__title"><span>{{ post.title }}</span></h3>
-          <p class="tile__desc">{{ post.excerpt_text }}</p>
-          <span class="tile__meta">{{ reading }} min read{% if shots > 0 %} &nbsp;|&nbsp; {{ shots }} screenshots{% endif %}</span>
-        </span>
-      </a>
-    </li>
-    {% endfor %}
-  </ul>
-  <p class="more"><a class="btn" href="{{ '/articles/' | relative_url }}">All articles</a></p>
-</section>
-
-<section class="wrap block">
   <a class="toolband" href="{{ '/runbook/' | relative_url }}">
     <div>
       <h2>Runbook</h2>
