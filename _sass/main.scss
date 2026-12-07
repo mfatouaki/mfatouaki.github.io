@@ -120,6 +120,13 @@ h1,h2,h3,h4{font-family:var(--display);font-weight:700;letter-spacing:-.025em;te
 .port:hover,.port:focus-visible{background:var(--paper)}
 .port:hover .port__sock::after,.port:focus-visible .port__sock::after{background:var(--tc)}
 
+/* About: projects and contact */
+.about__projects{list-style:none;margin:16px 0 14px;padding:0;display:grid;gap:10px}
+.about__projects li{display:grid;gap:2px;padding:12px 14px;border:1px solid var(--rule);border-radius:6px;background:var(--raised)}
+.about__projects a{text-decoration:none}
+.about__projects span{color:var(--muted);font-size:.95rem;line-height:1.5}
+.about__cta{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0 0}
+
 /* Portrait in the hero */
 .portrait{margin:0;justify-self:center;width:100%;max-width:380px}
 .portrait img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:50%;border:1px solid var(--rule);box-shadow:0 22px 50px -18px rgba(8,20,32,.45)}
