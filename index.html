@@ -15,11 +15,6 @@ title: Home
     <div class="hero__text">
       <h1>Modern Workplace &amp; M365 Security</h1>
       <p class="hero__lead">Guides, scripts and fixes from real Intune and Microsoft 365 projects.</p>
-      <ul class="panel" aria-label="Browse by topic">
-        {%- for c in cats %}{% assign n = 0 %}{% for p in posts %}{% if p.category == c %}{% assign n = n | plus: 1 %}{% endif %}{% endfor %}
-        <li><a class="port" data-topic="{{ c | slugify }}" href="{{ '/articles/' | relative_url }}#{{ c | slugify }}"><span class="port__sock" aria-hidden="true"></span><span class="port__name">{{ c }}</span><span class="port__n">{{ n }} article{% if n > 1 %}s{% endif %}</span></a></li>
-        {%- endfor %}
-      </ul>
       <div class="hero__cta">
         <a class="btn" href="{{ '/articles/' | relative_url }}">Read the articles</a>
         <a class="btn btn--ghost" href="{{ '/projects/' | relative_url }}">See the projects</a>
@@ -43,16 +38,6 @@ title: Home
 <div class="term__chips" id="term-chips" hidden><span>Try:</span><button type="button" data-cmd="help">help</button></div>
     </div>
   </div>
-</section>
-
-<section class="wrap block">
-  <a class="toolband" href="{{ '/runbook/' | relative_url }}">
-    <div>
-      <h2>Runbook</h2>
-      <p>{{ site.data.runbook.size }} commands and log paths to troubleshoot Intune, Entra ID, Defender and SCCM. Copy, paste, done.</p>
-    </div>
-    <pre class="toolband__code" aria-hidden="true"><code>dsregcmd /status | Select-String "AzureAdPrt"</code></pre>
-  </a>
 </section>
 
 <section class="wrap block">
