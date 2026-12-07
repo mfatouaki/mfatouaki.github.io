@@ -26,6 +26,8 @@
   --c-intune:#6AA8FF; --c-entra:#4FD1A5; --c-security:#FF7A90; --c-defender:#F5A25D; --c-sccm:#B292F7; --c-purview:#E879C9; --c-windows:#9AA5B1;
   --dot:rgba(227,235,242,.12);
 }
+html{color-scheme:light}
+[data-theme="dark"]{color-scheme:dark}
 [data-topic]{--tc:var(--accent)}
 [data-topic="intune"]{--tc:var(--c-intune)}
 [data-topic="entra-id"]{--tc:var(--c-entra)}
