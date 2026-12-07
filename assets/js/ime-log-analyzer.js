@@ -109,7 +109,7 @@
     $('ime-count').textContent = shown.length + ' of ' + entries.length + ' entries' + (shown.length > limit ? ', showing the first ' + limit : '') + '.';
     $('ime-list').innerHTML = shown.slice(0, limit).map(function (e) {
       var first = e.msg.split('\n')[0], long = e.msg.length > first.length || first.length > 160;
-      return '<li class="ime__row ime__row--' + e.type + '"><details' + '><summary><span class="ime__t">' + E(e.time || '') + '</span><span class="ime__l">' + LV[e.type] + '</span><span class="ime__m">' + E(first.length > 160 ? first.slice(0, 160) + '...' : first) + '</span></summary>' + (long || e.comp ? '<pre>' + E(e.msg) + (e.comp ? '\n\n[' + E(e.comp) + ' ' + E(e.date) + ']' : '') + '</pre>' : '') + '</details></li>';
+      return '<li class="ime__row ime__row--' + e.type + '"><details' + '><summary><span class="ime__t">' + E(e.time || '') + '</span><span class="ime__l">' + LV[e.type] + '</span><span class="ime__m">' + E(first.length > 160 ? first.slice(0, 160) + '...' : first) + '</span></summary>' + (long ? '<pre>' + E(e.msg) + (e.comp ? '\n\n[' + E(e.comp) + ' ' + E(e.date) + ']' : '') + '</pre>' : '') + '</details></li>';
     }).join('');
     $('ime-more').hidden = shown.length <= limit;
   }
