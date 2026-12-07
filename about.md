@@ -18,7 +18,7 @@ On this blog, I share what actually works: lessons learned, technical guides, an
 
 If you're working on similar projects, or just want to exchange on Modern Workplace topics, feel free to reach out.
 
-Email: <a href="mailto:mehdi.fatouaki.pro@gmail.com">mehdi.fatouaki.pro@gmail.com</a>
+Email: <a href="mailto:contact@mehdifatouaki.com">contact@mehdifatouaki.com</a>
 
 <ul class="badges">
   <li><img src="https://mfatouaki.wordpress.com/wp-content/uploads/2024/01/mct-program-badge-208pixel.png" alt="Microsoft Certified Trainer (MCT)" loading="lazy"></li>
