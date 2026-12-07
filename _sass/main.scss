@@ -402,7 +402,7 @@ h1,h2,h3,h4{font-family:var(--display);font-weight:700;letter-spacing:-.025em;te
 .badges{list-style:none;margin:2.4em 0 1.6em;padding:0;display:flex;gap:16px;flex-wrap:wrap}
 .badges li{display:flex;align-items:center;justify-content:center;width:148px;height:148px}
 .badges img{width:104px;height:104px;object-fit:contain;display:block}
-.about__main a[href^="mailto:"]{display:inline-block;padding:6px 0}
+.about__main a[href^="mailto:"]:not(.btn){display:inline-block;padding:6px 0}
 .about__side{position:sticky;top:96px;max-width:360px}
 .about__side .badges{margin:0 0 28px}
 .about__side .badges li{width:calc(50% - 8px);height:auto;aspect-ratio:1}
