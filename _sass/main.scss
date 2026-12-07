@@ -26,14 +26,7 @@
   --c-intune:#6AA8FF; --c-entra:#4FD1A5; --c-security:#FF7A90; --c-defender:#F5A25D; --c-sccm:#B292F7; --c-purview:#E879C9; --c-windows:#9AA5B1;
   --dot:rgba(227,235,242,.12);
 }
-[data-topic]{--tc:var(--muted)}
-[data-topic="intune"]{--tc:var(--c-intune)}
-[data-topic="entra-id"]{--tc:var(--c-entra)}
-[data-topic="security"]{--tc:var(--c-security)}
-[data-topic="defender"]{--tc:var(--c-defender)}
-[data-topic="sccm"]{--tc:var(--c-sccm)}
-[data-topic="purview"]{--tc:var(--c-purview)}
-[data-topic="windows"]{--tc:var(--c-windows)}
+[data-topic]{--tc:var(--accent)}
 
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:clip}

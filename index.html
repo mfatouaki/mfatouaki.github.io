@@ -45,10 +45,7 @@ title: Home
   </div>
 </section>
 
-<section class="wrap block" aria-labelledby="latest-h">
-  <div class="block__head">
-    <h2 id="latest-h">Latest articles</h2>
-  </div>
+<section class="wrap block">
   <ul class="tiles">
     {% for post in posts limit: 8 %}
     {% include post-stats.html html=post.content %}
