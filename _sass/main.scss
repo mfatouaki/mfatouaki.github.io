@@ -262,14 +262,11 @@ h1,h2,h3,h4{font-family:var(--display);font-weight:700;letter-spacing:-.025em;te
 .badges{list-style:none;margin:2.4em 0 1.6em;padding:0;display:flex;gap:16px;flex-wrap:wrap}
 .badges li{display:flex;align-items:center;justify-content:center;width:148px;height:148px;background:#FFFFFF;border:1px solid var(--rule);border-radius:8px}
 .badges img{width:104px;height:104px;object-fit:contain;display:block}
-.about__cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
-.about__cta .btn{margin-top:0}
 .about__main a[href^="mailto:"]{display:inline-block;padding:6px 0}
 .about__side{position:sticky;top:96px;max-width:360px}
 .about__side .badges{margin:0 0 28px}
 .about__side .badges li{width:calc(50% - 8px);height:auto;aspect-ratio:1}
 .about__side .badges img{width:68%;height:68%}
-.about__side .about__cta{margin-top:20px}
 .fun{display:block;max-width:100%;height:auto;margin:32px 0;border-radius:6px}
 .lost{padding:96px 0 120px;max-width:640px}
 .lost h1{font-weight:750;font-size:clamp(2rem,4.4vw,2.8rem);line-height:1.1;margin:0 0 14px}
