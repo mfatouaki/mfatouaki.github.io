@@ -15,6 +15,8 @@ last_modified_at: 2026-12-10
 
 Tip: click a query to copy it.
 
+**Update, December 2026:** the `memberOf` operator was retired in November 2026. This sheet does not use it. Its replacements (the new memberOf operator and Transitive Reports To) need Entra ID Governance licensing. Always match the full `enrollmentProfileName` value, and never name Autopilot or Apple ADE profiles starting with `OfflineAutopilotprofile-`.
+
 
 ### ***Device queries***
 
@@ -42,7 +44,7 @@ Tip: click a query to copy it.
 | All personally owned Android devices | `(device.deviceOSType -eq "Android") -and (device.deviceOwnership -eq "Personal")` | |
 | All Android Enterprise devices | `(device.deviceOSType -match "AndroidEnterprise")` | |
 | All company owned Android Enterprise devices | `(device.deviceOSType -eq "AndroidEnterprise") -and (device.deviceOwnership -eq "Company")` | |
-| All Android devices enrolled with a specific profile name | `(device.enrollmentProfileName -contains "Dedicated")` | Update the rule with the same name you gave your enrollment profile |
+| All Android devices enrolled with a specific profile name | `(device.enrollmentProfileName -eq "Dedicated")` | Use the full profile name. Update the rule with the same name you gave your enrollment profile |
 | **iOS** | | |
 | All iPad devices | `(device.deviceOSType -eq "iPad")` | |
 | All personally owned iPad devices | `(device.deviceOSType -eq "iPad") -and (device.deviceOwnership -eq "Personal")` | |
