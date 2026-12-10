@@ -4,68 +4,111 @@ title: "The Easiest Way to Create a Proactive Remediation Script"
 date: 2024-02-01
 category: Intune
 excerpt_text: "Turn a .reg export into a detection script and a remediation script for Intune, with the free Reg to Remediation tool."
-last_modified_at: 2026-12-07
+last_modified_at: 2026-12-10
 slug: intune-proactive-remediation-script-template
 ---
 
 ## Introduction
 
-If you need to change a registry key on a device with PowerShell, this article will help you. Note: Microsoft now calls Proactive Remediations “Remediations” in Intune.
+If you need to change a registry key on many devices, you do not have to write the PowerShell by hand. Export the setting from a test computer, and the [Reg to Remediation](/tools/reg-to-remediation/) tool builds the detection script and the remediation script for you. Note: Microsoft now calls Proactive Remediations "Remediations" in Intune.
 
 ## Steps
 
 1. Set the keys manually on a test computer, then export them from Regedit as a `.reg` file.
-2. Open the [Reg to Remediation](/tools/reg-to-remediation/) tool and paste the content of the `.reg` file, or open the file.
-3. Pick **Check** to get the detection script. Pick **Fix** to get the remediation script. Copy them or download them as `.ps1` files.
+2. Open the [Reg to Remediation](/tools/reg-to-remediation/) tool and paste the content of the `.reg` file, or pick **Open file**. Click **Example** to see the format.
+3. Pick **Check** to get the detection script. Pick **Fix** to get the remediation script. Copy them, or download them as `.ps1` files.
 4. In Intune, go to **Devices, Scripts and remediations, Remediations** and create a new one. Upload the check script as the detection script and the fix script as the remediation script.
-5. Turn on **Run script in 64-bit PowerShell**. For `HKEY_CURRENT_USER` keys, run the scripts with the logged-on credentials.
+5. Turn on **Run script in 64-bit PowerShell**. Without it, `HKLM\SOFTWARE` is redirected to the 32-bit view. For `HKEY_CURRENT_USER` keys, run the scripts with the logged-on credentials.
 
-The check script exits with 0 when every setting matches and with 1 when something differs. The fix script creates or updates every key and value, and removes the ones marked for deletion in the `.reg` file. Read both scripts before you deploy them.
+The tool runs in your browser. Nothing you paste is uploaded.
+
+## Example
+
+This `.reg` export sets three values and removes one:
+
+```reg
+Windows Registry Editor Version 5.00
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Contoso\Kiosk]
+"Enabled"=dword:00000001
+"Timeout"=dword:0000001e
+"Title"="Contoso Ready"
+"OldSetting"=-
+```
+
+The check script tests each value, then reports what does not match:
+
+```powershell
+try {
+    Test-RegValue -Path 'Registry::HKEY_LOCAL_MACHINE\SOFTWARE\Contoso\Kiosk' -Name 'Enabled' -Kind 'DWord' -Expected 1
+    Test-RegValue -Path 'Registry::HKEY_LOCAL_MACHINE\SOFTWARE\Contoso\Kiosk' -Name 'Timeout' -Kind 'DWord' -Expected 30
+    Test-RegValue -Path 'Registry::HKEY_LOCAL_MACHINE\SOFTWARE\Contoso\Kiosk' -Name 'Title' -Kind 'String' -Expected 'Contoso Ready'
+    Test-RegValueAbsent -Path 'Registry::HKEY_LOCAL_MACHINE\SOFTWARE\Contoso\Kiosk' -Name 'OldSetting'
+}
+```
+
+The fix script writes the same settings and removes `OldSetting`:
+
+```powershell
+try {
+    Set-RegValue -Path 'Registry::HKEY_LOCAL_MACHINE\SOFTWARE\Contoso\Kiosk' -Name 'Enabled' -Kind 'DWord' -Value 1
+    Set-RegValue -Path 'Registry::HKEY_LOCAL_MACHINE\SOFTWARE\Contoso\Kiosk' -Name 'Timeout' -Kind 'DWord' -Value 30
+    Set-RegValue -Path 'Registry::HKEY_LOCAL_MACHINE\SOFTWARE\Contoso\Kiosk' -Name 'Title' -Kind 'String' -Value 'Contoso Ready'
+    Remove-ItemProperty -LiteralPath 'Registry::HKEY_LOCAL_MACHINE\SOFTWARE\Contoso\Kiosk' -Name 'OldSetting' -Force -ErrorAction SilentlyContinue
+    Write-Output 'Remediated'
+    exit 0
+}
+```
+
+## What the scripts return
+
+- **Check script:** exits with 0 and prints `Compliant` when every setting matches. Otherwise it exits with 1 and lists each problem, for example `Wrong value` or `Value missing`. Intune shows this text in the device status.
+- **Fix script:** creates or updates every key and value, removes the values marked with `-`, prints `Remediated` and exits with 0. If something fails, it prints the error and exits with 1.
+
+A key removed with `[-HKEY_...]` is deleted with everything below it. Read both scripts before you deploy them.
 
 Note: the idea of converting a `.reg` file to PowerShell comes from [reg2ps](https://reg2ps.azurewebsites.net/) by Roger Zander. Reg to Remediation is a separate tool that outputs complete scripts for Intune.
 
 ## Write your own checks
 
-The tool covers registry settings. For anything else (a file, a service, a scheduled task), use these templates and put your own condition in the `if`.
+The tool covers registry settings. For anything else (a file, a service, a scheduled task), use these templates. They use the same exit codes and messages as the tool, so Intune reads them the same way. Put your own condition where the comment is.
 
 1. **DETECTION SCRIPT**
 
 ```powershell
-#DETECTION SCRIPT
+# Detection script: exit 0 when compliant, exit 1 when not.
+$ErrorActionPreference = 'Stop'
 
-#Try-Catch for error handling
-
-Try {
-    # put your own condition here
-    if (condition) {
-        <# Action to perform if the condition is true #>
-        Exit 0
-    }else {
-        <# Action when all if and elseif conditions are false #>
-        Exit 1
+try {
+    # Put your own condition here
+    if (Test-Path -LiteralPath 'C:\ProgramData\Contoso\license.txt') {
+        Write-Output 'Compliant'
+        exit 0
     }
-}Catch{
-    #captures and reports the exception errors of the script
-    Write-Host $_.Exception
-    Exit 2000
+    Write-Output 'Not compliant: license file missing'
+    exit 1
+}
+catch {
+    Write-Output "Check failed: $($_.Exception.Message)"
+    exit 1
 }
 ```
 
 2. **REMEDIATION SCRIPT**
 
 ```powershell
-#REMEDIATION SCRIPT
+# Remediation script: fix the condition, exit 0 on success.
+$ErrorActionPreference = 'Stop'
 
-#Try-Catch for error handling
-
-Try {
-    # put your own condition here
-    if (condition) {
-        <# Action to perform if the condition is true #>
-    }
-}Catch{
-    #captures and reports the exception errors of the script
-    Write-Host $_.Exception
-    Exit 2000
+try {
+    # Put your own fix here
+    New-Item -Path 'C:\ProgramData\Contoso' -ItemType Directory -Force | Out-Null
+    Set-Content -LiteralPath 'C:\ProgramData\Contoso\license.txt' -Value 'Contoso'
+    Write-Output 'Remediated'
+    exit 0
+}
+catch {
+    Write-Output "Remediation failed: $($_.Exception.Message)"
+    exit 1
 }
 ```
