@@ -531,3 +531,11 @@ h1,h2,h3,h4{font-family:var(--display);font-weight:700;letter-spacing:-.025em;te
   *{transition:none!important}
   .term .cur{animation:none}
 }
+
+/* Cheat sheet filter */
+[hidden]{display:none!important}
+.qfilter{display:flex;gap:14px;align-items:center;margin:0 0 12px}
+.qfilter input{flex:1;min-width:0;border:1px solid var(--rule);border-radius:6px;background:var(--raised);color:var(--ink);padding:12px 14px;font:500 1rem var(--body);outline:none}
+.qfilter input:focus{border-color:var(--ink)}
+.qfilter__count{color:var(--muted);font-size:.9rem;white-space:nowrap}
+.qfilter__empty{color:var(--muted)}

@@ -5,7 +5,16 @@ date: 2024-01-23
 category: Intune
 excerpt_text: "A reference list of Entra ID dynamic group queries for devices, Autopilot and users."
 slug: intune-dynamic-group-query-cheat-sheet
+last_modified_at: 2026-12-10
 ---
+<div class="qfilter">
+  <input type="search" id="q-filter" placeholder="Type a word: Windows, Autopilot, guest, Android..." autocomplete="off" spellcheck="false" aria-label="Filter the queries">
+  <span class="qfilter__count" id="q-count" aria-live="polite"></span>
+</div>
+<p class="qfilter__empty" id="q-empty" hidden>No query matches. Try a shorter word, such as Windows or Autopilot.</p>
+
+Tip: click a query to copy it.
+
 
 ### ***Device queries***
 
@@ -66,3 +75,5 @@ slug: intune-dynamic-group-query-cheat-sheet
 | All users with Viva Engage (formerly Yammer) Enterprise license assigned and enabled. | `user.assignedPlans -any (assignedPlan.service -eq "YammerEnterprise" -and assignedPlan.capabilityStatus -eq "Enabled")` | |
 | All users with MicrosoftPrint license assigned and enabled. | `user.assignedPlans -any (assignedPlan.service -eq "MicrosoftPrint" -and assignedPlan.capabilityStatus -eq "Enabled")` | |
 | All guest users in Entra ID | `(user.userType -eq "Guest")` | Users created in Entra ID or AD are “Members” and all users you invited in to your tenant are labeled as “Guest” |
+
+<script src="{{ '/assets/js/cheat-sheet.js' | relative_url }}" defer></script>
