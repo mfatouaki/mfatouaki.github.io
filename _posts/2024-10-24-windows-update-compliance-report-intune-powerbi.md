@@ -7,13 +7,13 @@ excerpt_text: "Intune reporting can be slow. Build your own Windows Update compl
 slug: windows-update-compliance-report-intune-powerbi
 ---
 
-Tired of Waiting for Intune? Build Your Own Windows Update Compliance Report
+Build a Windows Update compliance report from a device export, without waiting for the Intune reports.
 
 ## **Introduction**
 
-Let’s be honest: the native reporting available in Microsoft Intune can take an eternity to gather data from devices and produce a functional report. When you need to know your compliance status **now**, waiting days for a dashboard to refresh isn’t an option.
+The native Intune reports can take a long time to collect data from devices. When you need the compliance status **now**, waiting for a report to refresh is not workable.
 
-To solve this, I’ve developed a cost-free solution that bypasses the lag. Special thanks to **ChanderManiPandey** for the inspiration behind the logic of this script.
+To avoid this delay, I wrote a script that builds the report from a device export, at no extra cost. Special thanks to **ChanderManiPandey** for the inspiration behind the logic of this script.
 
 ---
 

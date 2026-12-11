@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "The Easiest Way to Create a Proactive Remediation Script"
+title: "Generate Intune Remediation Scripts from a .reg File"
 date: 2024-02-01
 category: Intune
 excerpt_text: "Turn a .reg export into a detection script and a remediation script for Intune, with the free Reg to Remediation tool."

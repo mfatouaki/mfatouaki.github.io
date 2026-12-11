@@ -9,7 +9,7 @@ slug: automate-wim-offline-servicing-sccm
 
 ## Introduction
 
-I created a simple workflow to automatically install updates in the WIM (Windows Imaging Format) image used by the master Task Sequence, so it stays up to date.
+I built a workflow that automatically installs updates in the WIM (Windows Imaging Format) image used by the master Task Sequence, so it stays up to date.
 This approach removes the manual burden of offline servicing and ensures your deployments are always patched from day one.
 
 ## Step 1: Create the Automatic Deployment Rule (ADR)

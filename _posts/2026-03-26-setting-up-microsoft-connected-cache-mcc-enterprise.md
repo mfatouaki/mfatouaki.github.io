@@ -9,7 +9,7 @@ slug: setting-up-microsoft-connected-cache-mcc-for-enterprise
 
 ## **1. Introduction**
 
-Microsoft Connected Cache (MCC) is a powerful solution for optimizing network bandwidth by caching software content locally. Whether you are managing a small branch or a massive enterprise site, this guide covers requirements, installation, and troubleshooting.
+Microsoft Connected Cache (MCC) caches Microsoft content locally to reduce WAN bandwidth. This guide covers requirements, installation and troubleshooting, from a small branch to a large site.
 
 ## **2. Hardware Requirements**
 
@@ -105,7 +105,7 @@ If you encounter errors, you must move into the WSL (Windows Subsystem for Linux
 - **View Real-time Logs:** Once inside the WSL prompt, run this command to see the IoT Edge system logs and identify runtime errors: `sudo iotedge system logs -- -f`
 - **Identify Certificate Issues:** Look for “x509: certificate signed by unknown authority” warnings. This usually indicates that TLS inspection is blocking the connection.
 
-### **Common Fix: Manual Certificate Injection**
+### **Workaround: Manual Certificate Injection**
 
 If your logs show certificate errors (even if you specified a PEM during install), manually update the WSL certificate store:
 
