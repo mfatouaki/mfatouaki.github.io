@@ -2,13 +2,13 @@
 layout: default
 title: Reg to Remediation
 permalink: /tools/reg-to-remediation/
-excerpt_text: "Paste a .reg export and get a PowerShell check script and fix script, ready for Intune Remediations. Runs in your browser."
+excerpt_text: "Paste a .reg export and get the detection script and the remediation script for an Intune Remediation. Runs in your browser."
 ---
 <div class="wrap r2p">
   {% include tool-crumb.html %}
   <section class="intro intro--page">
     <h1>Reg to Remediation</h1>
-    <p class="tbx__lead">Paste a <code>.reg</code> export. Get a PowerShell script that checks the settings, or one that fixes them. Made for Intune Remediations. It runs in your browser and nothing is uploaded.</p>
+    <p class="tbx__lead">Paste a <code>.reg</code> export. Get the detection script and the remediation script for an Intune Remediation. It runs in your browser and nothing is uploaded.</p>
   </section>
 
   <div class="r2p__grid">
@@ -27,8 +27,8 @@ excerpt_text: "Paste a .reg export and get a PowerShell check script and fix scr
     <div class="r2p__pane r2p__pane--out">
       <div class="r2p__head">
         <span class="seg" role="group" aria-label="Script type">
-          <button type="button" data-mode="check" aria-pressed="true">Check</button>
-          <button type="button" data-mode="fix" aria-pressed="false">Fix</button>
+          <button type="button" data-mode="check" aria-pressed="true">Detection</button>
+          <button type="button" data-mode="fix" aria-pressed="false">Remediation</button>
         </span>
         <span class="r2p__btns">
           <button class="btn-sm" type="button" id="r2p-copy">Copy</button>
@@ -45,7 +45,7 @@ excerpt_text: "Paste a .reg export and get a PowerShell check script and fix scr
     <h2>Use it in Intune</h2>
     <ol>
       <li>Go to <strong>Devices, Scripts and remediations, Remediations</strong> and create a new one.</li>
-      <li>Upload the check script as the detection script and the fix script as the remediation script.</li>
+      <li>Upload <code>detection.ps1</code> as the detection script and <code>remediation.ps1</code> as the remediation script.</li>
       <li>Turn on <strong>Run script in 64-bit PowerShell</strong>. Without it, <code>HKLM\SOFTWARE</code> is redirected to the 32-bit view.</li>
       <li>For <code>HKEY_CURRENT_USER</code> keys, run the scripts with the logged-on credentials.</li>
     </ol>

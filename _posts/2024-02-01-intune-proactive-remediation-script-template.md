@@ -16,8 +16,8 @@ If you need to change a registry key on many devices, you do not have to write t
 
 1. Set the keys manually on a test computer, then export them from Regedit as a `.reg` file.
 2. Open the [Reg to Remediation](/tools/reg-to-remediation/) tool and paste the content of the `.reg` file, or pick **Open file**. Click **Example** to see the format.
-3. Pick **Check** to get the detection script. Pick **Fix** to get the remediation script. Copy them, or download them as `.ps1` files.
-4. In Intune, go to **Devices, Scripts and remediations, Remediations** and create a new one. Upload the check script as the detection script and the fix script as the remediation script.
+3. Pick **Detection** to get the detection script. Pick **Remediation** to get the remediation script. Copy them, or download them as `.ps1` files.
+4. In Intune, go to **Devices, Scripts and remediations, Remediations** and create a new one. Upload `detection.ps1` as the detection script and `remediation.ps1` as the remediation script.
 5. Turn on **Run script in 64-bit PowerShell**. Without it, `HKLM\SOFTWARE` is redirected to the 32-bit view. For `HKEY_CURRENT_USER` keys, run the scripts with the logged-on credentials.
 
 The tool runs in your browser. Nothing you paste is uploaded.
@@ -36,7 +36,7 @@ Windows Registry Editor Version 5.00
 "OldSetting"=-
 ```
 
-The check script tests each value, then reports what does not match:
+The detection script tests each value, then reports what does not match:
 
 ```powershell
 try {
@@ -47,7 +47,7 @@ try {
 }
 ```
 
-The fix script writes the same settings and removes `OldSetting`:
+The remediation script writes the same settings and removes `OldSetting`:
 
 ```powershell
 try {
@@ -62,14 +62,14 @@ try {
 
 ## What the scripts return
 
-- **Check script:** exits with 0 and prints `Compliant` when every setting matches. Otherwise it exits with 1 and lists each problem, for example `Wrong value` or `Value missing`. Intune shows this text in the device status.
-- **Fix script:** creates or updates every key and value, removes the values marked with `-`, prints `Remediated` and exits with 0. If something fails, it prints the error and exits with 1.
+- **Detection script:** exits with 0 and prints `Compliant` when every setting matches. Otherwise it exits with 1 and lists each problem, for example `Wrong value` or `Value missing`. Intune shows this text in the device status.
+- **Remediation script:** creates or updates every key and value, removes the values marked with `-`, prints `Remediated` and exits with 0. If something fails, it prints the error and exits with 1.
 
 A key removed with `[-HKEY_...]` is deleted with everything below it. Read both scripts before you deploy them.
 
 Note: the idea of converting a `.reg` file to PowerShell comes from [reg2ps](https://reg2ps.azurewebsites.net/) by Roger Zander. Reg to Remediation is a separate tool that outputs complete scripts for Intune.
 
-## Write your own checks
+## Write your own detection and remediation
 
 The tool covers registry settings. For anything else (a file, a service, a scheduled task), use these templates. They use the same exit codes and messages as the tool, so Intune reads them the same way. Put your own condition where the comment is.
 
@@ -89,7 +89,7 @@ try {
     exit 1
 }
 catch {
-    Write-Output "Check failed: $($_.Exception.Message)"
+    Write-Output "Detection failed: $($_.Exception.Message)"
     exit 1
 }
 ```
@@ -97,11 +97,11 @@ catch {
 2. **REMEDIATION SCRIPT**
 
 ```powershell
-# Remediation script: fix the condition, exit 0 on success.
+# Remediation script: correct the condition, exit 0 on success.
 $ErrorActionPreference = 'Stop'
 
 try {
-    # Put your own fix here
+    # Put your own remediation here
     New-Item -Path 'C:\ProgramData\Contoso' -ItemType Directory -Force | Out-Null
     Set-Content -LiteralPath 'C:\ProgramData\Contoso\license.txt' -Value 'Contoso'
     Write-Output 'Remediated'

@@ -5,7 +5,7 @@
   var src = $('r2p-in'), out = $('r2p-out'), status = $('r2p-status'), warnBox = $('r2p-warn');
   if (!src || !out) return;
   var mode = 'check', result = '', codeEl = out.querySelector('code');
-  var HINT = { check: 'Check script: exits 0 when every setting matches, 1 when something differs.', fix: 'Fix script: applies every setting and exits 0 on success.' };
+  var HINT = { check: 'Detection script: exit 0 when compliant, exit 1 when a setting differs.', fix: 'Remediation script: applies every setting and exits 0 on success.' };
   function esc(t) { return t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
   var TOK = /(#[^\r\n]*)|('(?:[^']|'')*'|"(?:[^"`]|`.)*")|(\$[A-Za-z_]\w*)|\b(function|try|catch|if|else|exit|return|param)\b|\b([A-Z][a-z]+-[A-Za-z]+)\b|(\s-[A-Za-z]+\b)/g;
   function highlight(t) {
@@ -116,7 +116,7 @@
   }
 
   var CHECK_HEAD = [
-    '# Check script: exit 0 when every setting matches, exit 1 otherwise.',
+    '# Detection script: exit 0 when compliant, exit 1 when not.',
     "$ErrorActionPreference = 'Stop'",
     '$problems = New-Object System.Collections.Generic.List[string]',
     '',
@@ -151,7 +151,7 @@
   var CHECK_FOOT = [
     '}',
     'catch {',
-    '    Write-Output "Check failed: $($_.Exception.Message)"',
+    '    Write-Output "Detection failed: $($_.Exception.Message)"',
     '    exit 1',
     '}',
     '',
@@ -160,7 +160,7 @@
     'exit 1'
   ];
   var FIX_HEAD = [
-    '# Fix script: creates or updates every setting. Exit 0 on success.',
+    '# Remediation script: creates or updates every value. Exit 0 on success.',
     "$ErrorActionPreference = 'Stop'",
     '',
     'function Set-RegValue {',
@@ -278,7 +278,7 @@
     var blob = new Blob(['\uFEFF' + result], { type: 'text/plain;charset=utf-8' });
     var a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = mode === 'check' ? 'check-registry.ps1' : 'fix-registry.ps1';
+    a.download = mode === 'check' ? 'detection.ps1' : 'remediation.ps1';
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
   });

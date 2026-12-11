@@ -2,7 +2,7 @@
   url: /tools/reg-to-remediation/
   note: Paste a .reg export. Get the detection script and the remediation script for Intune Remediations.
   tags: [Intune, Registry, PowerShell]
-- title: Win32 detection script
+- title: Win32 detection script builder
   url: /tools/win32-detection/
   note: Build a custom detection script for a Win32 app from file, registry, uninstall entry and MSI product code rules.
   tags: [Intune, Win32, PowerShell]

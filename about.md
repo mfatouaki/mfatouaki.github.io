@@ -17,7 +17,7 @@ I'm a Modern Workplace consultant. I have 9 years in IT, and the last 6 on Intun
 
 **SCCM and Intune co-management.** Design and rollout, plus a side-by-side migration to a new hierarchy on Windows Server 2025. I added Cloud Management Gateway to manage devices without VPN, and Connected Cache on Azure to save bandwidth.
 
-**Autopilot without the IT desk.** 4,000 devices shipped by the OEM straight to users, Entra ID join, fully cloud. I also did pre-provisioning with SCEP certificates and BitLocker.
+**Zero-touch Autopilot.** 4,000 devices shipped by the OEM straight to users, Entra ID join, fully cloud. I also did pre-provisioning with SCEP certificates and BitLocker.
 
 **Zero Trust for 8,000 users.** Security audit, then MFA, SSPR, 15 Conditional Access policies and PIM. Hardening with CIS and DISA STIG took the CIS score from 40% to 85%.
 
@@ -29,7 +29,7 @@ Microsoft Certified Trainer (MCT), Microsoft 365 Administrator Expert (MS-102) a
 
 ## This blog
 
-I share what works in production: lessons learned, technical guides, and the things I wish I had found documented when I was troubleshooting at 11pm.
+I publish what works in production: technical guides, scripts and troubleshooting notes from Intune, Entra ID, SCCM and Microsoft 365 security projects.
 
 ## Contact
 
