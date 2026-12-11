@@ -339,9 +339,6 @@ h1,h2,h3,h4{font-family:var(--display);font-weight:700;letter-spacing:-.025em;te
 .w32__f select,.ime__f select{font-family:var(--body)}
 .ime__f input,.ime__f select{background:var(--raised)}
 .w32__rm{margin-top:12px}
-.dm__opts{display:flex;flex-direction:column;gap:6px;margin:0 0 14px;padding:14px 16px;border:1px solid var(--rule);border-radius:8px;background:var(--raised)}
-.dm__chk{display:flex;align-items:center;gap:10px;min-height:44px;font:500 .95rem var(--body);cursor:pointer}
-.dm__chk input{width:20px;height:20px;flex:none;accent-color:var(--accent)}
 .ime{padding-bottom:80px}
 .ime h2{font-size:1.3rem;font-weight:720;margin:36px 0 14px}
 .ime__load{padding:18px 20px;border:1px dashed var(--rule);border-radius:8px;background:var(--raised)}
