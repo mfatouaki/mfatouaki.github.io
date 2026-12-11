@@ -26,7 +26,11 @@ For each GPO, Intune shows:
 
 Use this report to decide what you migrate, and what you rebuild another way.
 
-![Group Policy analytics showing migration readiness for two GPOs.](/assets/img/autopilot-entra-join/26-gpo-migration.png)
+![Import Group Policy Object files: select the XML report.](/assets/img/autopilot-entra-join/gp-import.png)
+
+![Review and create the import.](/assets/img/autopilot-entra-join/gp-import-review.png)
+
+![Migration readiness: the GPOs with their MDM support percentage.](/assets/img/autopilot-entra-join/gp-results.png)
 
 ## 3. Migrate supported settings to the settings catalog
 
@@ -36,6 +40,14 @@ Two things to know:
 
 - Migration is best effort. It translates a setting only if an equivalent exists in the settings catalog.
 - Migration to administrative templates is no longer supported. Intune migrates to the settings catalog.
+
+![Select the GPOs, then Migrate.](/assets/img/autopilot-entra-join/26-gpo-migration.png)
+
+![Settings to migrate: tick the settings to include.](/assets/img/autopilot-entra-join/gp-migrate-select.png)
+
+Then enter a name for the new policy, set scope tags and assignments, and create it.
+
+![Name of the new settings catalog policy.](/assets/img/autopilot-entra-join/gp-migrate-name.png)
 
 Review the policy before you assign it, then assign it to a pilot group.
 
@@ -59,6 +71,10 @@ Limits from Microsoft:
 - To remove files, delete the dependent file first (`firefox.admx`), then the prerequisite (`mozilla.admx`).
 - The built-in Policy and Profile Manager role is needed.
 
+![Imported ADMX files with the status Available.](/assets/img/autopilot-entra-join/admx-import.png)
+
+![Profile from imported ADMX: Firefox settings filtered on proxy.](/assets/img/autopilot-entra-join/admx-profile.png)
+
 In my lab, I used this method for the Firefox automatic proxy configuration URL.
 
 ![Firefox proxy setting configured in an imported ADMX profile.](/assets/img/autopilot-entra-join/27-firefox-proxy.png)
@@ -72,6 +88,8 @@ What I did:
 1. Export the registry preference items from the GPO to an XML file.
 2. Write a PowerShell script that reads the XML and applies the values on the device.
 3. Package the script and the XML as a Win32 app, and deploy it from Intune.
+
+![Package folder: a folder with the XML files and the import script.](/assets/img/autopilot-entra-join/reg-script.png)
 
 This method is common. Admins often use PowerShell scripts packaged as Win32 apps for registry values that Intune has no setting for. Remediation scripts are another option. Add a detection rule to your Win32 app, so Intune can tell if the settings were applied.
 
