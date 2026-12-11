@@ -190,7 +190,7 @@ Install the connector on the NDES server. In the Intune admin center, download i
 In the configuration wizard:
 
 1. **Features:** select **SCEP**, and **Certificate revocation** if you need it.
-2. **Service account:** choose the SYSTEM account or a domain account. A domain account needs Read and Enroll on each SCEP template, and Issue and Manage Certificates on the CA if you use revocation.
+2. **Service account:** choose the SYSTEM account or a domain account. A domain account needs the **Log on as a service** right on the connector server, Read and Enroll on each SCEP template, and Issue and Manage Certificates on the CA if you use revocation ([connector prerequisites](https://learn.microsoft.com/en-us/intune/intune-service/protect/certificate-connector-prerequisites)).
 3. **Proxy:** set it only if the server needs one.
 4. **Prerequisites:** the wizard checks the server. Fix every error or warning.
 5. **Sign in:** use an account with an Intune license and the Global Administrator or Intune Administrator role.
