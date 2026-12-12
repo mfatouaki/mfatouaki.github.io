@@ -15,10 +15,6 @@ title: Home
     <div class="hero__text">
       <h1>Modern Workplace &amp; M365 Security</h1>
       <p class="hero__lead">Technical guides, scripts and tools for Intune, Entra ID, SCCM and Microsoft 365 security.</p>
-      <div class="hero__cta">
-        <a class="btn" href="{{ '/articles/' | relative_url }}">Read the articles</a>
-        <a class="btn btn--ghost" href="{{ '/projects/' | relative_url }}">See the projects</a>
-      </div>
       <ul class="certs" aria-label="Microsoft certifications">
         <li><img src="https://mfatouaki.wordpress.com/wp-content/uploads/2024/01/mct-program-badge-208pixel.png" alt="Microsoft Certified Trainer (MCT)" width="56" height="56"></li>
         <li><img src="https://mfatouaki.wordpress.com/wp-content/uploads/2024/01/image.png" alt="Microsoft Certified: Cybersecurity Architect Expert" width="56" height="56"></li>
@@ -29,22 +25,6 @@ title: Home
       <img src="{{ '/assets/img/mehdi.jpg' | relative_url }}?v={{ site.time | date: '%s' }}" alt="Portrait of Mehdi Fatouaki" width="800" height="800" fetchpriority="high">
     </figure>
   </div>
-</section>
-
-<section class="wrap block">
-  <div class="block__head">
-    <h2>Topics</h2>
-  </div>
-  <ul class="topicgrid">
-    {% for c in cats %}
-    {% assign n = 0 %}{% for p in posts %}{% if p.category == c %}{% assign n = n | plus: 1 %}{% endif %}{% endfor %}
-    <li class="topicgrid__item" data-topic="{{ c | slugify }}">
-      <h3>{{ c }}</h3>
-      <p>{{ site.data.topics[c] }}</p>
-      <a href="{{ '/articles/' | relative_url }}#{{ c | slugify }}">{{ n }} article{% if n > 1 %}s{% endif %}</a>
-    </li>
-    {% endfor %}
-  </ul>
 </section>
 
 <section class="wrap block">
