@@ -256,7 +256,7 @@ h1,h2,h3,h4{font-family:var(--display);font-weight:700;letter-spacing:-.025em;te
 .post-body blockquote{margin:1.5em 0;padding:.2em 0 .2em 1.2em;border-left:3px solid var(--accent);color:var(--muted)}
 .post-body a{overflow-wrap:anywhere}
 .post-body :not(pre)>code{font-family:var(--mono);font-size:.86em;background:var(--soft);padding:.08em .35em;border-radius:3px;overflow-wrap:anywhere}
-.post-body img{display:block;margin:1.6em auto;border:1px solid var(--rule);border-radius:6px;cursor:zoom-in;background:var(--raised)}
+.post-body img{display:block;max-width:100%;height:auto;margin:1.6em auto;border:1px solid var(--rule);border-radius:6px;cursor:zoom-in;background:var(--raised)}
 .post-body table{width:100%;border-collapse:collapse;margin:1.5em 0;font-size:.95rem;display:block;overflow-x:auto}
 .post-body th,.post-body td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
 .post-body th{font-weight:600;border-bottom:2px solid var(--ink);white-space:nowrap}
@@ -448,7 +448,8 @@ h1,h2,h3,h4{font-family:var(--display);font-weight:700;letter-spacing:-.025em;te
 .search[hidden]{display:none}
 .search__box{width:min(620px,100%);background:var(--raised);border:1px solid var(--ink);border-radius:8px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.35)}
 .search__input{width:100%;border:0;border-bottom:1px solid var(--rule);background:transparent;color:var(--ink);padding:18px 20px;font:500 1.1rem var(--body);outline:none}
-.search__results{list-style:none;margin:0;padding:6px;max-height:50vh;overflow:auto}
+.search__input:focus-visible{outline:2px solid var(--accent);outline-offset:-4px}
+.search__results{list-style:none;margin:0;padding:6px;max-height:50vh;overflow:auto;overscroll-behavior:contain}
 .search__results a{display:block;padding:10px 14px;border-radius:4px;text-decoration:none;color:var(--ink)}
 .search__results a small{display:block;color:var(--muted);font-size:.85rem;margin-top:2px}
 .search__results a:hover,.search__results a.sel{background:var(--ink);color:var(--paper)}

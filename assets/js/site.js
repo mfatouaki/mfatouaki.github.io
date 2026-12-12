@@ -10,6 +10,13 @@
     try { localStorage.setItem('theme', next); } catch (e) {}
   });
 
+  var paint = function () {
+    var c = document.documentElement.getAttribute('data-theme') === 'dark' ? '#0B141D' : '#EEF1EF';
+    $$('meta[name="theme-color"]').forEach(function (m) { m.content = c; });
+  };
+  paint();
+  if (tt) tt.addEventListener('click', paint);
+
   /* Tools menu */
   var mb = $('#tools-menu-btn'), ml = $('#tools-menu');
   if (mb && ml) {
@@ -36,6 +43,7 @@
     b.addEventListener('click', function () {
       topics.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
       var t = b.getAttribute('data-topic');
+      history.replaceState(null, '', t === 'all' ? location.pathname : '#' + t);
       $$('.row').forEach(function (r) { r.hidden = t !== 'all' && r.getAttribute('data-topic') !== t; });
     });
   });
@@ -100,15 +108,22 @@
 
     $$('img', body).forEach(function (img) {
       img.loading = 'lazy';
-      img.addEventListener('click', function () {
-        var lb = document.createElement('div'); lb.className = 'lightbox'; lb.setAttribute('role', 'dialog'); lb.setAttribute('aria-label', 'Image preview');
+      if (img.closest('a')) return;
+      img.tabIndex = 0; img.setAttribute('role', 'button');
+      var zoom = function () {
+        var lb = document.createElement('div'); lb.className = 'lightbox'; lb.setAttribute('role', 'dialog'); lb.setAttribute('aria-modal', 'true'); lb.setAttribute('aria-label', 'Image preview'); lb.tabIndex = -1;
         var big = document.createElement('img'); big.src = img.currentSrc || img.src; big.alt = img.alt || '';
         lb.appendChild(big);
-        var close = function () { lb.remove(); document.removeEventListener('keydown', onKey); };
-        var onKey = function (e) { if (e.key === 'Escape') close(); };
+        var close = function () { lb.remove(); document.removeEventListener('keydown', onKey); img.focus(); };
+        var onKey = function (e) {
+          if (e.key === 'Escape') close();
+          if (e.key === 'Tab') e.preventDefault();
+        };
         lb.addEventListener('click', close); document.addEventListener('keydown', onKey);
-        document.body.appendChild(lb);
-      });
+        document.body.appendChild(lb); lb.focus();
+      };
+      img.addEventListener('click', zoom);
+      img.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); zoom(); } });
     });
   }
 
@@ -132,12 +147,19 @@
       a.href = p.url; a.textContent = p.title; s.textContent = p.topic; a.appendChild(s); li.appendChild(a); res.appendChild(li);
     });
   }
-  function open() { dlg.hidden = false; input.value = ''; load(render); input.focus(); }
-  function close() { dlg.hidden = true; }
+  var opener = null;
+  function open() { if (dlg.hidden) opener = document.activeElement; dlg.hidden = false; input.value = ''; load(render); input.focus(); }
+  function close() { dlg.hidden = true; if (opener) opener.focus(); }
   var ob = $('#open-search');
   if (ob) ob.addEventListener('click', open);
   if (dlg) {
     dlg.addEventListener('click', function (e) { if (e.target === dlg) close(); });
+    dlg.addEventListener('keydown', function (e) {
+      if (e.key !== 'Tab') return;
+      var f = [input].concat($$('a', res)), i = f.indexOf(document.activeElement);
+      e.preventDefault();
+      f[(i + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
+    });
     input.addEventListener('input', function () { if (data) render(); });
     input.addEventListener('keydown', function (e) {
       var as = $$('a', res);
