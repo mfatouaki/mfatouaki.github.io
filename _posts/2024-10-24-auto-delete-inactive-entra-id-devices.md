@@ -1,4 +1,5 @@
 ---
+thumb: "https://mfatouaki.wordpress.com/wp-content/uploads/2024/10/image-7.png?w=440"
 layout: post
 title: "Automatically Delete Inactive Devices from Microsoft Entra ID"
 date: 2024-10-24

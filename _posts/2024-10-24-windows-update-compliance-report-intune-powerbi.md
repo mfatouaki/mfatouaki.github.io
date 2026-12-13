@@ -1,4 +1,5 @@
 ---
+thumb: "https://mfatouaki.wordpress.com/wp-content/uploads/2024/10/image-13.png?w=440"
 layout: post
 title: "Create a Windows Update Compliance Report for Intune"
 date: 2024-10-24

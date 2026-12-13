@@ -1,4 +1,5 @@
 ---
+thumb: "https://mfatouaki.wordpress.com/wp-content/uploads/2026/03/image.png?w=440"
 layout: post
 title: "Setting Up Microsoft Connected Cache (MCC) for Enterprise"
 date: 2026-03-26

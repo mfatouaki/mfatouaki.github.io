@@ -1,4 +1,5 @@
 ---
+thumb: "https://mfatouaki.wordpress.com/wp-content/uploads/2026/03/image-10.png?w=440"
 layout: post
 title: "Forcing a BitLocker PIN Prompt via Microsoft Intune"
 date: 2026-03-26

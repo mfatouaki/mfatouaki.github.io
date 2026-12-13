@@ -35,6 +35,7 @@ permalink: /articles/
             {% if scripts > 0 %}<span>{{ scripts }} script{% if scripts > 1 %}s{% endif %}</span>{% endif %}
             {% if shots > 0 %}<span>{{ shots }} screenshot{% if shots > 1 %}s{% endif %}</span>{% endif %}
           </div>
+          {% if post.thumb %}<img class="row__thumb" src="{{ post.thumb | relative_url }}" alt="" loading="lazy" width="440" height="260">{% endif %}
         </a>
       </li>
       {% endfor %}

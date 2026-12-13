@@ -1,4 +1,5 @@
 ---
+thumb: "https://mfatouaki.wordpress.com/wp-content/uploads/2024/01/image-5.png?w=440"
 layout: post
 title: "Automate Scheduled Updates for WIM in SCCM"
 date: 2024-01-12

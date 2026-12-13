@@ -1,4 +1,5 @@
 ---
+thumb: "https://mfatouaki.wordpress.com/wp-content/uploads/2026/12/mde-ops-incident-details.png?w=440"
 layout: post
 title: "Microsoft Defender for Endpoint: Deployment Guide"
 date: 2026-12-03

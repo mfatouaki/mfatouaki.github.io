@@ -1,4 +1,5 @@
 ---
+thumb: "https://mfatouaki.wordpress.com/wp-content/uploads/2024/01/2024-01-16_17h21_14.png?w=440"
 layout: post
 title: "Free Disk Space Before a Windows Upgrade Task Sequence (SCCM)"
 date: 2024-01-23
