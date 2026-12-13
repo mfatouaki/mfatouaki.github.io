@@ -6,16 +6,18 @@ permalink: /projects/
 <div class="wrap">
   <section class="intro intro--page">
     <h1>Projects</h1>
-    <p class="tbx__lead">Open source scripts and tools from my day-to-day work on Intune and Microsoft 365. Everything is on GitHub.</p>
+    <p class="tbx__lead">Scripts and tools from my day-to-day work on Intune and Microsoft 365. The source code is on GitHub.</p>
   </section>
   <ul class="proj">
     {% for p in site.data.projects %}
     <li>
-      <a class="proj__card" href="https://github.com/mfatouaki/{{ p.name }}" rel="noopener">
-        <h2>{{ p.title }}</h2>
-        <p>{{ p.note }}</p>
-        <span class="proj__tags">{% for t in p.tags %}<span>{{ t }}</span>{% endfor %}</span>
-      </a>
+      <div class="proj__text">
+        <h2>{{ p.title }}{% if p.status %}<span class="proj__status">{{ p.status }}</span>{% endif %}</h2>
+        <p class="proj__lead">{{ p.lead }}</p>
+        <ul>{% for x in p.points %}<li>{{ x }}</li>{% endfor %}</ul>
+        <a class="proj__link" href="https://github.com/mfatouaki/{{ p.name }}" rel="noopener">View on GitHub</a>
+      </div>
+      {% if p.image %}<a class="proj__shot" href="https://github.com/mfatouaki/{{ p.name }}" rel="noopener"><img src="{{ p.image | relative_url }}" alt="{{ p.title }} main window" width="1120" height="760"></a>{% endif %}
     </li>
     {% endfor %}
   </ul>

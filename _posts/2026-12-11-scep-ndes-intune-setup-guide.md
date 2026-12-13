@@ -1,5 +1,5 @@
 ---
-thumb: "/assets/img/autopilot-entra-join/08-scep-flow.png"
+thumb: "/assets/img/autopilot-entra-join/scep-flow.png"
 layout: post
 title: "SCEP with NDES and Intune: A Complete Setup Guide"
 date: 2026-12-11
@@ -19,7 +19,7 @@ Wi-Fi and VPN often need a device certificate. With Intune, you can deliver it w
 - The certificate goes back to NDES, then to the device.
 - The connector reports the result to Intune.
 
-<img src="/assets/img/autopilot-entra-join/08-scep-flow.png" alt="SCEP certificate flow between the device, Application Proxy, NDES with the Intune connector, AD CS and Intune." width="1366" height="760">
+<img src="/assets/img/autopilot-entra-join/scep-flow.png" alt="SCEP certificate flow in six steps between Intune, the device, NDES with the certificate connector, and AD CS." width="1366" height="760">
 
 ## What you need
 
