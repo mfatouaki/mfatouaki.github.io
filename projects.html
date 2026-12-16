@@ -15,7 +15,7 @@ permalink: /projects/
         <h2>{{ p.title }}{% if p.status %}<span class="proj__status">{{ p.status }}</span>{% endif %}</h2>
         <p class="proj__lead">{{ p.lead }}</p>
         <ul>{% for x in p.points %}<li>{{ x }}</li>{% endfor %}</ul>
-        <a class="proj__link" href="https://github.com/mfatouaki/{{ p.name }}" rel="noopener">View on GitHub</a>
+        <p class="proj__links"><a class="proj__link" href="https://github.com/mfatouaki/{{ p.name }}" rel="noopener">View on GitHub</a>{% if p.docs %}<a class="proj__link" href="{{ p.docs | relative_url }}">Documentation</a>{% endif %}</p>
       </div>
       {% if p.image %}<a class="proj__shot" href="https://github.com/mfatouaki/{{ p.name }}" rel="noopener"><img src="{{ p.image | relative_url }}" alt="{{ p.title }} main window" width="1120" height="760"></a>{% endif %}
     </li>

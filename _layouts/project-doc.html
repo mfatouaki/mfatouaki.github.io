@@ -1,0 +1,27 @@
+---
+layout: default
+---
+{% include post-stats.html html=content %}
+<article class="wrap post">
+  <header class="post__head">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="{{ '/' | relative_url }}">Home</a><span aria-hidden="true">/</span><a href="{{ '/projects/' | relative_url }}">Projects</a><span aria-hidden="true">/</span><span class="crumb">Documentation</span>
+    </nav>
+    <h1 class="post__title">{{ page.title }}</h1>
+    {% if page.excerpt_text %}<p class="post-lead">{{ page.excerpt_text }}</p>{% endif %}
+    <div class="post__meta">
+      <span>{{ reading }} min read</span>
+      {% if shots > 0 %}<span>{{ shots }} screenshot{% if shots > 1 %}s{% endif %}</span>{% endif %}
+    </div>
+  </header>
+
+  <div class="post__layout">
+    <div class="post-body" id="post-body">
+      {{ content }}
+    </div>
+    <nav class="toc" id="toc" aria-label="On this page" hidden>
+      <h2>On this page</h2>
+      <ol id="toc-list"></ol>
+    </nav>
+  </div>
+</article>

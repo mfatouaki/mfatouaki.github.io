@@ -1,7 +1,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 {% assign page_desc = page.excerpt_text | default: site.description %}
-{% assign og_path = '/assets/img/og.png' %}{% if page.layout == 'post' and page.slug %}{% capture og_path %}/assets/img/og/{{ page.slug }}.png{% endcapture %}{% endif %}
+{% assign og_path = '/assets/img/og.png' %}{% if page.layout == 'post' and page.slug %}{% capture og_path %}/assets/img/og/{{ page.slug }}.png{% endcapture %}{% endif %}{% if page.og_image %}{% assign og_path = page.og_image %}{% endif %}
 <title>{% if page.layout == 'post' or page.title and page.url != '/' %}{{ page.title }} | {{ site.title }}{% else %}{{ site.title }} | Modern Workplace &amp; M365 Security{% endif %}</title>
 <meta name="description" content="{{ page_desc | strip_html | escape }}">
 <meta name="author" content="{{ site.author.name }}">
