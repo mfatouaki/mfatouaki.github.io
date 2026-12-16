@@ -1,11 +1,9 @@
 ---
-thumb: "/assets/img/intune-app-automation/applications.png"
-layout: post
-title: "Intune App Automation: The User Guide"
-date: 2026-12-16
-category: Intune
+layout: project-doc
+title: "Intune App Automation: User Guide"
+permalink: /projects/intune-app-automation/
 excerpt_text: "How to use Intune App Automation to keep third-party Win32 apps up to date in Intune: connection, catalogue, groups, publication, the close-apps prompt, reporting and scheduled runs."
-slug: intune-app-automation-guide
+og_image: /assets/img/og/intune-app-automation.png
 ---
 
 Intune does not update third-party apps on its own. For every new Chrome, 7-Zip or Notepad++ version, someone has to download the installer, build the `.intunewin`, write the detection rule and assign the groups again. [Intune App Automation](https://github.com/mfatouaki/Intune-App-Automation) does this work for you. You configure an app once. The tool then finds each new version, checks the installer, packages it and publishes it to Intune with the same settings.

@@ -1,7 +1,7 @@
 - name: Intune-App-Automation
   title: Intune App Automation
   status: Preview
-  docs: /posts/intune-app-automation-guide/
+  docs: /projects/intune-app-automation/
   image: /assets/img/intune-app-automation.png
   lead: Keeps third-party Win32 apps up to date in Intune.
   points:
