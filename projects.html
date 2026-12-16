@@ -6,7 +6,6 @@ permalink: /projects/
 <div class="wrap">
   <section class="intro intro--page">
     <h1>Projects</h1>
-    <p class="tbx__lead">Scripts and tools from my day-to-day work on Intune and Microsoft 365. The source code is on GitHub.</p>
   </section>
   <ul class="proj">
     {% for p in site.data.projects %}
@@ -14,10 +13,14 @@ permalink: /projects/
       <div class="proj__text">
         <h2>{{ p.title }}{% if p.status %}<span class="proj__status">{{ p.status }}</span>{% endif %}</h2>
         <p class="proj__lead">{{ p.lead }}</p>
-        <ul>{% for x in p.points %}<li>{{ x }}</li>{% endfor %}</ul>
-        <p class="proj__links"><a class="proj__link" href="https://github.com/mfatouaki/{{ p.name }}" rel="noopener">View on GitHub</a>{% if p.docs %}<a class="proj__link" href="{{ p.docs | relative_url }}">Documentation</a>{% endif %}</p>
+        {% if p.points %}<ul>{% for x in p.points %}<li>{{ x }}</li>{% endfor %}</ul>{% endif %}
+        <p class="proj__links">
+          {% if p.download %}<a class="btn" href="{{ p.download }}" rel="noopener">Download</a>{% endif %}
+          {% if p.docs %}<a class="proj__link" href="{{ p.docs | relative_url }}">User guide</a>{% endif %}
+          {% if p.repo %}<a class="proj__link" href="{{ p.repo }}" rel="noopener">View on GitHub</a>{% endif %}
+        </p>
       </div>
-      {% if p.image %}<a class="proj__shot" href="https://github.com/mfatouaki/{{ p.name }}" rel="noopener"><img src="{{ p.image | relative_url }}" alt="{{ p.title }} main window" width="1120" height="760"></a>{% endif %}
+      {% if p.image %}<a class="proj__shot" href="{{ p.image | relative_url }}"><img src="{{ p.image | relative_url }}" alt="{{ p.title }} main window" width="1280" height="800"></a>{% endif %}
     </li>
     {% endfor %}
   </ul>

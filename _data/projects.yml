@@ -1,25 +1,12 @@
-- name: Intune-App-Automation
-  title: Intune App Automation
-  status: Preview
-  docs: /projects/intune-app-automation/
-  image: /assets/img/intune-app-automation.png
-  lead: Keeps third-party Win32 apps up to date in Intune.
+# One block per project. Only title and lead are required.
+- title: Intune App Automation
+  status: Public preview
+  lead: Keeps third-party Win32 apps up to date in Intune. It finds each new version, checks the installer, packages it and publishes it with the same settings and groups.
+  image: /assets/img/intune-app-automation/applications.png
   points:
-    - 5,410 ready-to-deploy app profiles
-    - Checks SHA-256 and signature, then packages and publishes with Graph
+    - 5,410 ready-made app profiles
+    - SHA-256 and signature check before publishing
     - Portable Windows app, no server and no device agent
-- name: Intune-Bios-Manager
-  title: Intune BIOS Manager
-  status: Preview
-  lead: Updates HP and Dell BIOS through Intune.
-  points:
-    - Builds the package and publishes it as a Win32 app
-    - Checks the model, handles BitLocker, no forced restart
-    - Dell is not tested yet
-- name: SCCM-Driver-Bios-Manager
-  title: SCCM Driver and BIOS Manager
-  lead: Automates HP driver and BIOS packages in ConfigMgr.
-  points:
-    - Creates and distributes the packages
-    - Applies them in a task sequence
-    - No BIOS downgrade, no forced restart, BitLocker check
+  download: https://github.com/mfatouaki/Intune-App-Automation/releases
+  docs: /projects/intune-app-automation/
+  repo: https://github.com/mfatouaki/Intune-App-Automation
