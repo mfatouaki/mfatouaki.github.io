@@ -99,6 +99,16 @@ Catalogue profiles work as they are. To change something, select the app and ope
 
 <img src="/assets/img/intune-app-automation/editor-packaging.png" alt="Application editor, Packaging tab, with installer type, silent arguments, uninstall strategy and detection." width="740" height="820">
 
+### Versions, supersedence and dependencies
+
+Each new version is published as a new Win32 app that **supersedes** the previous one, with the same groups. Devices that have the old version receive the update; nothing is deleted in Intune. In **Advanced**, **Uninstall the superseded version before installing the update** decides how the update is applied: off (default), the new version installs over the old one; on, Intune removes the old version first. Turn it on only for apps that cannot upgrade in place.
+
+An app can also need another one, for example a runtime before the main app. In **Advanced â†’ Dependencies**, select the other configured application by name and choose **Add selected application**:
+
+- The tool follows the newest confirmed Intune version of that dependency. When the dependency gets an update, apps set to **Automatic** that use it are linked to the new version, without packaging them again. Apps in **Paused** or **Check only** are left as they are.
+- **Auto install** makes Intune install the dependency if it is missing. Without it, Intune only checks that the dependency is present.
+- The dependency must already be published, in the same installation context (system or user). Circular or duplicate dependencies are refused, and you cannot remove an app that another one depends on.
+- You can also enter the ID of a Win32 app published outside the tool. That link stays fixed.
 ## 5. Check and publish
 
 Back on **Applications**, use the two main buttons:
@@ -154,12 +164,30 @@ Other modes are available when a listed program is running: **perform** (install
 
 <img src="/assets/img/intune-app-automation/reporting.png" alt="Reporting page with counters for apps checked, updates published and items needing attention, and the result history." width="1280" height="800">
 
+### Email reports (optional)
+
+The tool can email a report after each run that changed something or hit an error. Quiet runs, where everything is up to date, send nothing. It is off by default, and **Preview email**, export and Save never send anything.
+
+1. Choose a sender mailbox, for example `updates@contoso.com`.
+2. Ask an Exchange Online administrator to allow your App Registration to send **only** from that mailbox, with Exchange **Application RBAC** (role *Application Mail.Send*, scoped to the mailbox). Do not add the tenant-wide `Mail.Send` permission in Entra: it would let the app send as any mailbox. The commands are in the [reporting documentation](https://github.com/mfatouaki/Intune-App-Automation/blob/main/docs/REPORTING.md#microsoft-365-permissions).
+3. In **Reporting â†’ Microsoft 365 email reports**, enter the sender, the recipients separated by semicolons and a 7 or 30 day recap.
+4. Turn on **Send reports after changes or errors** and save.
+
+The report uses the same tenant and App Registration as the updates, with no extra password. It lists the changes, the old and new versions, the groups and deadlines, the errors and what to do about them. The status shows **Accepted** when Microsoft 365 took the message; check the sender's Sent Items if a report seems missing. A run is never emailed twice, and an email problem never cancels an update.
 ## 9. Run it on a schedule
 
 The **Automation** page exports a Windows Task Scheduler task that runs the publication every N hours, even when the app is closed. Use a service account. Give it batch-logon rights, read access to the app folder and write access to the `state` folder. Then save the secret under that same account, or give it access to the certificate private key.
 
 <img src="/assets/img/intune-app-automation/automation.png" alt="Automation page with the task account, the interval in hours, the export button and the generated run command." width="1280" height="800">
 
+## 10. Update Intune App Automation
+
+When a new version is released on [GitHub](https://github.com/mfatouaki/Intune-App-Automation/releases), your applications, groups, connection and history are kept.
+
+- **Single EXE**: download the new `.exe` and run it. It unpacks itself over the previous version in `%LOCALAPPDATA%\IntuneAppAutomation\app`, and keeps your `apps.json` and `state` folder.
+- **ZIP**: back up `apps.json` and the `state` folder, extract the new version to a new folder, then copy both into it. Do this under the same Windows account: the saved secret can only be read by the account that saved it.
+
+If you use a scheduled task and the folder changed, open **Automation** in the new version and export the task again so it points to the new folder. Read the release notes before you update: the app is in preview and behaviour can still change.
 ## Common messages
 
 | Message | What to do |
@@ -173,7 +201,7 @@ The **Automation** page exports a Windows Task Scheduler task that runs the publ
 ## Good practice
 
 - Start with **Check only**, then switch a few apps to **Automatic** with a pilot group.
-- Back up `apps.json` and the `state` folder before an upgrade. Extract the new version to a new folder and copy both back under the same Windows account.
+- Back up `apps.json` and the `state` folder before you update the app (see section 10).
 - Never share or commit the `state` folder. It holds your credentials, tenant details and packages.
 - To report a problem, use **About → Copy details**. It copies the version and environment without tenant or credential data, so you can paste it into a [GitHub issue](https://github.com/mfatouaki/Intune-App-Automation/issues).
 
