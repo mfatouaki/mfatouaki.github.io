@@ -4,7 +4,7 @@
   lead: Keeps third-party Win32 apps up to date in Intune. It finds each new version, checks the installer, packages it and publishes it with the same settings and groups.
   image: /assets/img/intune-app-automation/applications.png
   points:
-    - 5,410 ready-made app profiles
+    - 6,653 ready-made app profiles
     - SHA-256 and signature check before publishing
     - Portable Windows app, no server and no device agent
   download: https://github.com/mfatouaki/Intune-App-Automation/releases

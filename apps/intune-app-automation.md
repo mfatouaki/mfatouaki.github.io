@@ -54,9 +54,9 @@ The preview is not code-signed yet, so Windows may show *Windows protected your 
 You have two options:
 
 - **Create the App Registration with the script.** Open an elevated PowerShell in the extracted folder and run `.\New-AppRegistration.ps1`. It creates a non-exportable certificate and an app with only the two permissions above. It also grants consent and fills in the connection settings. Your account must be allowed to grant consent for application permissions.
-- **Use an existing App Registration.** Open **Connection** and enter the tenant ID, the client ID and the certificate thumbprint, or a client secret with its expiry date.
+- **Use an existing App Registration.** Open **Connection** and enter the tenant ID, the client ID and the certificate thumbprint, or a client secret with its expiry date. A short hint under each field says where to find it in the Entra admin center.
 
-Click **Verify connection**. **Read groups** loads your Entra groups so you can pick them by name later.
+Click **Connect**. It saves your settings, checks access to Intune and loads your groups, so you can pick them by name later. The badge at the top right then reads *Connected to Intune*. While it reads *Not connected. Connect*, click it to come back here. **Show my Intune apps** lists the Win32 apps already in your tenant.
 
 <img src="/assets/img/intune-app-automation/connection.png" alt="Connection page with tenant ID, client ID, authentication method, secret expiry and the installer verification option." width="1280" height="800">
 
@@ -68,15 +68,15 @@ Some vendors ship unsigned installers. 7-Zip is one of them. By default the app 
 
 ## 3. Add an application
 
-Click **Add application**. A wizard guides you in four steps.
+Click **Add application**. A wizard guides you in four steps. Once a connection is saved, it opens directly on step 2.
 
-**Application.** Search the catalogue of 5,410 ready-made profiles. A profile marked *Complete* already contains the silent switches, the detection rule and the signer policy. You can also create a **Custom app**.
+**Application.** Search the catalogue of 6,653 ready-made profiles. Popular apps (Chrome, Edge, Firefox, 7-Zip, Zoom, Notepad++...) are listed first. Every profile shown already contains the silent switches, the detection rule and the signer policy. **Show apps that need extra settings** also lists the profiles you must finish yourself; they are marked *Needs settings*. You can also create a **Custom app**.
 
 <img src="/assets/img/intune-app-automation/add-application.png" alt="Add application wizard, step 2: catalogue search for Google Chrome with the selected profile details." width="1280" height="800">
 
-**Groups.** Choose a group read from Intune, or paste a group ID. Then set the intent: **required**, **available** or **uninstall**. Groups can also be excluded.
+**Groups.** Type a few letters and pick your group from the list (it loads by itself once connected). A group ID can still be added under **Group not in the list? Add it by ID**. Then choose **How to deploy**: **Required** (installs automatically), **Available** (offered in Company Portal) or **Uninstall**. Tick **Exclude this group** to keep a group out.
 
-<img src="/assets/img/intune-app-automation/add-groups.png" alt="Add application wizard, step 3: a pilot group added with the required intent." width="1280" height="800">
+<img src="/assets/img/intune-app-automation/add-groups.png" alt="Add application wizard, step 3: a pilot group picked by name from the list and added as Required." width="1280" height="800">
 
 **Summary.** Choose how the app is managed:
 
@@ -92,9 +92,9 @@ Click **Add application**. A wizard guides you in four steps.
 
 ## 4. Review the settings (optional)
 
-Catalogue profiles work as they are. To change something, select the app and open **Configure** from its row menu. The editor has six tabs:
+Catalogue profiles work as they are. To change something, open **Configure** from the app's row menu. Every choice is written in plain words, and the stored values stay the same. The editor has six tabs:
 
-- **Application**: name, publisher, source (WinGet ID, GitHub repository, feed URL or folder).
+- **Application**: name, publisher, who it installs for, the **Management** mode (Automatic, Check only or Paused) and the source (WinGet ID, GitHub repository, feed URL or folder). Internal identifiers are folded away under **Advanced identifiers**.
 - **Deployment**: groups and intents, end-user notifications, deadline and restart grace period.
 - **Packaging**: installer type, silent arguments, uninstall method, detection rule, ZIP setups, MST transforms and MSP patches.
 - **Advanced**: architecture (x64, x86, ARM64), minimum Windows version, restart behaviour, *update only* mode, uninstall of the previous version, icon and dependencies.
@@ -109,7 +109,7 @@ Catalogue profiles work as they are. To change something, select the app and ope
 
 Each new version is published as a new Win32 app that **supersedes** the previous one, with the same groups. Devices that have the old version receive the update; nothing is deleted in Intune. In **Advanced**, **Uninstall the superseded version before installing the update** decides how the update is applied: off (default), the new version installs over the old one; on, Intune removes the old version first. Turn it on only for apps that cannot upgrade in place.
 
-An app can also need another one, for example a runtime before the main app. In **Advanced â†’ Dependencies**, select the other configured application by name and choose **Add selected application**:
+An app can also need another one, for example a runtime before the main app. In **Advanced → Dependencies**, select the other configured application by name and choose **Add selected application**:
 
 - The tool follows the newest confirmed Intune version of that dependency. When the dependency gets an update, apps set to **Automatic** that use it are linked to the new version, without packaging them again. Apps in **Paused** or **Check only** are left as they are.
 - **Auto install** makes Intune install the dependency if it is missing. Without it, Intune only checks that the dependency is present.
@@ -130,14 +130,17 @@ Results appear in the **Status** column:
 
 A setting changed on an app whose version is already in Intune, such as the programs to close, applies to the **next** version.
 
-**Advanced actions** contains the less common tools:
+**More actions** contains the less common tools:
 
-<img src="/assets/img/intune-app-automation/advanced-actions.png" alt="Applications page with Advanced actions expanded: Compare with Intune, Download and package, Reconcile publication, Version safety, Manage catalogue, Import JSON, Configure selected and Remove selected." width="1280" height="800">
+<img src="/assets/img/intune-app-automation/advanced-actions.png" alt="Applications page with More actions expanded: Compare with Intune, Download and package only, Repair an interrupted publish, Version safety, Edit the app catalogue and Import app profiles." width="1280" height="800">
 
 - **Compare with Intune**: read the versions in Intune and compare them with the sources. Nothing is downloaded.
-- **Download and package**: build the package locally without publishing it. Use it to test.
-- **Reconcile publication**: after a lost connection or an interrupted run, read Intune to confirm what was really published. It does not write anything again.
+- **Download and package only**: build the package locally without publishing it. Use it to test.
+- **Repair an interrupted publish**: after a lost connection or an interrupted run, read Intune to confirm what was really published. It does not write anything again.
 - **Version safety**: review profile changes, block a bad version and restore earlier assignments.
+- **Edit the app catalogue** and **Import app profiles**: see section 7.
+
+To configure or remove one app, use the **...** menu at the end of its row.
 
 ## 6. The close-apps prompt (optional)
 
@@ -156,17 +159,17 @@ Other modes are available when a listed program is running: **perform** (install
 
 ## 7. The catalogue
 
-**Advanced actions → Manage catalogue** opens the full catalogue. Here you can create or edit profiles, import JSON profiles, import from an API URL and export complete profiles. **Refresh from WinGet** updates the WinGet-based profiles.
+**More actions → Edit the app catalogue** opens the full catalogue. Here you can create or edit profiles, import JSON profiles, import from an API URL and export complete profiles. **Refresh from WinGet** updates the WinGet-based profiles.
 
-<img src="/assets/img/intune-app-automation/catalogue.png" alt="Application catalogue window with 5,410 complete profiles and a search for Firefox." width="1150" height="760">
+<img src="/assets/img/intune-app-automation/catalogue.png" alt="Application catalogue window with the complete profiles and a search for Firefox." width="1150" height="760">
 
 ## 8. Activity and reporting
 
-**Activity** lists every check, package, publication and error, newest first. **Open logs** opens the detailed run files.
+**Activity** lists every check, package, publication and error, newest first, in your local time. Each line has a short plain sentence; select it to see the full details below. **Open logs** opens the detailed run files.
 
 <img src="/assets/img/intune-app-automation/activity.png" alt="Activity page listing publications, up-to-date checks and errors, newest first." width="1280" height="800">
 
-**Reporting** summarises the last 7 or 30 days: apps checked, updates published and items that need attention, with the recommended action for each one. You can export it as HTML or CSV. **Preview email** opens the email report locally. Sending by Microsoft 365 email is optional and off by default. Saving, previewing and exporting never send anything.
+**Reporting** summarises the last 7 or 30 days: apps checked, updates published and items that need attention, with the recommended action for each one. Groups are shown by name and times in your local time; exports keep UTC. You can export it as HTML or CSV. **Preview email** opens the email report locally. Sending by Microsoft 365 email is optional and off by default. Saving, previewing and exporting never send anything.
 
 <img src="/assets/img/intune-app-automation/reporting.png" alt="Reporting page with counters for apps checked, updates published and items needing attention, and the result history." width="1280" height="800">
 
@@ -176,15 +179,21 @@ The tool can email a report after each run that changed something or hit an erro
 
 1. Choose a sender mailbox, for example `updates@contoso.com`.
 2. Ask an Exchange Online administrator to allow your App Registration to send **only** from that mailbox, with Exchange **Application RBAC** (role *Application Mail.Send*, scoped to the mailbox). Do not add the tenant-wide `Mail.Send` permission in Entra: it would let the app send as any mailbox. The commands are in the [reporting documentation](https://github.com/mfatouaki/Intune-App-Automation/blob/main/docs/REPORTING.md#microsoft-365-permissions).
-3. In **Reporting â†’ Microsoft 365 email reports**, enter the sender, the recipients separated by semicolons and a 7 or 30 day recap.
+3. In **Reporting → Microsoft 365 email reports**, enter the sender, the recipients separated by semicolons and a 7 or 30 day recap.
 4. Turn on **Send reports after changes or errors** and save.
 
 The report uses the same tenant and App Registration as the updates, with no extra password. It lists the changes, the old and new versions, the groups and deadlines, the errors and what to do about them. The status shows **Accepted** when Microsoft 365 took the message; check the sender's Sent Items if a report seems missing. A run is never emailed twice, and an email problem never cancels an update.
 ## 9. Run it on a schedule
 
-The **Automation** page exports a Windows Task Scheduler task that runs the publication every N hours, even when the app is closed. Use a service account. Give it batch-logon rights, read access to the app folder and write access to the `state` folder. Then save the secret under that same account, or give it access to the certificate private key.
+The **Automation** page publishes updates on a schedule, even when the app is closed:
 
-<img src="/assets/img/intune-app-automation/automation.png" alt="Automation page with the task account, the interval in hours, the export button and the generated run command." width="1280" height="800">
+1. Set the apps to keep up to date to **Automatic** on **Applications**.
+2. Enter the Windows account that runs the updates (a service account) and how often to check, in hours.
+3. Click **Create the schedule file**, then in Task Scheduler choose **Import Task** and select that file.
+
+That account must be allowed to run tasks when nobody is signed in (*Log on as a batch job*), read the app folder, write to the `state` folder and reach the internet. Save the connection secret while signed in as that account, or give it access to the certificate private key. **Copy the command** copies the exact command line the task runs.
+
+<img src="/assets/img/intune-app-automation/automation.png" alt="Automation page with the three steps, the Windows account, the interval in hours and the Create the schedule file button." width="1280" height="800">
 
 ## 10. Update Intune App Automation
 
@@ -199,7 +208,7 @@ If you use a scheduled task and the folder changed, open **Automation** in the n
 | Message | What to do |
 |---|---|
 | *Enable the local WinGet manifest hash policy in Connection, or configure exact approved signers.* | The installer is unsigned (for example 7-Zip). Turn on **Installer verification** in **Connection**, or set exact signer names in the app profile. |
-| *Profile settings changed. Open Version safety…* | An important setting changed since the last publication. Review it in **Advanced actions → Version safety**, approve it, then publish again. |
+| *Profile settings changed. Open Version safety…* | An important setting changed since the last publication. Review it in the row menu **… → Version safety and rollback**, approve it, then publish again. |
 | *User dialogs only appear when a listed program is running…* | Add at least one program to close in **User experience**, or choose the **perform** mode. |
 | **Up to date** after you changed a setting | That version is already in Intune. The change applies to the next version. |
 | The app was deleted by hand in Intune | The next **Publish to Intune** detects it, records it and creates the app again. |
@@ -213,4 +222,4 @@ If you use a scheduled task and the folder changed, open **Automation** in the n
 
 <img src="/assets/img/intune-app-automation/about.png" alt="About page with version 1.0.0-beta.1, links to the project, documentation, issues and release notes, and environment details." width="1280" height="800">
 
-The source code, release notes and license are on [GitHub](https://github.com/mfatouaki/Intune-App-Automation). The app is free for non-commercial use (PolyForm Noncommercial 1.0.0).
+The source code, release notes and license are on [GitHub](https://github.com/mfatouaki/Intune-App-Automation). The app is free and open source under the MIT license, including for use at work.
