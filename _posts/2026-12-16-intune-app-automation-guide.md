@@ -33,14 +33,18 @@ It is a portable Windows app. There is no server, no device agent and nothing to
 
 ## 1. Download and verify
 
-Download the ZIP and its `.sha256` file from [Releases](https://github.com/mfatouaki/Intune-App-Automation/releases). Check the hash before you extract it:
+[Releases](https://github.com/mfatouaki/Intune-App-Automation/releases) offers two downloads, each with a `.sha256` file:
+
+- **`IntuneAppAutomation-1.0.0-beta.1.exe`**: a single file. Double-click it. It unpacks itself to `%LOCALAPPDATA%\IntuneAppAutomation\app` and keeps your settings there when you update.
+- **`Intune-App-Automation-1.0.0-beta.1.zip`**: extract it to a short path such as `C:\IntuneUpdates`, then start `IntuneAppAutomation.exe`. Use it if SmartScreen blocks the single file, or if you want to see every file.
+
+Check the hash before you run it, and compare it with the `.sha256` file:
 
 ```powershell
-Get-FileHash .\Intune-App-Automation-1.0.0-beta.1.zip -Algorithm SHA256
+Get-FileHash .\IntuneAppAutomation-1.0.0-beta.1.exe -Algorithm SHA256
 ```
 
-Compare the result with the `.sha256` file. Extract the ZIP to a short path such as `C:\IntuneUpdates`, then start `IntuneAppAutomation.exe`.
-
+The preview is not code-signed yet, so Windows may show *Windows protected your PC*. Once the hash matches, choose **More info → Run anyway**.
 ## 2. Connect to Intune
 
 You have two options:
