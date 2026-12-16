@@ -1,6 +1,8 @@
 ---
 layout: default
 title: About Me
+seo_title: "About Mehdi Fatouaki, Modern Workplace and Intune consultant"
+excerpt_text: "Mehdi Fatouaki, Modern Workplace consultant: 9 years in IT, 6 on Intune and SCCM in large environments, from design (HLD, LLD) to deployment and run."
 permalink: /about/
 ---
 <div class="wrap" markdown="1">
