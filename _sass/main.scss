@@ -417,6 +417,7 @@ h1,h2,h3,h4{font-family:var(--display);font-weight:700;letter-spacing:-.025em;te
 .proj ul li{display:list-item;padding:0;border:0;margin:4px 0}
 .proj__text{max-width:62ch}
 .proj__link{font-weight:600}
+.proj__links{display:flex;flex-wrap:wrap;gap:8px 24px;margin:0}
 .proj__shot img{display:block;width:100%;height:auto;border:1px solid var(--rule);border-radius:8px}
 
 .tbx{padding-bottom:96px}
