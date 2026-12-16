@@ -8,5 +8,5 @@
     - SHA-256 and signature check before publishing
     - Portable Windows app, no server and no device agent
   download: https://github.com/mfatouaki/Intune-App-Automation/releases
-  docs: /projects/intune-app-automation/
+  docs: /apps/intune-app-automation/
   repo: https://github.com/mfatouaki/Intune-App-Automation
