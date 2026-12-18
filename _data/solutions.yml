@@ -1,7 +1,7 @@
 # One block per solution. Add a block to show a new card on /solutions/.
 - title: SCCM Exit
   status: Demo, in testing
-  lead: One workspace to move from Configuration Manager to Intune: apps, GPO, baselines, collections and OSD task sequences, from scan to pilot.
+  lead: "One workspace to move from Configuration Manager to Intune: apps, GPO, baselines, collections and OSD task sequences, from scan to pilot."
   image: /assets/img/sccm-exit/inventory.png
   url: /solutions/sccm-exit/
   tags: [SCCM, Intune, Autopilot]
