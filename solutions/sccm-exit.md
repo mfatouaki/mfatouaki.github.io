@@ -13,7 +13,7 @@ permalink: /solutions/sccm-exit/
       <h1>Leave Configuration Manager. Land safely on Intune.</h1>
       <p class="px-hero__lead">The all-in-one workspace that migrates your apps, GPO, baselines, collections and OSD task sequences, with your approval at every step.</p>
       <p class="px-cta">
-        <a class="btn btn--light" href="mailto:contact@mehdifatouaki.com?subject=SCCM%20Exit">Request a free demo</a>
+        <a class="btn btn--light" href="#demo">Request a free demo</a>
         <a class="px-link" href="#overview">Watch the 30-second overview</a>
       </p>
       <p class="px-note">Free demo &middot; Nothing changes without your approval &middot; Every publication can be undone</p>
@@ -270,7 +270,7 @@ permalink: /solutions/sccm-exit/
           <li>Scan, decide, prepare, publish, waves, readiness and the OSD to Autopilot mapping.</li>
           <li>Runs on your own computer. Nothing is sent to your systems.</li>
         </ul>
-        <p><a class="btn" href="mailto:contact@mehdifatouaki.com?subject=SCCM%20Exit%20demo">Request the demo</a></p>
+        <p><a class="btn" href="#demo">Request the demo</a></p>
       </div>
       <div>
         <h3>Live &middot; On quote</h3>
@@ -280,7 +280,7 @@ permalink: /solutions/sccm-exit/
           <li>Entra sign-in, one Windows host, SQL Server and HTTPS.</li>
           <li>An Entra ID app registration with the Intune Graph permissions, reviewed for your tenant.</li>
         </ul>
-        <p><a class="btn" href="mailto:contact@mehdifatouaki.com?subject=SCCM%20Exit%20Live%20quote">Ask for a quote</a></p>
+        <p><a class="btn" href="#demo">Ask for a quote</a></p>
       </div>
     </div>
   </div>
@@ -327,11 +327,29 @@ permalink: /solutions/sccm-exit/
 </section>
 
 <div class="wrap">
-  <section class="px-final px-final--dark">
+  <section class="px-final px-final--dark px-final--form" id="demo">
     <div>
       <h2>Stop planning on spreadsheets. See your migration in one workspace.</h2>
       <p>Request the free demo and run the full workflow. When you are ready, ask for a Live quote for your environment.</p>
     </div>
-    <a class="btn" href="mailto:contact@mehdifatouaki.com?subject=SCCM%20Exit">Request a free demo</a>
+    <form class="px-form" id="demo-form" action="https://api.web3forms.com/submit" method="POST">
+      <input type="hidden" name="access_key" value="b3bb4698-c5a8-4ddc-b1df-00221f63b675">
+      <input type="hidden" name="subject" value="SCCM Exit: demo request">
+      <input type="hidden" name="from_name" value="mehdifatouaki.com">
+      <input type="checkbox" name="botcheck" class="px-form__bot" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label for="df-name">Name</label>
+      <input id="df-name" name="name" type="text" autocomplete="name" required>
+      <label for="df-email">Work email</label>
+      <input id="df-email" name="email" type="email" autocomplete="email" required>
+      <button class="btn" type="submit">Request the free demo</button>
+      <p class="px-form__msg" id="demo-msg" role="status" aria-live="polite"></p>
+    </form>
   </section>
 </div>
+<script>
+(function(){var f=document.getElementById('demo-form'),m=document.getElementById('demo-msg');if(!f)return;
+f.addEventListener('submit',function(e){e.preventDefault();var b=f.querySelector('button');b.disabled=true;m.textContent='Sending...';
+fetch(f.action,{method:'POST',headers:{'Accept':'application/json'},body:new FormData(f)}).then(function(r){return r.json()}).then(function(d){
+if(d.success){f.reset();m.textContent='Thank you. I will send you the demo by email.';}else{m.textContent='Could not send. Please try again.';b.disabled=false;}
+}).catch(function(){m.textContent='Could not send. Please try again.';b.disabled=false;});});})();
+</script>

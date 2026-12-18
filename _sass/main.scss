@@ -716,3 +716,16 @@ body.pd [id]{scroll-margin-top:76px}
 @media (max-width:900px){.px-who__grid{grid-template-columns:1fr;gap:44px}.pd .px-works{padding-top:120px}}
 
 .px-flow{margin:0 0 40px;border-radius:12px;overflow:hidden}.px-flow img{display:block;width:100%;height:auto}
+
+.pd .px-final--form{grid-template-columns:minmax(0,1fr) minmax(0,420px);align-items:start}
+.px-form{display:flex;flex-direction:column;gap:6px}
+.px-form label{font-size:.85rem;font-weight:600;color:#CFE0F1;margin-top:8px}
+.px-form input[type=text],.px-form input[type=email]{width:100%;padding:12px 14px;font:inherit;color:#0A1B30;background:#fff;border:1px solid #fff;border-radius:8px}
+.px-form input:focus-visible{outline:3px solid #6cb8ff;outline-offset:2px}
+.px-form .btn{margin-top:16px;width:100%;white-space:normal}
+.px-form__bot{position:absolute;left:-9999px}
+.px-form__msg{min-height:1.4em;margin:8px 0 0;font-size:.92rem;color:#CFE0F1}
+@media (max-width:900px){.pd .px-final--form{grid-template-columns:minmax(0,1fr)}}
+.pd .px-final--form .px-form input[type=text],.pd .px-final--form .px-form input[type=email]{height:46px;min-height:0;padding:0 14px}
+.pd .px-final--form .px-form .btn{background:#0F6CBD;border-color:#0F6CBD;color:#fff;height:48px;padding:0 20px}
+.pd .px-final--form .px-form .btn:hover{background:#1A7FD6;border-color:#1A7FD6}
