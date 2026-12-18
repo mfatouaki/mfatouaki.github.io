@@ -37,7 +37,7 @@ I publish what works in production: technical guides, scripts and troubleshootin
 
 For work or technical questions, contact me.
 
-<p class="about__cta"><a class="btn" href="mailto:contact@mehdifatouaki.com">Email me</a> <a class="btn btn--ghost" href="https://www.linkedin.com/in/mehdif/" rel="noopener">LinkedIn</a></p>
+<p class="about__cta"><a class="btn" href="mailto:contact@mehdifatouaki.com">Email me</a> <a class="btn btn--ghost" href="https://www.linkedin.com/in/mehdi-fatouaki/" rel="noopener">LinkedIn</a></p>
 
 </div>
 <aside class="about__side" aria-label="Certifications and contact">

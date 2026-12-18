@@ -25,7 +25,7 @@
 <meta name="twitter:image" content="{{ og_path | absolute_url }}">
 <meta name="theme-color" content="#EEF1EF" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0B141D" media="(prefers-color-scheme: dark)">
-{% assign person_ld = '{"@type":"Person","name":"' | append: site.author.name | append: '","url":"' | append: site.url | append: '/about/","jobTitle":"Modern Workplace consultant","sameAs":["https://github.com/mfatouaki","https://www.linkedin.com/in/mehdif/"]}' %}
+{% assign person_ld = '{"@type":"Person","name":"' | append: site.author.name | append: '","url":"' | append: site.url | append: '/about/","jobTitle":"Modern Workplace consultant","sameAs":["https://github.com/mfatouaki","https://www.linkedin.com/in/mehdi-fatouaki/"]}' %}
 {% if page.layout == 'post' %}
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"TechArticle","headline":{{ page.title | jsonify }},"description":{{ page_desc | strip_html | jsonify }},"image":"{{ og_path | absolute_url }}","datePublished":"{{ page.date | date_to_xmlschema }}","dateModified":"{{ page.last_modified_at | default: page.date | date_to_xmlschema }}","mainEntityOfPage":"{{ page.url | absolute_url }}","articleSection":{{ page.category | jsonify }},"author":{{ person_ld }},"publisher":{{ person_ld }}}
@@ -50,7 +50,7 @@
 </script>
 {% else %}
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebSite","name":"{{ site.title }}","url":"{{ '/' | absolute_url }}","description":{{ site.description | jsonify }},"author":{"@type":"Person","name":"{{ site.author.name }}","url":"{{ '/about/' | absolute_url }}","jobTitle":"Modern Workplace consultant","sameAs":["https://github.com/mfatouaki","https://www.linkedin.com/in/mehdif/"],"knowsAbout":["Microsoft Intune","Microsoft Entra ID","Microsoft Purview","Microsoft Defender","Configuration Manager","PowerShell"]}}
+{"@context":"https://schema.org","@type":"WebSite","name":"{{ site.title }}","url":"{{ '/' | absolute_url }}","description":{{ site.description | jsonify }},"author":{"@type":"Person","name":"{{ site.author.name }}","url":"{{ '/about/' | absolute_url }}","jobTitle":"Modern Workplace consultant","sameAs":["https://github.com/mfatouaki","https://www.linkedin.com/in/mehdi-fatouaki/"],"knowsAbout":["Microsoft Intune","Microsoft Entra ID","Microsoft Purview","Microsoft Defender","Configuration Manager","PowerShell"]}}
 </script>
 {% endif %}
 {% feed_meta %}

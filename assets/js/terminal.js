@@ -34,7 +34,7 @@
       line('mehdi fatouaki', 'ok'); line('Modern Workplace | Intune | Entra ID | Defender | SCCM | Purview', 'd');
     },
     github: function () { line('Opening GitHub ...', 'd'); window.open('https://github.com/mfatouaki', '_blank', 'noopener'); },
-    linkedin: function () { line('Opening LinkedIn ...', 'd'); window.open('https://www.linkedin.com/in/mehdif/', '_blank', 'noopener'); },
+    linkedin: function () { line('Opening LinkedIn ...', 'd'); window.open('https://www.linkedin.com/in/mehdi-fatouaki/', '_blank', 'noopener'); },
     theme: function () { var b = document.getElementById('toggle-theme'); if (b) b.click(); line('Theme: ' + document.documentElement.getAttribute('data-theme'), 'd'); },
     stack: function () {
       [['Intune', 'Win32 apps, remediations, Autopilot'], ['Entra ID', 'Conditional Access, device lifecycle'], ['Defender', 'MDE onboarding, ASR, policies'], ['SCCM', 'Task sequences, WIM servicing'], ['Purview', 'Labels, DLP, eDiscovery'], ['PowerShell', 'Graph API, automation']].forEach(function (r) { line((r[0] + '          ').slice(0, 11) + r[1], 'd'); });
