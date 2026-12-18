@@ -1,11 +1,11 @@
 ---
-layout: default
+layout: product
 title: "SCCM Exit"
 seo_title: "SCCM Exit: ConfigMgr to Intune migration tool"
 excerpt_text: "SCCM Exit is one workspace to scan, decide, prepare and publish your migration from Configuration Manager to Intune: apps, GPO, baselines, collections and OSD task sequences. Demo on request."
 permalink: /solutions/sccm-exit/
 ---
-<section class="px-hero">
+<section class="px-hero" id="top">
   <div class="wrap">
     <div class="px-hero__in">
       <p class="px-eyebrow">SCCM Exit &middot; Migration workspace</p>
@@ -36,7 +36,7 @@ permalink: /solutions/sccm-exit/
   </div>
 </section>
 
-<section class="px-sec">
+<section class="px-sec" id="how">
   <div class="wrap">
     <div class="px-head">
       <h2>From spreadsheets to a reviewed migration plan</h2>
@@ -51,7 +51,7 @@ permalink: /solutions/sccm-exit/
   </div>
 </section>
 
-<section class="px-sec">
+<section class="px-sec" id="features">
   <div class="wrap px-rows">
     <div class="px-row">
       <div class="px-row__txt">
@@ -105,7 +105,7 @@ permalink: /solutions/sccm-exit/
   </div>
 </section>
 
-<section class="px-sec">
+<section class="px-sec" id="requirements">
   <div class="wrap">
     <div class="px-head"><h2>Requirements</h2></div>
     <div class="px-cols">
@@ -127,7 +127,7 @@ permalink: /solutions/sccm-exit/
   </div>
 </section>
 
-<section class="px-sec">
+<section class="px-sec" id="faq">
   <div class="wrap">
     <div class="px-head"><h2>Frequently asked questions</h2></div>
     <div class="px-faq">
