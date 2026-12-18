@@ -3,6 +3,7 @@ layout: product
 title: "SCCM Exit"
 seo_title: "SCCM Exit: ConfigMgr to Intune migration tool"
 excerpt_text: "SCCM Exit is one workspace to scan, decide, prepare and publish your migration from Configuration Manager to Intune: apps, GPO, baselines, collections and OSD task sequences. Free demo, Live edition on quote."
+og_image: /assets/img/og/sccm-exit.png
 permalink: /solutions/sccm-exit/
 ---
 <section class="px-hero" id="top">
