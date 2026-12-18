@@ -729,3 +729,21 @@ body.pd [id]{scroll-margin-top:76px}
 .pd .px-final--form .px-form input[type=text],.pd .px-final--form .px-form input[type=email]{height:46px;min-height:0;padding:0 14px}
 .pd .px-final--form .px-form .btn{background:#0F6CBD;border-color:#0F6CBD;color:#fff;height:48px;padding:0 20px}
 .pd .px-final--form .px-form .btn:hover{background:#1A7FD6;border-color:#1A7FD6}
+
+.pd .px-final--form{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px}
+.px-demo__points{margin:28px 0 0;padding:0;list-style:none;display:grid;gap:18px;color:#CFE0F1;line-height:1.55}
+.px-demo__points strong{display:block;color:#fff;font-weight:700}
+.px-form__row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.px-form select,.px-form textarea{width:100%;font:inherit;color:#0A1B30;background:#fff;border:1px solid #fff;border-radius:8px}
+.pd .px-final--form .px-form select{height:46px;padding:0 12px}
+.px-form textarea{padding:12px 14px;resize:vertical;min-height:84px}
+.px-form select:focus-visible,.px-form textarea:focus-visible{outline:3px solid #6cb8ff;outline-offset:2px}
+.px-form input[type=tel]{width:100%;font:inherit;color:#0A1B30;background:#fff;border:1px solid #fff;border-radius:8px}
+.pd .px-final--form .px-form input[type=tel]{height:46px;min-height:0;padding:0 14px}
+.px-form__hint{margin:4px 0 0;font-size:.82rem;line-height:1.45;color:#9FB8D3}
+.px-form__check{display:flex;gap:10px;align-items:flex-start;margin-top:16px;font-weight:500;line-height:1.45}
+.px-form__check input{margin-top:3px;flex:none;width:18px;height:18px}
+.px-form__req{margin:0;font-size:.8rem;color:#9FB8D3}
+@media (max-width:900px){.pd .px-final--form{grid-template-columns:minmax(0,1fr);gap:32px}.px-form__row{grid-template-columns:minmax(0,1fr)}}
+
+.px-demo-page .px-final--form{margin-top:72px}

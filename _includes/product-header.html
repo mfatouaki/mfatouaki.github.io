@@ -1,16 +1,17 @@
+{% assign pp = "" %}{% unless page.permalink == "/solutions/sccm-exit/" %}{% assign pp = "/solutions/sccm-exit/" | relative_url %}{% endunless %}
 <header class="pd-bar">
   <div class="pd-bar__in">
-    <a class="pd-brand" href="#top" aria-label="SCCM Exit"><svg class="pd-mark" width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0F6CBD"/><path d="M8.500 9.500 15 16l-6.500 6.500M15.500 9.500 22 16l-6.500 6.500" fill="none" stroke="#fff" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg><span>SCCM <b>Exit</b></span></a>
+    <a class="pd-brand" href="{{ pp }}#top" aria-label="SCCM Exit"><svg class="pd-mark" width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0F6CBD"/><path d="M8.500 9.500 15 16l-6.500 6.500M15.500 9.500 22 16l-6.500 6.500" fill="none" stroke="#fff" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg><span>SCCM <b>Exit</b></span></a>
     <nav class="pd-nav" aria-label="Product">
-      <a href="#why">Why SCCM Exit</a>
-      <a href="#how">How it works</a>
-      <a href="#features">Features</a>
-      <a href="#overview">Video</a>
-      <a href="#editions">Demo and Live</a>
-      <a href="#faq">FAQ</a>
+      <a href="{{ pp }}#why">Why SCCM Exit</a>
+      <a href="{{ pp }}#how">How it works</a>
+      <a href="{{ pp }}#features">Features</a>
+      <a href="{{ pp }}#overview">Video</a>
+      <a href="{{ pp }}#editions">Demo and Live</a>
+      <a href="{{ pp }}#faq">FAQ</a>
     </nav>
     <div class="pd-bar__end">
-      <a class="pd-btn" href="#demo">Request a demo</a>
+      <a class="pd-btn" href="{{ '/solutions/sccm-exit/demo/' | relative_url }}">Request a demo</a>
     </div>
   </div>
 </header>
