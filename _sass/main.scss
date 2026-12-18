@@ -684,3 +684,6 @@ body.pd [id]{scroll-margin-top:76px}
 @media (max-width:1100px){.pd-bar__in{padding:0 40px}.pd-nav{gap:18px}.pd-by{display:none}}
 @media (max-width:860px){.pd-nav{display:none}.pd-bar__in{padding:0 24px;justify-content:space-between}}
 @media (max-width:560px){.pd-bar__in{padding:0 16px}.pd-btn{padding:8px 13px}}
+.pd .px-cols>div{display:flex;flex-direction:column}
+.pd .px-cols>div>p:last-child{margin-top:auto;padding-top:8px}
+.pd .px-cols>div>p:last-child .btn{margin-top:0}
