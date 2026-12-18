@@ -1,29 +1,11 @@
 ---
-layout: default
-title: Apps
-seo_title: "Free apps for Intune admins"
-excerpt_text: "Free Windows apps for Microsoft Intune admins. Intune App Automation keeps third-party Win32 apps up to date: 6,653 ready profiles, verified installers, packaging and publication with Microsoft Graph."
+layout: null
 permalink: /apps/
+sitemap: false
 ---
-<div class="wrap">
-  <section class="intro intro--page">
-    <h1>Apps</h1>
-  </section>
-  <ul class="proj">
-    {% for p in site.data.projects %}
-    <li>
-      <div class="proj__text">
-        <h2>{{ p.title }}{% if p.status %}<span class="proj__status">{{ p.status }}</span>{% endif %}</h2>
-        <p class="proj__lead">{{ p.lead }}</p>
-        {% if p.points %}<ul>{% for x in p.points %}<li>{{ x }}</li>{% endfor %}</ul>{% endif %}
-        <p class="proj__links">
-          {% if p.download %}<a class="btn" href="{{ p.download }}" rel="noopener">Download</a>{% endif %}
-          {% if p.docs %}<a class="proj__link" href="{{ p.docs | relative_url }}">Documentation</a>{% endif %}
-          {% if p.repo %}<a class="proj__link" href="{{ p.repo }}" rel="noopener">View on GitHub</a>{% endif %}
-        </p>
-      </div>
-      {% if p.image %}<a class="proj__shot" href="{{ p.image | relative_url }}"><img src="{{ p.image | relative_url }}" alt="{{ p.title }} main window" width="1280" height="800"></a>{% endif %}
-    </li>
-    {% endfor %}
-  </ul>
-</div>
+<!DOCTYPE html>
+<meta charset="utf-8">
+<title>Moved</title>
+<link rel="canonical" href="https://mehdifatouaki.com/solutions/">
+<meta http-equiv="refresh" content="0; url=/solutions/">
+<a href="/solutions/">Moved to /solutions/</a>

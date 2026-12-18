@@ -13,7 +13,7 @@
   status: Public preview
   lead: "Keeps third-party Win32 apps up to date in Intune. It finds each new version, checks the installer, packages it and publishes it with the same settings and groups."
   image: /assets/img/intune-app-automation/applications.png
-  url: /apps/intune-app-automation/
+  url: /solutions/intune-app-automation/
   cta: View Intune App Automation
   points:
     - 6,653 ready-made app profiles
