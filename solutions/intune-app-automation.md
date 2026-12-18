@@ -21,7 +21,7 @@ app_screenshot: /assets/img/intune-app-automation/applications.png
         <a class="btn btn--light" href="https://github.com/mfatouaki/Intune-App-Automation/releases" rel="noopener">Download on GitHub</a>
         <a class="px-link" href="{{ '/apps/intune-app-automation/' | relative_url }}">Read the documentation</a>
       </p>
-      <p class="px-note">Status: public preview (1.0.0-beta.1). Try it in a test tenant or a pilot group first.</p>
+      <p class="px-note">Public preview, shaped by user feedback. Free app, not code-signed: check the SHA-256 on GitHub before you run it.</p>
     </div>
     <div class="px-hero__shot">
       <div class="px-frame">
@@ -136,8 +136,8 @@ app_screenshot: /assets/img/intune-app-automation/applications.png
     <div class="px-head"><h2>Frequently asked questions</h2></div>
     <div class="px-faq">
       <details>
-        <summary>Is it ready for production?</summary>
-        <p>It is a public preview (1.0.0-beta.1). Try it in a test tenant or a pilot group first, and report problems in GitHub Issues.</p>
+        <summary>What does public preview mean?</summary>
+        <p>The app is complete, and I keep developing it from user feedback. Report problems and ideas in GitHub Issues.</p>
       </details>
       <details>
         <summary>Does it need a server or an agent on devices?</summary>
@@ -146,6 +146,10 @@ app_screenshot: /assets/img/intune-app-automation/applications.png
       <details>
         <summary>Which permissions does it need?</summary>
         <p>Two Microsoft Graph application permissions, <code>DeviceManagementApps.ReadWrite.All</code> and <code>Group.Read.All</code>, with administrator consent.</p>
+      </details>
+      <details>
+        <summary>Why does Windows SmartScreen show a warning?</summary>
+        <p>The app is free and not code-signed. Check the SHA-256 on GitHub before you run it, then choose More info and Run anyway.</p>
       </details>
       <details>
         <summary>How much does it cost?</summary>
@@ -158,8 +162,8 @@ app_screenshot: /assets/img/intune-app-automation/applications.png
 <div class="wrap">
   <section class="px-final">
     <div>
-      <h2>Try the public preview</h2>
-      <p>Download it from GitHub, then follow the documentation from the first connection to scheduled runs.</p>
+      <h2>Get Intune App Automation</h2>
+      <p>Download it from GitHub. Your feedback shapes the next versions.</p>
     </div>
     <a class="btn" href="https://github.com/mfatouaki/Intune-App-Automation/releases" rel="noopener">Download on GitHub</a>
   </section>

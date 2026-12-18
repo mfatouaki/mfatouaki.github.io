@@ -15,7 +15,7 @@ permalink: /solutions/sccm-exit/
         <a class="btn btn--light" href="mailto:contact@mehdifatouaki.com?subject=SCCM%20Exit">Request a demo</a>
         <a class="px-link" href="#overview">Watch the 30-second overview</a>
       </p>
-      <p class="px-note">Status: demo, in testing. It uses fictional data and simulated publishing, and has not yet been validated against a real SCCM or Intune environment.</p>
+      <p class="px-note">Try the demo, then get a quote for your environment.</p>
     </div>
     <div class="px-hero__shot">
       <div class="px-frame">
@@ -95,7 +95,7 @@ permalink: /solutions/sccm-exit/
   <div class="wrap">
     <div class="px-head">
       <h2>See it in 30 seconds</h2>
-      <p>The demo is a local web app with 12 fictional objects, including a fictional OSD task sequence. It does not connect to SCCM, Active Directory or Intune.</p>
+      <p>A walkthrough of the full workflow, from the first scan to the pilot.</p>
     </div>
     <div class="px-video">
       <video controls playsinline preload="metadata" width="1920" height="1080" aria-label="SCCM Exit, 30-second overview">
@@ -110,20 +110,17 @@ permalink: /solutions/sccm-exit/
     <div class="px-head"><h2>Requirements</h2></div>
     <div class="px-cols">
       <div>
-        <h3>Demo</h3>
-        <p class="px-cols__sub">Available now, on request.</p>
+        <h3>Your environment</h3>
         <ul>
-          <li>Windows with the ASP.NET Core 10 runtime.</li>
-          <li>No Node.js or SQL Server needed.</li>
+          <li>Access to your Configuration Manager SMS Provider and Active Directory, from a single Windows host.</li>
+          <li>SQL Server, HTTPS and Entra sign-in for the web app.</li>
         </ul>
       </div>
       <div>
-        <h3>Real environment</h3>
-        <p class="px-cols__sub">Planned, not yet validated.</p>
+        <h3>Your tenant</h3>
         <ul>
-          <li>Access to your Configuration Manager SMS Provider and Active Directory, from a single Windows host.</li>
-          <li>An Entra ID app registration with certificate authentication and the Intune Graph permissions reviewed for your tenant.</li>
-          <li>SQL Server, HTTPS and Entra sign-in for the web app.</li>
+          <li>An Entra ID app registration with certificate authentication.</li>
+          <li>The Intune Graph permissions, reviewed for your tenant.</li>
         </ul>
       </div>
     </div>
@@ -135,20 +132,20 @@ permalink: /solutions/sccm-exit/
     <div class="px-head"><h2>Frequently asked questions</h2></div>
     <div class="px-faq">
       <details>
-        <summary>Is it ready for production?</summary>
-        <p>Not yet. The workflow is complete in the demo, but the connectors to Configuration Manager and Intune have not been validated in a real environment. Test it in a lab first.</p>
-      </details>
-      <details>
         <summary>Does it change my SCCM or Active Directory?</summary>
         <p>No. SCCM Exit never deletes or modifies source objects. Retiring an item only records the decision.</p>
       </details>
       <details>
-        <summary>What does the demo do with my data?</summary>
-        <p>Nothing leaves your machine. The demo runs locally on loopback with fictional data and simulated publishing.</p>
+        <summary>Can I undo a publication?</summary>
+        <p>Yes. Published items can be revised or rolled back, and verified backups are built in.</p>
       </details>
       <details>
-        <summary>How will licensing, support and refunds work?</summary>
-        <p>These will be defined at launch.</p>
+        <summary>Does it handle OSD task sequences?</summary>
+        <p>Yes. It analyzes a task sequence, maps each step to Autopilot, prepares the Autopilot profiles, the Enrollment Status Page and the Device Preparation policies, and publishes with checkpoints.</p>
+      </details>
+      <details>
+        <summary>How is it priced?</summary>
+        <p>Pricing is on quote. Request a demo to get started.</p>
       </details>
     </div>
   </div>
@@ -157,8 +154,8 @@ permalink: /solutions/sccm-exit/
 <div class="wrap">
   <section class="px-final">
     <div>
-      <h2>Pricing is announced at launch</h2>
-      <p>The paid version is planned. Request a demo to see the workflow on a sample migration.</p>
+      <h2>Pricing on quote</h2>
+      <p>Request a demo to try the workflow, then get a quote for your environment.</p>
     </div>
     <a class="btn" href="mailto:contact@mehdifatouaki.com?subject=SCCM%20Exit">Request a demo</a>
   </section>
