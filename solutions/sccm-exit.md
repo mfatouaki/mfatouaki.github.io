@@ -86,6 +86,7 @@ permalink: /solutions/sccm-exit/
       <h2>From spreadsheets to a reviewed migration plan</h2>
       <p>Leaving Configuration Manager means taking an inventory of years of apps, GPO, baselines, collections and task sequences, then deciding what to migrate, rebuild or retire. Many objects have no direct equivalent, and a task sequence cannot simply be copied. Done by hand, it is easy to miss a dependency or publish something nobody reviewed.</p>
     </div>
+    <figure class="px-flow"><img src="{{ '/assets/brand/sccm-exit-flow.png' | relative_url }}" alt="SCCM Exit takes apps, GPO, baselines, collections and task sequences to Intune" width="1400" height="420" loading="lazy"></figure>
     <ol class="px-steps">
       <li><span class="px-steps__n">01</span><h3>Scan</h3><p>Scan your Configuration Manager site, or import inventory, GPO and task sequence files with a preview. Everything lands in one list.</p></li>
       <li><span class="px-steps__n">02</span><h3>Decide</h3><p>Migrate, rebuild or retire each item, with an owner, a due date and its blockers.</p></li>
