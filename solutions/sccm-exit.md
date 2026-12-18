@@ -15,6 +15,10 @@ permalink: /solutions/sccm-exit/
     </p>
   </section>
 
+  <div class="video">
+    <iframe src="https://www.youtube-nocookie.com/embed/wtXLcs9bEmA" title="SCCM Exit, présentation (30 s)" loading="lazy" allowfullscreen></iframe>
+  </div>
+
   <h2>Le problème</h2>
   <p>[À COMPLÉTER : 2 ou 3 lignes sur le problème résolu.]</p>
 
