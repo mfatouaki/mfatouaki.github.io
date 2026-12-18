@@ -1,7 +1,21 @@
-# One block per solution. Add a block to show a new card on /solutions/.
+# One block per solution. Add a block to show a new row on /solutions/.
 - title: SCCM Exit
   status: Demo, in testing
   lead: "One workspace to move from Configuration Manager to Intune: apps, GPO, baselines, collections and OSD task sequences, from scan to pilot."
   image: /assets/img/sccm-exit/inventory.png
   url: /solutions/sccm-exit/
-  tags: [SCCM, Intune, Autopilot]
+  cta: View SCCM Exit
+  points:
+    - One inventory of apps, GPO, baselines, collections and task sequences
+    - OSD task sequences mapped to Autopilot
+    - Review and approval before every publish
+- title: Intune App Automation
+  status: Public preview
+  lead: "Keeps third-party Win32 apps up to date in Intune. It finds each new version, checks the installer, packages it and publishes it with the same settings and groups."
+  image: /assets/img/intune-app-automation/applications.png
+  url: /apps/intune-app-automation/
+  cta: View Intune App Automation
+  points:
+    - 6,653 ready-made app profiles
+    - SHA-256 and signature check before publishing
+    - Portable Windows app, no server and no device agent

@@ -2,41 +2,43 @@
 layout: default
 title: Solutions
 seo_title: "Solutions for Intune and SCCM admins"
-excerpt_text: "Professional solutions for Microsoft Intune, Entra ID and Configuration Manager admins. Start with SCCM Exit, a workspace to migrate from SCCM to Intune."
+excerpt_text: "Professional solutions for Microsoft Intune, Entra ID and Configuration Manager admins: SCCM Exit to migrate from SCCM to Intune, and Intune App Automation to keep Win32 apps updated."
 permalink: /solutions/
 ---
-<section class="sbanner">
-  <div class="wrap sbanner__in">
-    <p class="sbanner__eyebrow">Solutions</p>
-    <h1>Tools that take the manual work out of your Microsoft migrations</h1>
-    <p class="sbanner__lead">Built from real Intune, Entra ID and Configuration Manager projects. Review at every step, nothing changed without your approval.</p>
-    <ul class="sbanner__tags" aria-label="Technologies">
-      <li>Intune</li><li>Entra ID</li><li>Configuration Manager</li><li>Autopilot</li>
-    </ul>
-    <p class="sbanner__cta">
-      <a class="btn btn--light" href="{{ '/solutions/sccm-exit/' | relative_url }}">Explore SCCM Exit</a>
-      <a class="sbanner__link" href="mailto:contact@mehdifatouaki.com?subject=Solutions">Contact me</a>
-    </p>
+<section class="px-hero px-hero--sm">
+  <div class="wrap">
+    <div class="px-hero__in">
+      <p class="px-eyebrow">Solutions</p>
+      <h1>Tools for Intune and Configuration Manager admins</h1>
+      <p class="px-hero__lead">Built from real Intune, Entra ID and Configuration Manager projects. Every change is reviewed before it is published.</p>
+    </div>
+  </div>
+</section>
+
+<section class="px-sec">
+  <div class="wrap px-rows">
+    {% for s in site.data.solutions %}
+    {% assign odd = forloop.index0 | modulo: 2 %}
+    <div class="px-row{% if odd == 1 %} px-row--flip{% endif %}">
+      <div class="px-row__txt">
+        {% if s.status %}<p class="sl-status">{{ s.status }}</p>{% endif %}
+        <h2>{{ s.title }}</h2>
+        <p>{{ s.lead }}</p>
+        {% if s.points %}<ul>{% for p in s.points %}<li>{{ p }}</li>{% endfor %}</ul>{% endif %}
+        <p class="sl-more"><a href="{{ s.url | relative_url }}">{{ s.cta | default: "Learn more" }} <span aria-hidden="true">&rarr;</span></a></p>
+      </div>
+      <a class="px-frame" href="{{ s.url | relative_url }}" tabindex="-1" aria-hidden="true"><img src="{{ s.image | relative_url }}" alt="" width="1440" height="1000" loading="lazy"></a>
+    </div>
+    {% endfor %}
   </div>
 </section>
 
 <div class="wrap">
-  <h2 class="sol-head">Available solutions</h2>
-  <ul class="sols">
-    {% for s in site.data.solutions %}
-    <li>
-      <a class="sol" href="{{ s.url | relative_url }}">
-        {% if s.image %}<img class="sol__img" src="{{ s.image | relative_url }}" alt="" width="1440" height="900" loading="lazy">{% endif %}
-        <span class="sol__body">
-          {% if s.status %}<span class="sol__status">{{ s.status }}</span>{% endif %}
-          <span class="sol__title">{{ s.title }}</span>
-          <span class="sol__lead">{{ s.lead }}</span>
-          {% if s.tags %}<span class="sol__tags">{% for t in s.tags %}<span>{{ t }}</span>{% endfor %}</span>{% endif %}
-          <span class="sol__more">Learn more <span aria-hidden="true">&rarr;</span></span>
-        </span>
-      </a>
-    </li>
-    {% endfor %}
-  </ul>
-  <p class="sol-note">More solutions are coming.</p>
+  <section class="px-final">
+    <div>
+      <h2>A question about a solution?</h2>
+      <p>Write to me to ask for a demo or to share what your migration needs.</p>
+    </div>
+    <a class="btn" href="mailto:contact@mehdifatouaki.com?subject=Solutions">Contact me</a>
+  </section>
 </div>
