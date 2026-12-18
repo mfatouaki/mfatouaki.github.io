@@ -19,7 +19,7 @@ app_screenshot: /assets/img/intune-app-automation/applications.png
       <p class="px-hero__lead">It finds each new version, checks the installer, packages it and publishes it to Intune with the same settings and groups.</p>
       <p class="px-cta">
         <a class="btn btn--light" href="https://github.com/mfatouaki/Intune-App-Automation/releases" rel="noopener">Download on GitHub</a>
-        <a class="px-link" href="{{ '/apps/intune-app-automation/' | relative_url }}">Read the documentation</a>
+        <a class="px-link" href="{{ '/documentation/intune-app-automation/' | relative_url }}">Read the documentation</a>
       </p>
       <p class="px-note">Public preview, shaped by user feedback. Free app, not code-signed: check the SHA-256 on GitHub before you run it.</p>
     </div>
