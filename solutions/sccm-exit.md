@@ -2,7 +2,7 @@
 layout: default
 title: "SCCM Exit"
 seo_title: "SCCM Exit: ConfigMgr to Intune migration tool"
-excerpt_text: "SCCM Exit is one workspace to scan, decide, prepare and publish your migration from Configuration Manager to Intune: apps, GPO, baselines, collections and OSD task sequences. Demo available."
+excerpt_text: "SCCM Exit is one workspace to scan, decide, prepare and publish your migration from Configuration Manager to Intune: apps, GPO, baselines, collections and OSD task sequences. Demo on request."
 permalink: /solutions/sccm-exit/
 ---
 <div class="wrap sx">
@@ -11,8 +11,7 @@ permalink: /solutions/sccm-exit/
     <h1>SCCM Exit</h1>
     <p class="proj__lead">One workspace to move from Configuration Manager to Intune: apps, GPO, baselines, collections and OSD task sequences, from scan to pilot, with a review at every step.</p>
     <p class="proj__links">
-      <a class="btn" href="{{ '/downloads/SCCM-Exit-demo.zip' | relative_url }}">Download the demo</a>
-      <a class="proj__link" href="mailto:contact@mehdifatouaki.com?subject=SCCM%20Exit">Request a demo or early access</a>
+      <a class="btn" href="mailto:contact@mehdifatouaki.com?subject=SCCM%20Exit">Request a demo</a>
     </p>
     <p class="proj__note">Status: demo, in testing. The demo uses fictional data and simulated publishing. It has not yet been validated against a real SCCM or Intune environment. A paid version is planned.</p>
   </section>
@@ -37,20 +36,18 @@ permalink: /solutions/sccm-exit/
   </ul>
 
   <h2>Demo</h2>
-  <p>The demo is a local web app with 12 fictional objects. You can try the whole workflow, including a fictional OSD task sequence, without connecting to SCCM, Active Directory or Intune.</p>
+  <p>The demo is a local web app with 12 fictional objects. You can try the whole workflow, including a fictional OSD task sequence, without connecting to SCCM, Active Directory or Intune. It is available on request.</p>
   <div class="shots">
     <img src="{{ '/assets/img/sccm-exit/inventory.png' | relative_url }}" alt="SCCM Exit inventory with applications, group policies, baselines, collections and a task sequence" loading="lazy">
     <img src="{{ '/assets/img/sccm-exit/autopilot-map.png' | relative_url }}" alt="Mapping the steps of an OSD task sequence to Autopilot and Intune" loading="lazy">
     <img src="{{ '/assets/img/sccm-exit/waves.png' | relative_url }}" alt="Migration waves with pilot prerequisites" loading="lazy">
   </div>
-  <p><a class="btn" href="{{ '/downloads/SCCM-Exit-demo.zip' | relative_url }}">Download the demo (7 MB)</a></p>
+  <p class="proj__links">
+    <a class="btn" href="mailto:contact@mehdifatouaki.com?subject=SCCM%20Exit">Request a demo</a>
+  </p>
 
   <h2>Requirements</h2>
-  <p><strong>To run the demo:</strong></p>
-  <ul>
-    <li>Windows with the ASP.NET Core 10 runtime installed.</li>
-    <li>Extract the ZIP and run <code>Run.ps1</code> in PowerShell, then open <code>http://127.0.0.1:5080</code>. No Node.js or SQL Server needed.</li>
-  </ul>
+  <p><strong>To run the demo:</strong> Windows with the ASP.NET Core 10 runtime. No Node.js or SQL Server needed.</p>
   <p><strong>For a real environment (planned, not yet validated):</strong></p>
   <ul>
     <li>Access to your Configuration Manager SMS Provider and Active Directory, from a single Windows host.</li>
@@ -59,7 +56,7 @@ permalink: /solutions/sccm-exit/
   </ul>
 
   <h2>Pricing</h2>
-  <p>The paid version is not released yet. Pricing and licensing will be announced at launch. <a href="mailto:contact@mehdifatouaki.com?subject=SCCM%20Exit%20early%20access">Contact me</a> to give feedback or get early access.</p>
+  <p>The paid version is not released yet. Pricing and licensing will be announced at launch.</p>
 
   <h2>Frequently asked questions</h2>
   <h3>Is it ready for production?</h3>
@@ -69,9 +66,5 @@ permalink: /solutions/sccm-exit/
   <h3>What does the demo do with my data?</h3>
   <p>Nothing leaves your machine. The demo runs locally on loopback with fictional data and simulated publishing.</p>
   <h3>How will licensing, support and refunds work?</h3>
-  <p>These will be defined at launch. Ask me in the meantime.</p>
-
-  <p class="proj__links">
-    <a class="proj__link" href="mailto:contact@mehdifatouaki.com">Contact</a>
-  </p>
+  <p>These will be defined at launch.</p>
 </div>
