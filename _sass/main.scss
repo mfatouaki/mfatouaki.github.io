@@ -545,3 +545,13 @@ h1,h2,h3,h4{font-family:var(--display);font-weight:700;letter-spacing:-.025em;te
 .qfilter input:focus{border-color:var(--ink)}
 .qfilter__count{color:var(--muted);font-size:.9rem;white-space:nowrap}
 .qfilter__empty{color:var(--muted)}
+
+/* SCCM Exit page */
+.sx h2{font-size:1.5rem;font-weight:720;margin:2em 0 .5em}
+.sx h3{font-size:1.1rem;margin:1.4em 0 .3em}
+.sx ul{padding-left:1.15em}.sx li{margin:6px 0}
+.proj__note{color:var(--muted);max-width:62ch;margin:14px 0 0}
+.video video{display:block;width:100%;height:auto;border:1px solid var(--rule);border-radius:8px;background:#000}
+.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:18px 0}
+.shots img{width:100%;height:auto;border:1px solid var(--rule);border-radius:8px}
+@media (max-width:720px){.shots{grid-template-columns:minmax(0,1fr)}}
