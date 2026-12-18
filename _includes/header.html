@@ -11,7 +11,7 @@
           {% endfor %}
         </ul>
       </div>
-      <a href="{{ '/solutions/sccm-exit/' | relative_url }}"{% if page.url == '/solutions/sccm-exit/' %} aria-current="page"{% endif %}>Solutions</a>
+      <a href="{{ '/solutions/' | relative_url }}"{% if page.url contains '/solutions/' %} aria-current="page"{% endif %}>Solutions</a>
       <a href="{{ '/apps/' | relative_url }}"{% if page.url == '/apps/' or page.layout == 'project-doc' %} aria-current="page"{% endif %}>Apps</a>
       <a href="{{ '/about/' | relative_url }}"{% if page.url == '/about/' %} aria-current="page"{% endif %}>About</a>
     </nav>

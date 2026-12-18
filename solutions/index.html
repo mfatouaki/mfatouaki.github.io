@@ -1,0 +1,42 @@
+---
+layout: default
+title: Solutions
+seo_title: "Solutions for Intune and SCCM admins"
+excerpt_text: "Professional solutions for Microsoft Intune, Entra ID and Configuration Manager admins. Start with SCCM Exit, a workspace to migrate from SCCM to Intune."
+permalink: /solutions/
+---
+<section class="sbanner">
+  <div class="wrap sbanner__in">
+    <p class="sbanner__eyebrow">Solutions</p>
+    <h1>Tools that take the manual work out of your Microsoft migrations</h1>
+    <p class="sbanner__lead">Built from real Intune, Entra ID and Configuration Manager projects. Review at every step, nothing changed without your approval.</p>
+    <ul class="sbanner__tags" aria-label="Technologies">
+      <li>Intune</li><li>Entra ID</li><li>Configuration Manager</li><li>Autopilot</li>
+    </ul>
+    <p class="sbanner__cta">
+      <a class="btn btn--light" href="{{ '/solutions/sccm-exit/' | relative_url }}">Explore SCCM Exit</a>
+      <a class="sbanner__link" href="mailto:contact@mehdifatouaki.com?subject=Solutions">Contact me</a>
+    </p>
+  </div>
+</section>
+
+<div class="wrap">
+  <h2 class="sol-head">Available solutions</h2>
+  <ul class="sols">
+    {% for s in site.data.solutions %}
+    <li>
+      <a class="sol" href="{{ s.url | relative_url }}">
+        {% if s.image %}<img class="sol__img" src="{{ s.image | relative_url }}" alt="" width="1440" height="900" loading="lazy">{% endif %}
+        <span class="sol__body">
+          {% if s.status %}<span class="sol__status">{{ s.status }}</span>{% endif %}
+          <span class="sol__title">{{ s.title }}</span>
+          <span class="sol__lead">{{ s.lead }}</span>
+          {% if s.tags %}<span class="sol__tags">{% for t in s.tags %}<span>{{ t }}</span>{% endfor %}</span>{% endif %}
+          <span class="sol__more">Learn more <span aria-hidden="true">&rarr;</span></span>
+        </span>
+      </a>
+    </li>
+    {% endfor %}
+  </ul>
+  <p class="sol-note">More solutions are coming.</p>
+</div>

@@ -7,6 +7,7 @@ permalink: /solutions/sccm-exit/
 ---
 <div class="wrap sx">
   <section class="intro intro--page">
+    <a class="back" href="{{ '/solutions/' | relative_url }}">&larr; All solutions</a>
     <h1>SCCM Exit</h1>
     <p class="proj__lead">One workspace to move from Configuration Manager to Intune: apps, GPO, baselines, collections and OSD task sequences, from scan to pilot, with a review at every step.</p>
     <p class="proj__links">
