@@ -198,22 +198,6 @@ permalink: /solutions/sccm-exit/
   </div>
 </section>
 
-<section class="x2-sec" id="builder">
-  <div class="wrap x2-builder">
-    <div>
-      <p class="x2-kicker">Who built it</p>
-      <h2>Built by a consultant who runs these migrations</h2>
-      <p>I am Mehdi Fatouaki, a Modern Workplace consultant with 6 years on Intune and SCCM in large environments. I built SCCM Exit from what I needed on real projects.</p>
-      <ul class="x2-stats">
-        <li><b>5,000+</b><span>devices to Windows 11 with SCCM task sequences</span></li>
-        <li><b>4,000</b><span>devices with zero-touch Autopilot</span></li>
-        <li><b>MCT</b><span>Microsoft Certified Trainer</span></li>
-      </ul>
-      <p><a href="{{ '/about/' | relative_url }}">More about me →</a></p>
-    </div>
-  </div>
-</section>
-
 <section class="x2-sec x2-sec--tint" id="editions">
   <div class="wrap">
     <div class="x2-head x2-head--center"><p class="x2-kicker">Editions</p><h2>Demo and Live</h2><p>Try the full workflow for free, then run it on your own environment.</p></div>
