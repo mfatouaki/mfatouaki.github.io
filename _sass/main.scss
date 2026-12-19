@@ -794,7 +794,7 @@ body.pd [id]{scroll-margin-top:76px}
 
 /* Home (design A): hero with portrait, proof numbers, services, apps, SCCM Exit, contact */
 .hm-hero{border-bottom:1px solid var(--rule);background:radial-gradient(60% 80% at 85% 40%,var(--soft),transparent)}
-.hm-hero__in{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:56px;align-items:end;padding-top:64px}
+.hm-hero__in{padding-top:80px;max-width:760px}
 .hm-eyebrow{font:500 .85rem var(--mono);color:var(--accent);margin:0 0 18px;letter-spacing:.02em}
 .hm-hero h1{font-size:clamp(2.3rem,4.2vw,3.6rem);line-height:1.08;letter-spacing:-.04em;margin:0 0 20px}
 .hm-lead{font-size:1.2rem;line-height:1.6;max-width:48ch;margin:0;color:var(--muted)}
@@ -938,7 +938,7 @@ body.pd [id]{scroll-margin-top:76px}
 .x2-safe+.x2-sec{padding-top:112px!important}
 .x2-video{max-width:980px;margin:0 auto;border-radius:16px;overflow:hidden;box-shadow:0 40px 90px -40px rgba(6,24,46,.6)}
 .x2-video video{display:block;width:100%;height:auto;background:#06182E}
-.x2-builder{display:grid;grid-template-columns:300px minmax(0,1fr);gap:64px;align-items:center;background:#fff;border:1px solid var(--rule);border-radius:20px;padding:48px}
+.x2-builder{display:block;background:#fff;border:1px solid var(--rule);border-radius:20px;padding:48px}
 .x2-builder img{display:block;width:100%;border-radius:14px;background:linear-gradient(#E6EEF7,#F5F8FC)}
 .x2-builder h2{margin:0 0 14px;font-size:clamp(1.6rem,2.8vw,2.1rem);line-height:1.15}
 .x2-builder>div>p{margin:0 0 16px;color:var(--muted)}
