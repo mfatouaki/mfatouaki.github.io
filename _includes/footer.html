@@ -2,7 +2,12 @@
   <div class="wrap foot__in">
     <div><p>&copy; {{ 'now' | date: "%Y" }} {{ site.author.name }}</p></div>
     <ul class="foot__links">
+      <li><a href="{{ '/articles/' | relative_url }}">Articles</a></li>
+      <li><a href="{{ '/apps/' | relative_url }}">Free apps</a></li>
       <li><a href="{{ '/tools/' | relative_url }}">Tools</a></li>
+      <li><a href="{{ '/solutions/' | relative_url }}">Solutions</a></li>
+      <li><a href="{{ '/about/' | relative_url }}">About</a></li>
+      <li><a href="mailto:contact@mehdifatouaki.com">Contact</a></li>
       <li><a href="https://github.com/mfatouaki" rel="noopener">GitHub</a></li>
       <li><a href="https://www.linkedin.com/in/mehdi-fatouaki/" rel="noopener">LinkedIn</a></li>
       <li><a href="{{ '/feed.xml' | relative_url }}">RSS</a></li>

@@ -39,6 +39,18 @@ layout: default
   </section>
   {% endif %}
 
+  {% if page.category == 'SCCM' %}
+  <aside class="post-cta" aria-label="SCCM Exit">
+    <div><h2>Moving from SCCM to Intune?</h2><p>SCCM Exit maps your apps, GPO, baselines, collections and task sequences to Intune, with a review before every publish.</p></div>
+    <a class="btn" href="{{ '/solutions/sccm-exit/' | relative_url }}">See SCCM Exit</a>
+  </aside>
+  {% else %}
+  <aside class="post-cta" aria-label="Work with me">
+    <div><h2>Need help with a {{ page.category }} project?</h2><p>I design and deploy Intune, SCCM and Microsoft 365 security projects in large environments.</p></div>
+    <a class="btn" href="mailto:contact@mehdifatouaki.com?subject={{ page.title | url_encode }}">Work with me</a>
+  </aside>
+  {% endif %}
+
   <nav class="pager" aria-label="More articles">
     {% if page.previous %}<a class="prev" href="{{ page.previous.url | relative_url }}"><small>Newer</small><strong>{{ page.previous.title }}</strong></a>{% else %}<span></span>{% endif %}
     {% if page.next %}<a class="next" href="{{ page.next.url | relative_url }}"><small>Older</small><strong>{{ page.next.title }}</strong></a>{% else %}<span></span>{% endif %}

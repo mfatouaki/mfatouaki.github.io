@@ -1,37 +1,44 @@
 ---
 layout: default
 title: Home
-excerpt_text: "Practical guides, PowerShell scripts and free tools for Microsoft Intune, Entra ID, SCCM, Purview and Defender, written by a Modern Workplace consultant from real deployments."
+excerpt_text: "Modern Workplace consultant for Microsoft Intune, Autopilot, SCCM and Microsoft 365 security. Practical guides, PowerShell scripts and free tools from real deployments."
 ---
 {% assign posts = site.posts | sort: 'date' | reverse %}
-{% assign t_scripts = 0 %}{% assign t_shots = 0 %}
-{% for p in posts %}
-  {% assign t_scripts = p.content | split: '<pre' | size | minus: 1 | plus: t_scripts %}
-  {% assign t_shots = p.content | split: '<img' | size | minus: 1 | plus: t_shots %}
-{% endfor %}
-{% assign cats = posts | map: 'category' | uniq | sort %}
-
-<section class="hero">
-    <div class="hero__copy">
-      <h1>Modern Workplace &amp; M365 Security</h1>
-      <p class="hero__lead">Technical guides, scripts and tools for Intune, Entra ID, SCCM and Microsoft 365 security.</p>
-      <div class="hero__actions">
-      <a class="btn" href="{{ '/articles/' | relative_url }}">Read articles</a>
-        <a class="btn btn--ghost" href="{{ '/about/' | relative_url }}">About me</a>
+<section class="hm-hero">
+  <div class="wrap">
+    <div class="hm-hero__in">
+      <div>
+        <p class="hm-eyebrow">Modern Workplace consultant · Intune · SCCM · M365 security</p>
+        <h1>I help IT teams move to Intune and secure Microsoft&nbsp;365.</h1>
+        <p class="hm-lead">9 years in IT, 6 on Intune and SCCM in large environments. On this site I share what works in production: step-by-step guides, scripts and free tools.</p>
+        <div class="hm-actions">
+          <a class="btn" href="mailto:contact@mehdifatouaki.com?subject=Project">Work with me</a>
+          <a class="btn btn--ghost" href="{{ '/articles/' | relative_url }}">Read the guides</a>
+        </div>
       </div>
-      <ul class="certs certs--row" aria-label="Microsoft certifications">
-        <li><img src="https://mfatouaki.wordpress.com/wp-content/uploads/2024/01/mct-program-badge-208pixel.png" alt="Microsoft Certified Trainer (MCT)" width="56" height="56"></li>
-        <li><img src="https://mfatouaki.wordpress.com/wp-content/uploads/2024/01/image.png" alt="Microsoft Certified: Cybersecurity Architect Expert" width="56" height="56"></li>
-        <li><img src="https://mfatouaki.wordpress.com/wp-content/uploads/2024/01/microsoft365-enterprise-adminstrator-expert-600x600-1.png" alt="Microsoft 365 Certified: Enterprise Administrator Expert" width="56" height="56"></li>
-      </ul>
+      <figure class="hm-photo"><picture><source srcset="{{ '/assets/img/mehdi.webp' | relative_url }}" type="image/webp"><img src="{{ '/assets/img/mehdi.png' | relative_url }}" alt="Portrait of Mehdi Fatouaki, Modern Workplace consultant" width="1023" height="1536"></picture></figure>
     </div>
+    <ul class="hm-proof">
+      <li><strong>5,000+</strong><span>devices upgraded to Windows 11 in 2 months</span></li>
+      <li><strong>4,000</strong><span>devices with zero-touch Autopilot</span></li>
+      <li><strong>8,000</strong><span>users moved to Zero Trust</span></li>
+      <li><strong>40% → 85%</strong><span>CIS score after hardening</span></li>
+    </ul>
+  </div>
 </section>
 
-<section class="wrap block">
-  <div class="block__head">
-    <h2>Latest articles</h2>
-    <a href="{{ '/articles/' | relative_url }}">All articles</a>
+<section class="wrap hm-sec">
+  <h2>How I can help</h2>
+  <p class="hm-sub">From design (HLD, LLD, roadmap) to deployment and run. Freelance missions or project support.</p>
+  <div class="hm-cards">
+    <article class="hm-card"><span class="hm-ico">01</span><h3>Intune and Autopilot</h3><p>Zero-touch Autopilot, Win32 apps, compliance, BitLocker, SCEP certificates and Windows Update for Business.</p><a href="{{ '/articles/' | relative_url }}#intune">Intune guides →</a></article>
+    <article class="hm-card"><span class="hm-ico">02</span><h3>SCCM to Intune</h3><p>Co-management, workload moves, Cloud Management Gateway and OSD task sequences mapped to Autopilot.</p><a href="{{ '/solutions/sccm-exit/' | relative_url }}">See SCCM Exit →</a></article>
+    <article class="hm-card"><span class="hm-ico">03</span><h3>Microsoft 365 security</h3><p>Conditional Access, MFA, PIM, Defender for Endpoint, Purview and CIS hardening.</p><a href="{{ '/articles/' | relative_url }}#security">Security guides →</a></article>
   </div>
+</section>
+
+<section class="wrap hm-sec">
+  <div class="block__head"><h2>Latest guides</h2><a href="{{ '/articles/' | relative_url }}">All articles</a></div>
   <ol class="rows">
     {% for post in posts limit: 3 %}
     {% include post-stats.html html=post.content %}
@@ -54,14 +61,34 @@ excerpt_text: "Practical guides, PowerShell scripts and free tools for Microsoft
   </ol>
 </section>
 
-<section class="wrap block">
-  <div class="author">
-    <div class="author__text">
-      <h2>Hi, I'm Mehdi.</h2>
-      <p>Technical documentation and scripts from Intune, Entra ID, SCCM and Microsoft 365 security projects.</p>
-    </div>
-    <a class="btn btn--ghost author__cta" href="{{ '/about/' | relative_url }}">More about me</a>
+<section class="wrap hm-sec">
+  <h2>Free apps and tools</h2>
+  <p class="hm-sub">Built from real projects. Free to use. The web tools run in your browser and upload nothing.</p>
+  <div class="hm-split">
+    {% assign app = site.data.apps[0] %}
+    <a class="hm-app" href="{{ app.url | relative_url }}" style="text-decoration:none;color:inherit"><img src="{{ app.image | relative_url }}" alt=""><div><span class="hm-tag">Free app · {{ app.status }}</span><h3>{{ app.title }}</h3><p>{{ app.lead }}</p></div></a>
+    <ul class="hm-tools">
+      {% for t in site.data.tools %}<li><a href="{{ t.url | relative_url }}"><span class="hm-tag">Web tool</span><strong>{{ t.title }}</strong><span>{{ t.note }}</span></a></li>{% endfor %}
+    </ul>
   </div>
 </section>
+
+<div class="wrap">
+  <section class="hm-product">
+    <div>
+      <span class="hm-tag">Solution · SCCM Exit</span>
+      <h2>Leave Configuration Manager. Land safely on Intune.</h2>
+      <p>One workspace to scan, decide, prepare and publish your migration: apps, GPO, baselines, collections and OSD task sequences.</p>
+      <ul><li>Review and approval before every publish</li><li>Source objects never changed</li><li>Free demo, Live edition on quote</li></ul>
+      <p style="margin-top:26px"><a class="btn btn--light" href="{{ '/solutions/sccm-exit/demo/' | relative_url }}">Request a free demo</a></p>
+    </div>
+    <img src="{{ '/assets/img/sccm-exit/inventory.png' | relative_url }}" alt="SCCM Exit inventory">
+  </section>
+
+  <section class="hm-final">
+    <div><h2>An Intune or SCCM project?</h2><p>Tell me about your environment and your timeline.</p></div>
+    <a class="btn" href="mailto:contact@mehdifatouaki.com?subject=Project">Contact me</a>
+  </section>
+</div>
 
 <script type="application/json" id="term-data">[{% for p in posts %}{"t":{{ p.title | jsonify }},"u":{{ p.url | relative_url | jsonify }},"c":{{ p.category | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}]</script>
