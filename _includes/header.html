@@ -3,8 +3,8 @@
     <a class="brand" href="{{ '/' | relative_url }}" aria-label="Home"><img class="brand__logo" src="{{ '/assets/img/logo.svg' | relative_url }}" alt="" width="32" height="32"><span>Mehdi Fatouaki</span></a>
     <nav class="nav" aria-label="Main">
       <a href="{{ '/articles/' | relative_url }}"{% if page.url == '/articles/' or page.layout == 'post' %} aria-current="page"{% endif %}>Articles</a>
-      <a href="{{ '/solutions/sccm-exit/' | relative_url }}"{% if page.url contains '/solutions/' %} aria-current="page"{% endif %}>SCCM Exit<span class="nav__tag nav__tag--pro">Pro</span></a>
-      <a href="{{ '/apps/intune-app-automation/' | relative_url }}"{% if page.url contains '/apps/' or page.layout == 'project-doc' %} aria-current="page"{% endif %}>Intune App Automation<span class="nav__tag">Free</span></a>
+      <a href="{{ '/apps/' | relative_url }}"{% if page.url contains '/apps/' or page.layout == 'project-doc' %} aria-current="page"{% endif %}>Free apps</a>
+      <a href="{{ '/solutions/' | relative_url }}"{% if page.url contains '/solutions/' %} aria-current="page"{% endif %}>Solutions</a>
       <a href="{{ '/about/' | relative_url }}"{% if page.url == '/about/' %} aria-current="page"{% endif %}>About</a>
     </nav>
     <div class="tools">

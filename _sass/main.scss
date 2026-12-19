@@ -129,6 +129,13 @@ h1,h2,h3,h4{font-family:var(--display);font-weight:700;letter-spacing:-.025em;te
 .about__main a.btn--ghost:hover{color:var(--paper)}
 
 /* Portrait in the hero */
+.hero--prod{padding:72px 0 64px}
+.hero--prod h1{font-size:clamp(2.2rem,5vw,3.8rem);max-width:13ch}
+.hero--prod p.hero__lead{max-width:46ch;font-size:1.15rem}
+.hero--prod .px-frame img{aspect-ratio:3/2;object-fit:cover;object-position:top left}
+.hero--prod .sl-status{margin:0 0 14px}
+.certs--sm{margin-top:26px;gap:14px}
+.certs--sm li,.certs--sm img{width:40px;height:40px}
 .portrait{margin:0;justify-self:center;width:100%;max-width:380px}
 .portrait img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:50%;border:1px solid var(--rule)}
 
