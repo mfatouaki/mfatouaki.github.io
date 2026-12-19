@@ -11,24 +11,20 @@ excerpt_text: "Practical guides, PowerShell scripts and free tools for Microsoft
 {% endfor %}
 {% assign cats = posts | map: 'category' | uniq | sort %}
 
-{% assign sx = site.data.solutions.first %}
-<section class="hero hero--prod">
+<section class="hero hero--solo">
   <div class="wrap hero__in">
     <div class="hero__text">
-      <p class="sl-status">{{ sx.status }}</p>
-      <h1>Move from SCCM to Intune</h1>
-      <p class="hero__lead">SCCM Exit scans Configuration Manager and prepares apps, GPO, baselines, collections and task sequences for Intune. You approve every change before it is published.</p>
+      <h1>Modern Workplace &amp; M365 Security</h1>
+      <p class="hero__lead">Technical guides, scripts and tools for Intune, Entra ID, SCCM and Microsoft 365 security.</p>
       <div class="hero__actions">
-        <a class="btn" href="{{ sx.url | relative_url }}">View SCCM Exit</a>
-        <a class="btn btn--ghost" href="{{ '/articles/' | relative_url }}">Read articles</a>
-      </div>
-      <ul class="certs certs--sm" aria-label="Microsoft certifications">
-        <li><img src="https://mfatouaki.wordpress.com/wp-content/uploads/2024/01/mct-program-badge-208pixel.png" alt="Microsoft Certified Trainer (MCT)" width="40" height="40"></li>
-        <li><img src="https://mfatouaki.wordpress.com/wp-content/uploads/2024/01/image.png" alt="Microsoft Certified: Cybersecurity Architect Expert" width="40" height="40"></li>
-        <li><img src="https://mfatouaki.wordpress.com/wp-content/uploads/2024/01/microsoft365-enterprise-adminstrator-expert-600x600-1.png" alt="Microsoft 365 Certified: Enterprise Administrator Expert" width="40" height="40"></li>
+      <ul class="certs" aria-label="Microsoft certifications">
+        <li><img src="https://mfatouaki.wordpress.com/wp-content/uploads/2024/01/mct-program-badge-208pixel.png" alt="Microsoft Certified Trainer (MCT)" width="56" height="56"></li>
+        <li><img src="https://mfatouaki.wordpress.com/wp-content/uploads/2024/01/image.png" alt="Microsoft Certified: Cybersecurity Architect Expert" width="56" height="56"></li>
+        <li><img src="https://mfatouaki.wordpress.com/wp-content/uploads/2024/01/microsoft365-enterprise-adminstrator-expert-600x600-1.png" alt="Microsoft 365 Certified: Enterprise Administrator Expert" width="56" height="56"></li>
       </ul>
+      <a class="btn" href="{{ '/articles/' | relative_url }}">Read articles</a>
+      </div>
     </div>
-    <a class="px-frame" href="{{ sx.url | relative_url }}" tabindex="-1" aria-hidden="true"><img src="{{ sx.image | relative_url }}" alt="" width="1440" height="1000" fetchpriority="high"></a>
   </div>
 </section>
 
