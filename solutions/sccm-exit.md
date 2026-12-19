@@ -200,10 +200,6 @@ permalink: /solutions/sccm-exit/
 
 <section class="x2-sec" id="builder">
   <div class="wrap x2-builder">
-    <picture>
-      <source srcset="{{ '/assets/img/mehdi.webp' | relative_url }}" type="image/webp">
-      <img src="{{ '/assets/img/mehdi.png' | relative_url }}" alt="Mehdi Fatouaki, creator of SCCM Exit" width="1023" height="1536" loading="lazy">
-    </picture>
     <div>
       <p class="x2-kicker">Who built it</p>
       <h2>Built by a consultant who runs these migrations</h2>
