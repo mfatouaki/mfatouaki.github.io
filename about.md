@@ -5,26 +5,32 @@ seo_title: "About Mehdi Fatouaki, Modern Workplace and Intune consultant"
 excerpt_text: "Mehdi Fatouaki, Modern Workplace consultant: 9 years in IT, 6 on Intune and SCCM in large environments, from design (HLD, LLD) to deployment and run."
 permalink: /about/
 ---
-<section class="ab-hero">
-  <div class="ab-hero__stage">
-    <h1 class="ab-name"><span>Mehdi</span> <span>Fatouaki</span></h1>
-    <figure class="ab-photo">
-      <picture>
-        <source srcset="{{ '/assets/img/mehdi.webp' | relative_url }}" type="image/webp">
-        <img src="{{ '/assets/img/mehdi.png' | relative_url }}" alt="Portrait of Mehdi Fatouaki, Modern Workplace consultant" width="1023" height="1536" fetchpriority="high">
-      </picture>
-    </figure>
+<section class="pg-hero ab-hero">
+  <div class="wrap ab-hero__in">
     <div class="ab-intro">
-      <p class="ab-role hm-eyebrow">Modern Workplace consultant · Intune · SCCM · M365 security</p>
-      <p class="ab-lead">I have 9 years in IT, and the last 6 on Intune and SCCM in large environments. I work from design (HLD, LLD, roadmap) to deployment and run.</p>
+      <p class="hm-eyebrow">About</p>
+      <h1>Mehdi Fatouaki</h1>
+      <p class="ab-role">Modern Workplace consultant · Intune · SCCM · Microsoft 365 security</p>
+      <p class="pg-lead">I have 9 years in IT, and the last 6 on Intune and SCCM in large environments. I work from design (HLD, LLD, roadmap) to deployment and run.</p>
+      <ul class="ab-facts">
+        <li><b>9 years</b><span>in IT</span></li>
+        <li><b>6 years</b><span>on Intune and SCCM</span></li>
+        <li><b>MCT</b><span>Microsoft Certified Trainer</span></li>
+      </ul>
       <p class="ab-cta"><a class="btn" href="mailto:contact@mehdifatouaki.com">Email me</a> <a class="btn btn--ghost" href="https://www.linkedin.com/in/mehdi-fatouaki/" rel="noopener">LinkedIn</a></p>
-      <div class="ab-certwrap">
+    </div>
+    <div class="ab-side">
+      <figure class="ab-photo">
+        <picture>
+          <source srcset="{{ '/assets/img/mehdi.webp' | relative_url }}" type="image/webp">
+          <img src="{{ '/assets/img/mehdi.png' | relative_url }}" alt="Portrait of Mehdi Fatouaki, Modern Workplace consultant" width="1023" height="1536" fetchpriority="high">
+        </picture>
+      </figure>
       <ul class="certs ab-certs" aria-label="Microsoft certifications">
         <li><img src="/assets/img/wp/2024/01/mct-program-badge-208pixel.png" alt="Microsoft Certified Trainer (MCT)" loading="lazy"></li>
         <li><img src="/assets/img/wp/2024/01/image.png" alt="Microsoft Certified: Cybersecurity Architect Expert" loading="lazy"></li>
         <li><img src="/assets/img/wp/2024/01/microsoft365-enterprise-adminstrator-expert-600x600-1.png" alt="Microsoft 365 Certified: Enterprise Administrator Expert" loading="lazy"></li>
       </ul>
-      </div>
     </div>
   </div>
 </section>
