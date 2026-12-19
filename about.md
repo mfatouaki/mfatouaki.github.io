@@ -27,8 +27,8 @@ permalink: /about/
     <div class="ab-side">
       <figure class="ab-photo">
         <picture>
-          <source srcset="{{ '/assets/img/mehdi-portrait.webp' | relative_url }}" type="image/webp">
-          <img src="{{ '/assets/img/mehdi-portrait.png' | relative_url }}" alt="Portrait of Mehdi Fatouaki, Modern Workplace consultant" width="760" height="1140" fetchpriority="high">
+          <source srcset="{{ '/assets/img/mehdi.webp' | relative_url }}" type="image/webp">
+          <img src="{{ '/assets/img/mehdi.jpg' | relative_url }}" alt="Portrait of Mehdi Fatouaki, Modern Workplace consultant" width="800" height="800" fetchpriority="high">
         </picture>
       </figure>
     </div>
