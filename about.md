@@ -23,7 +23,7 @@ permalink: /about/
       <figure class="ab-photo">
         <picture>
           <source srcset="{{ '/assets/img/mehdi.webp' | relative_url }}" type="image/webp">
-          <img src="{{ '/assets/img/mehdi.png' | relative_url }}" alt="Portrait of Mehdi Fatouaki, Modern Workplace consultant" width="1023" height="1536" fetchpriority="high">
+          <img src="{{ '/assets/img/mehdi.jpg' | relative_url }}" alt="Portrait of Mehdi Fatouaki, Modern Workplace consultant" width="800" height="800" fetchpriority="high">
         </picture>
       </figure>
       <ul class="certs ab-certs" aria-label="Microsoft certifications">
