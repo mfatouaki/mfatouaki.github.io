@@ -5,6 +5,8 @@ title: "Automate Scheduled Updates for WIM in SCCM"
 date: 2024-01-12
 category: SCCM
 excerpt_text: "An ADR and a scheduled PowerShell script keep the WIM used by your master task sequence up to date every month."
+redirect_from:
+  - /2024/01/12/wim-offline-servicing-script/
 slug: automate-wim-offline-servicing-sccm
 ---
 

@@ -15,6 +15,7 @@ permalink: /posts/:slug/
 plugins:
   - jekyll-feed
   - jekyll-sitemap
+  - jekyll-redirect-from
 
 # Defaults
 defaults:

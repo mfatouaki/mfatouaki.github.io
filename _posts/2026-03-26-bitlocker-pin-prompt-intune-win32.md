@@ -5,6 +5,8 @@ title: "Forcing a BitLocker PIN Prompt via Microsoft Intune"
 date: 2026-03-26
 category: Intune
 excerpt_text: "Intune has no built-in pop-up to make users create a BitLocker PIN. Here is how to trigger one with a Win32 app and ServiceUI.exe."
+redirect_from:
+  - /2026/03/26/bitlocker-in-intune-pin-prompt/
 slug: bitlocker-pin-prompt-intune-win32
 ---
 

@@ -5,6 +5,8 @@ title: "Microsoft Defender for Endpoint: Deployment Guide"
 date: 2026-12-03
 category: Security
 excerpt_text: "Deploy Defender for Endpoint on Windows: prerequisites, onboarding with Intune or a script, security policies, antivirus migration, daily operations and troubleshooting."
+redirect_from:
+  - /2026/12/03/microsoft-defender-for-endpoint-deployment-guide/
 slug: microsoft-defender-for-endpoint-deployment-guide
 ---
 

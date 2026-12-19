@@ -9,7 +9,10 @@ permalink: /about/
   <div class="ab-hero__stage">
     <h1 class="ab-name"><span>Mehdi</span> <span>Fatouaki</span></h1>
     <figure class="ab-photo">
-      <img src="{{ '/assets/img/mehdi.png' | relative_url }}" alt="Portrait of Mehdi Fatouaki, Modern Workplace consultant" width="1023" height="1536" fetchpriority="high">
+      <picture>
+        <source srcset="{{ '/assets/img/mehdi.webp' | relative_url }}" type="image/webp">
+        <img src="{{ '/assets/img/mehdi.png' | relative_url }}" alt="Portrait of Mehdi Fatouaki, Modern Workplace consultant" width="1023" height="1536" fetchpriority="high">
+      </picture>
     </figure>
     <div class="ab-intro">
       <p class="ab-role">Modern Workplace consultant</p>

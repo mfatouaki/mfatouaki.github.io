@@ -5,6 +5,8 @@ title: "Automatically Delete Inactive Devices from Microsoft Entra ID"
 date: 2024-10-24
 category: Entra ID
 excerpt_text: "A PowerShell script that removes inactive Android and iOS devices from Microsoft Entra ID, using an app registration and a weekly scheduled task."
+redirect_from:
+  - /2024/10/24/delete-inactive-devices-entra-id/
 slug: auto-delete-inactive-entra-id-devices-powershell
 ---
 

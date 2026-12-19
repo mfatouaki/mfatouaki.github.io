@@ -5,6 +5,8 @@ title: "Create a Windows Update Compliance Report for Intune"
 date: 2024-10-24
 category: Intune
 excerpt_text: "Intune reporting can be slow. Build your own Windows Update compliance report from a device export, with a Power BI template."
+redirect_from:
+  - /2024/10/24/create-windows-compliance-report-for-intune-managed-machines/
 slug: windows-update-compliance-report-intune-powerbi
 ---
 
