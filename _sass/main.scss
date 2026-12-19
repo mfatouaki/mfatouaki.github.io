@@ -1005,3 +1005,18 @@ body:not(.pd) .px-hero:has(.px-hero__shot){border-bottom:0}
 .ab-intro .ab-certs{display:flex;justify-content:flex-start;margin-top:26px;gap:14px}
 .ab-intro .ab-certs li,.ab-intro .ab-certs img{width:60px;height:60px}
 @media(max-width:860px){.ab-hero__in{grid-template-columns:1fr}.ab-side{justify-content:center}.ab-photo{width:220px;max-width:220px}}
+
+/* Home: original banner, proof numbers below */
+.hero--solo .hero__in{grid-template-columns:minmax(0,1fr)}
+.hm-proofband .hm-proof{border-top:0;padding-top:12px}
+.hero.hero--solo{min-height:0;padding:96px 0 84px}
+.hero--solo h1{font-size:clamp(2.5rem,6vw,4.7rem);line-height:1.05;max-width:11ch;margin:0 0 24px}
+.hero--solo p.hero__lead{max-width:36ch}
+@media(max-width:760px){.hero.hero--solo{padding:48px 0 52px}}
+.hero.hero--solo{padding:72px 0 64px}
+.hero--solo .hero__in{grid-template-columns:1fr}
+.hero--solo h1{max-width:none}
+.hero--solo p.hero__lead{max-width:60ch}
+@media(min-width:1100px){.hero--solo h1{white-space:nowrap;font-size:clamp(3.6rem,5.2vw,4.5rem)}}
+.hero--solo p.hero__lead{max-width:none}
+.hero--solo+.hm-sec{padding-top:56px}
