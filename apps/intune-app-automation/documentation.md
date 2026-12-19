@@ -1,7 +1,7 @@
 ---
 layout: project-doc
 title: "Intune App Automation: Documentation"
-permalink: /documentation/intune-app-automation/
+permalink: /apps/intune-app-automation/documentation/
 excerpt_text: "How to use Intune App Automation to keep third-party Win32 apps up to date in Intune: connection, catalogue, groups, publication, the close-apps prompt, reporting and scheduled runs."
 og_image: /assets/img/og/intune-app-automation.png
 seo_title: "Intune App Automation: free third-party app patching for Intune"

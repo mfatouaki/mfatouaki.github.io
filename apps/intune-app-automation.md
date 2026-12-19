@@ -3,7 +3,7 @@ layout: default
 title: "Intune App Automation"
 seo_title: "Intune App Automation: free third-party app patching for Intune"
 excerpt_text: "Intune App Automation keeps third-party Win32 apps up to date in Intune: 6,653 ready-made profiles, verified installers, packaging and publication with Microsoft Graph. Public preview."
-permalink: /solutions/intune-app-automation/
+permalink: /apps/intune-app-automation/
 og_image: /assets/img/og/intune-app-automation.png
 app_name: "Intune App Automation"
 app_version: "1.0.0-beta.1"
@@ -19,7 +19,7 @@ app_screenshot: /assets/img/intune-app-automation/applications.png
       <p class="px-hero__lead">It finds each new version, checks the installer, packages it and publishes it to Intune with the same settings and groups.</p>
       <p class="px-cta">
         <a class="btn btn--light" href="https://github.com/mfatouaki/Intune-App-Automation/releases" rel="noopener">Download on GitHub</a>
-        <a class="px-link" href="{{ '/documentation/intune-app-automation/' | relative_url }}">Read the documentation</a>
+        <a class="px-link" href="{{ '/apps/intune-app-automation/documentation/' | relative_url }}">Read the documentation</a>
       </p>
       <p class="px-note">Public preview, shaped by user feedback. Free app, not code-signed: check the SHA-256 on GitHub before you run it.</p>
     </div>
