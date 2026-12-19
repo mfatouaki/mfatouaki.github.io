@@ -11,8 +11,8 @@
           {% endfor %}
         </ul>
       </div>
-      <a href="{{ '/apps/' | relative_url }}"{% if page.url contains '/apps/' or page.url == '/solutions/intune-app-automation/' or page.layout == 'project-doc' %} aria-current="page"{% endif %}>Apps</a>
-      <a href="{{ '/solutions/' | relative_url }}"{% if page.url contains '/solutions/' and page.url != '/solutions/intune-app-automation/' %} aria-current="page"{% endif %}>Solutions</a>
+      <a href="{{ '/apps/' | relative_url }}"{% if page.url contains '/apps/' or page.layout == 'project-doc' %} aria-current="page"{% endif %}>Apps</a>
+      <a href="{{ '/solutions/' | relative_url }}"{% if page.url contains '/solutions/' %} aria-current="page"{% endif %}>Solutions</a>
       <a href="{{ '/about/' | relative_url }}"{% if page.url == '/about/' %} aria-current="page"{% endif %}>About</a>
     </nav>
     <div class="tools">
