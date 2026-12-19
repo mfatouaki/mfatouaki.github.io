@@ -1,5 +1,5 @@
 ---
-thumb: "https://mfatouaki.wordpress.com/wp-content/uploads/2024/10/image-13.png?w=440"
+thumb: "/assets/img/wp/2024/10/image-13.png"
 layout: post
 title: "Create a Windows Update Compliance Report for Intune"
 date: 2024-10-24
@@ -24,7 +24,7 @@ To avoid this delay, I wrote a script that builds the report from a device expor
 
 Before running the script, ensure you have the correct level of access depending on how you intend to run the inventory export:
 
-![Before running the script, ensure you have the correct level of access depending on how you intend to run](https://mfatouaki.wordpress.com/wp-content/uploads/2024/10/image-16.png)
+![Before running the script, ensure you have the correct level of access depending on how you intend to run](/assets/img/wp/2024/10/image-16.png)
 
 - **For Automated Exports:** You will need an **Azure App Registration** with the following Microsoft Graph permissions:
   - `DeviceManagementManagedDevices.Read.All` (Application)
@@ -39,7 +39,7 @@ Before running the script, ensure you have the correct level of access depending
 
 To test the script, you first need a raw data dump from your environment.
 
-![To test the script, you first need a raw data dump from your environment](https://mfatouaki.wordpress.com/wp-content/uploads/2024/10/image-11.png)
+![To test the script, you first need a raw data dump from your environment](/assets/img/wp/2024/10/image-11.png)
 
 - Navigate to the **Microsoft Intune admin center**.
 - Go to **Devices > Windows > Windows devices**.
@@ -49,7 +49,7 @@ To test the script, you first need a raw data dump from your environment.
 
 Once you have your `.csv` export, execute the script. The tool will prompt you to **specify the file path** to your exported device data.
 
-![Once you have your .csv export, execute the script](https://mfatouaki.wordpress.com/wp-content/uploads/2024/10/image-12.png)
+![Once you have your .csv export, execute the script](/assets/img/wp/2024/10/image-12.png)
 
 ### 3. Processing
 
@@ -59,7 +59,7 @@ The script performs three main actions:
 2. **Downloads and creates** a current Microsoft Patch List.
 3. **Generates** the final Windows Update Compliance Report.
 
-![Generates the final Windows Update Compliance Report](https://mfatouaki.wordpress.com/wp-content/uploads/2024/10/image-13.png)
+![Generates the final Windows Update Compliance Report](/assets/img/wp/2024/10/image-13.png)
 
 The console will provide a summary of your total device count, compliant/non-compliant totals, and your overall patching compliance percentage.
 
@@ -74,11 +74,11 @@ The script generates a comprehensive CSV report located in the `Report` subfolde
 - **Days Out of Date:** A “DeviceNotPatchSince_InDays” column to help prioritize the most vulnerable machines.
 - **Latest Required Patch:** The specific KB number the device is currently missing.
 
-![Latest Required Patch: The specific KB number the device is currently missing](https://mfatouaki.wordpress.com/wp-content/uploads/2024/10/image-14.png)
+![Latest Required Patch: The specific KB number the device is currently missing](/assets/img/wp/2024/10/image-14.png)
 
 **Visualizing with Power BI**
 
-![Visualizing with Power BI](https://mfatouaki.wordpress.com/wp-content/uploads/2024/10/image-15.png)
+![Visualizing with Power BI](/assets/img/wp/2024/10/image-15.png)
 
 If you prefer a visual dashboard over a spreadsheet, this export is designed to plug directly into **Power BI**. You can visualize your compliance status by OS version (e.g., Win11-23H2 vs. Win10-22H2) to identify trends in your environment.
 **( Download Power BI template [here](https://github.com/mfatouaki/Intune-Windows-Update-Compliace-Power-BI-Report-) )**

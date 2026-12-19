@@ -1,5 +1,5 @@
 ---
-thumb: "https://mfatouaki.wordpress.com/wp-content/uploads/2026/03/image-10.png?w=440"
+thumb: "/assets/img/wp/2026/03/image-10.png"
 layout: post
 title: "Forcing a BitLocker PIN Prompt via Microsoft Intune"
 date: 2026-03-26
@@ -25,7 +25,7 @@ First, ensure your Intune configuration profile is set to allow the use of a PIN
 - **Configure TPM startup PIN:** Set to “Allow startup PIN with TPM”.
 - **Configure TPM startup:** Set to “Allow TPM”.
 
-![Configure TPM startup: Set to “Allow TPM”](https://mfatouaki.wordpress.com/wp-content/uploads/2026/03/image.jpg)
+![Configure TPM startup: Set to “Allow TPM”](/assets/img/wp/2026/03/image.jpg)
 
 ## Step 2: Create the Win32 App Program
 
@@ -35,7 +35,7 @@ To ensure the PIN prompt appears in the user’s interactive session rather than
 - **Install behavior:** Set to **System**.
 - **Device restart behavior:** App install may force a device restart.
 
-![Device restart behavior: App install may force a device restart](https://mfatouaki.wordpress.com/wp-content/uploads/2026/03/image-2.jpg)
+![Device restart behavior: App install may force a device restart](/assets/img/wp/2026/03/image-2.jpg)
 
 ## Requirements and Detection Rules
 
@@ -46,7 +46,7 @@ To target the right devices and ensure the prompt only appears when needed, conf
 - **Operating System:** Minimum of **Windows 11 24H2**.
 - **Requirement Script:** Use Set-BitlockerStartupPIN_REQ.ps1 to verify the device is ready for a PIN.
 
-![Requirement Script: Use Set-BitlockerStartupPINREQ.ps1 to verify the device is ready for a PIN](https://mfatouaki.wordpress.com/wp-content/uploads/2026/03/image-10.png)
+![Requirement Script: Use Set-BitlockerStartupPINREQ.ps1 to verify the device is ready for a PIN](/assets/img/wp/2026/03/image-10.png)
 
 ### Detection Rules
 
@@ -56,7 +56,7 @@ The app will consider itself “Installed” once a specific tag file is created
 - **File or folder:** BitLockerSetupComplete.tag.
 - **Detection method:** File or folder exists.
 
-![Detection method: File or folder exists](https://mfatouaki.wordpress.com/wp-content/uploads/2026/03/image-1-1.jpg)
+![Detection method: File or folder exists](/assets/img/wp/2026/03/image-1-1.jpg)
 
 ---
 
@@ -64,4 +64,4 @@ The app will consider itself “Installed” once a specific tag file is created
 
 Once deployed, the user will see a branded “BitLocker PIN Configuration” window. This interface guides the user to enter a PIN that meets complexity requirements (e.g., at least 7 numeric digits).
 
-![Once deployed, the user will see a branded “BitLocker PIN Configuration” window](https://mfatouaki.wordpress.com/wp-content/uploads/2026/03/image-1.jpg)
+![Once deployed, the user will see a branded “BitLocker PIN Configuration” window](/assets/img/wp/2026/03/image-1.jpg)
