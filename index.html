@@ -11,7 +11,7 @@ excerpt_text: "Practical guides, PowerShell scripts and free tools for Microsoft
 {% endfor %}
 {% assign cats = posts | map: 'category' | uniq | sort %}
 
-<section class="hero hero--solo">
+<section class="hero">
   <div class="wrap hero__in">
     <div class="hero__text">
       <h1>Modern Workplace &amp; M365 Security</h1>
@@ -25,6 +25,9 @@ excerpt_text: "Practical guides, PowerShell scripts and free tools for Microsoft
       <a class="btn" href="{{ '/articles/' | relative_url }}">Read articles</a>
       </div>
     </div>
+    <figure class="portrait">
+      <img src="{{ '/assets/img/mehdi.jpg' | relative_url }}?v={{ site.time | date: '%s' }}" alt="Portrait of Mehdi Fatouaki" width="800" height="800" fetchpriority="high">
+    </figure>
   </div>
 </section>
 
