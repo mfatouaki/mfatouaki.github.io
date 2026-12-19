@@ -15,7 +15,7 @@ permalink: /about/
       </picture>
     </figure>
     <div class="ab-intro">
-      <p class="ab-role">Modern Workplace consultant</p>
+      <p class="ab-role hm-eyebrow">Modern Workplace consultant · Intune · SCCM · M365 security</p>
       <p class="ab-lead">I have 9 years in IT, and the last 6 on Intune and SCCM in large environments. I work from design (HLD, LLD, roadmap) to deployment and run.</p>
       <p class="ab-cta"><a class="btn" href="mailto:contact@mehdifatouaki.com">Email me</a> <a class="btn btn--ghost" href="https://www.linkedin.com/in/mehdi-fatouaki/" rel="noopener">LinkedIn</a></p>
       <div class="ab-certwrap">
@@ -31,7 +31,8 @@ permalink: /about/
 
 <div class="wrap ab-body">
   <section class="ab-sec">
-    <h2 class="ab-h">Some projects</h2>
+    <h2 class="ab-h">Projects delivered</h2>
+    <p class="pg-lead ab-sub">Large environments, from design (HLD, LLD, roadmap) to deployment and run.</p>
     <div class="ab-list">
       <article class="ab-row">
         <h3><span class="ab-num">5,000+</span><span class="ab-lab">devices to Windows 11 in 2 months</span></h3>
