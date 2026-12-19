@@ -21,7 +21,6 @@ permalink: /about/
         <li><img src="https://mfatouaki.wordpress.com/wp-content/uploads/2024/01/image.png" alt="Microsoft Certified: Cybersecurity Architect Expert" loading="lazy"></li>
         <li><img src="https://mfatouaki.wordpress.com/wp-content/uploads/2024/01/microsoft365-enterprise-adminstrator-expert-600x600-1.png" alt="Microsoft 365 Certified: Enterprise Administrator Expert" loading="lazy"></li>
       </ul>
-      <p class="ab-certcap">Microsoft Certified Trainer, MS-102 and SC-100</p>
       </div>
     </div>
   </div>
