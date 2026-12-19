@@ -998,3 +998,12 @@ body:not(.pd) .px-hero:has(.px-hero__shot){border-bottom:0}
   .ab-photo{width:132px;flex:none}
   .ab-certs{justify-content:flex-start}
 }
+/* About: cut-out portrait like the old home hero */
+.pg-hero.ab-hero{padding-bottom:0}
+.ab-hero__in{grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);align-items:end}
+.ab-intro{padding-bottom:64px}
+.ab-side{align-self:end}
+.ab-photo{max-width:400px;aspect-ratio:auto;border-radius:0;border:0;background:none;box-shadow:none;overflow:visible}
+.ab-photo img{height:auto;object-fit:initial;-webkit-mask-image:linear-gradient(to bottom,#000 80%,transparent);mask-image:linear-gradient(to bottom,#000 80%,transparent)}
+.ab-intro .ab-certs{display:flex;justify-content:flex-start;margin-top:24px}
+@media(max-width:860px){.ab-hero__in{grid-template-columns:1fr;gap:0}.ab-side{order:-1;justify-content:center;padding-top:24px}.ab-photo{width:240px;max-width:240px}.ab-intro{padding:8px 0 40px}}
