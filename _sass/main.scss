@@ -1013,3 +1013,10 @@ body:not(.pd) .px-hero:has(.px-hero__shot){border-bottom:0}
 .hero--solo h1{font-size:clamp(2.5rem,6vw,4.7rem);line-height:1.05;max-width:11ch;margin:0 0 24px}
 .hero--solo p.hero__lead{max-width:36ch}
 @media(max-width:760px){.hero.hero--solo{padding:48px 0 52px}}
+.hero.hero--solo{padding:72px 0 64px}
+.hero--solo .hero__in{grid-template-columns:1fr}
+.hero--solo h1{max-width:none}
+.hero--solo p.hero__lead{max-width:60ch}
+@media(min-width:1100px){.hero--solo h1{white-space:nowrap;font-size:clamp(3.6rem,5.2vw,4.5rem)}}
+.hero--solo p.hero__lead{max-width:none}
+.hero--solo+.hm-sec{padding-top:56px}
