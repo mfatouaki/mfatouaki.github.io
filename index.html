@@ -12,23 +12,19 @@ excerpt_text: "Practical guides, PowerShell scripts and free tools for Microsoft
 {% assign cats = posts | map: 'category' | uniq | sort %}
 
 <section class="hero">
-  <div class="wrap hero__in">
-    <div class="hero__text">
+    <div class="hero__copy">
       <h1>Modern Workplace &amp; M365 Security</h1>
       <p class="hero__lead">Technical guides, scripts and tools for Intune, Entra ID, SCCM and Microsoft 365 security.</p>
       <div class="hero__actions">
-      <ul class="certs" aria-label="Microsoft certifications">
+      <a class="btn" href="{{ '/articles/' | relative_url }}">Read articles</a>
+        <a class="btn btn--ghost" href="{{ '/about/' | relative_url }}">About me</a>
+      </div>
+      <ul class="certs certs--row" aria-label="Microsoft certifications">
         <li><img src="https://mfatouaki.wordpress.com/wp-content/uploads/2024/01/mct-program-badge-208pixel.png" alt="Microsoft Certified Trainer (MCT)" width="56" height="56"></li>
         <li><img src="https://mfatouaki.wordpress.com/wp-content/uploads/2024/01/image.png" alt="Microsoft Certified: Cybersecurity Architect Expert" width="56" height="56"></li>
         <li><img src="https://mfatouaki.wordpress.com/wp-content/uploads/2024/01/microsoft365-enterprise-adminstrator-expert-600x600-1.png" alt="Microsoft 365 Certified: Enterprise Administrator Expert" width="56" height="56"></li>
       </ul>
-      <a class="btn" href="{{ '/articles/' | relative_url }}">Read articles</a>
-      </div>
     </div>
-    <figure class="portrait">
-      <img src="{{ '/assets/img/mehdi.jpg' | relative_url }}?v={{ site.time | date: '%s' }}" alt="Portrait of Mehdi Fatouaki" width="800" height="800" fetchpriority="high">
-    </figure>
-  </div>
 </section>
 
 <section class="wrap block">
