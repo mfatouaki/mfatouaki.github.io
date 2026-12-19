@@ -1,5 +1,5 @@
 ---
-thumb: "https://mfatouaki.wordpress.com/wp-content/uploads/2024/10/image-7.png?w=440"
+thumb: "/assets/img/wp/2024/10/image-7.png"
 layout: post
 title: "Automatically Delete Inactive Devices from Microsoft Entra ID"
 date: 2024-10-24
@@ -25,7 +25,7 @@ To use this script, create an Azure app for authentication and grant it the “*
 
 2. Grant API Permissions:
 
-   ![Grant API Permissions](https://mfatouaki.wordpress.com/wp-content/uploads/2024/10/image-7.png)
+   ![Grant API Permissions](/assets/img/wp/2024/10/image-7.png)
 
    - Under the “API permissions” section of the registered app, add a permission.
    - Select “Microsoft Graph” and then choose “Application permissions.”

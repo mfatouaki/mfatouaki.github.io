@@ -1,5 +1,5 @@
 ---
-thumb: "https://mfatouaki.wordpress.com/wp-content/uploads/2024/01/image-5.png?w=440"
+thumb: "/assets/img/wp/2024/01/image-5.png"
 layout: post
 title: "Automate Scheduled Updates for WIM in SCCM"
 date: 2024-01-12
@@ -19,11 +19,11 @@ This approach removes the manual burden of offline servicing and ensures your de
 
 First, I created an **Automatic Deployment Rule (ADR)** in the SCCM console.
 
-![First, I created an Automatic Deployment Rule (ADR) in the SCCM console](https://mfatouaki.wordpress.com/wp-content/uploads/2024/01/image-5.png)
+![First, I created an Automatic Deployment Rule (ADR) in the SCCM console](/assets/img/wp/2024/01/image-5.png)
 
 **The Logic:** Each time the rule runs and identifies new updates, it adds them to an existing software update group named **“Windows 11 updates”**. By reusing the same group, the script always knows where to look for the latest patches.
 
-![The Logic: Each time the rule runs and identifies new updates, it adds them to an existing software update](https://mfatouaki.wordpress.com/wp-content/uploads/2024/01/image-6.png)
+![The Logic: Each time the rule runs and identifies new updates, it adds them to an existing software update](/assets/img/wp/2024/01/image-6.png)
 
 **Search Criteria used:**
 
@@ -31,15 +31,15 @@ First, I created an **Automatic Deployment Rule (ADR)** in the SCCM console.
 - **Superseded:** No
 - **Update Classification:** “Critical Updates” OR “Security Updates” OR “Updates”
 
-![Update Classification: “Critical Updates” OR “Security Updates” OR “Updates”](https://mfatouaki.wordpress.com/wp-content/uploads/2024/01/image-7.png)
+![Update Classification: “Critical Updates” OR “Security Updates” OR “Updates”](/assets/img/wp/2024/01/image-7.png)
 
 ## Step 2: Schedule the Automation
 
 I scheduled the PowerShell script to run through a **Scheduled Task** on the SCCM site server once a month, specifically on the **second Thursday**. This timing is intentional: it allows the ADR (usually triggered on Patch Tuesday) to run first and acquire the updates.
 
-![I scheduled the PowerShell script to run through a Scheduled Task on the SCCM site server once a month,](https://mfatouaki.wordpress.com/wp-content/uploads/2024/01/image-4.png)
+![I scheduled the PowerShell script to run through a Scheduled Task on the SCCM site server once a month,](/assets/img/wp/2024/01/image-4.png)
 
-![I scheduled the PowerShell script to run through a Scheduled Task on the SCCM site server once a month,](https://mfatouaki.wordpress.com/wp-content/uploads/2024/01/image-2.png)
+![I scheduled the PowerShell script to run through a Scheduled Task on the SCCM site server once a month,](/assets/img/wp/2024/01/image-2.png)
 
 The task executes the script with the following parameters to target the specific image and update group:
 
@@ -47,7 +47,7 @@ The task executes the script with the following parameters to target the specifi
 Powershell.exe -executionpolicy bypass -file "E:\_Automation\CM_WIMAutoUpdater\WIMAutoUpdater.ps1" -OSImageName "Windows 11" -UpdateGroupName "Desktop – Windows 11 – All updates*"
 ```
 
-![Powershell.exe -executionpolicy bypass -file "E:\Automation\CMWIMAutoUpdater\WIMAutoUpdater.ps1"](https://mfatouaki.wordpress.com/wp-content/uploads/2024/01/image-3.png)
+![Powershell.exe -executionpolicy bypass -file "E:\Automation\CMWIMAutoUpdater\WIMAutoUpdater.ps1"](/assets/img/wp/2024/01/image-3.png)
 
 ## The Script
 
