@@ -128,56 +128,19 @@ permalink: /solutions/sccm-exit/
 
 <section class="px-sec" id="convert">
   <div class="wrap">
-    <div class="px-head"><h2>Convert what you have, prove each step</h2><p>SCCM Exit does not just copy objects. It prepares the Intune equivalent, shows you the result, and keeps track of what is really done.</p></div>
-    <div class="px-cols">
-      <div>
-        <h3>Convert your objects</h3>
-        <ul>
-          <li>Apps: simple MSI apps map automatically. The others are rebuilt as Win32 apps with detection rules, requirements, dependencies and return codes.</li>
-          <li>GPO: firewall and Defender settings map to Device CSP settings, custom OMA-URI is supported, and every source setting gets a recorded decision.</li>
-          <li>Baselines: simple registry baselines map automatically. The others become detection and remediation scripts.</li>
-          <li>Collections: static or dynamic device groups, with rules you review.</li>
-          <li>Task sequences: step-by-step mapping to Autopilot, with credentials redacted on import.</li>
-        </ul>
-      </div>
-      <div>
-        <h3>Plan and prove the pilot</h3>
-        <ul>
-          <li>Waves with an owner, a target date and a pilot group, and a five-point checklist before the pilot starts.</li>
-          <li>Pilot validation needs a written note. Device results from Intune are refreshed on request and never validate the pilot for you.</li>
-          <li>Retire an object with an owner-agreement note. Progress counts validated objects and documented retirements separately.</li>
-          <li>Search, filter, due dates and owner summaries across the whole inventory.</li>
-        </ul>
-      </div>
-    </div>
+    <div class="px-head"><h2>Everything you have in Configuration Manager, in one inventory</h2><p>SCCM Exit does not just copy objects. It prepares the Intune equivalent, shows you the result, and keeps track of what is really done. Anything without a safe equivalent is flagged, never guessed.</p></div>
+    <ul class="sx-objs">
+      <li><span class="sx-objs__k">Apps</span><p>Simple MSI apps map automatically. The others are rebuilt as Win32 apps with detection rules, requirements, dependencies and return codes.</p></li>
+      <li><span class="sx-objs__k">GPO</span><p>Every source setting gets a recorded decision. Firewall and Defender settings become Device CSP settings, the rest can use a custom OMA-URI.</p></li>
+      <li><span class="sx-objs__k">Baselines</span><p>Simple registry baselines map automatically. The others become detection and remediation scripts.</p></li>
+      <li><span class="sx-objs__k">Collections</span><p>Static or dynamic device groups. You review each rule, and rules that cannot be translated safely are rejected.</p></li>
+      <li><span class="sx-objs__k">Task sequences</span><p>Step-by-step mapping to Autopilot, the Enrollment Status Page and Device Preparation, with credentials redacted on import.</p></li>
+      <li><span class="sx-objs__k">Pilot and waves</span><p>A five-point checklist before the pilot, validation with a written note, and progress that counts validated objects and retirements separately.</p></li>
+    </ul>
   </div>
 </section>
 
-<section class="px-sec" id="gpo">
-  <div class="wrap">
-    <div class="px-head"><h2>Migrate GPO to Intune, setting by setting</h2><p>Years of group policies do not move in one click. SCCM Exit lists every source setting, converts what has a safe Intune equivalent, and shows you the rest.</p></div>
-    <div class="px-cols">
-      <div>
-        <h3>What it converts</h3>
-        <ul>
-          <li>Import GPO files, or scan, and keep every policy in the same inventory as your apps.</li>
-          <li>Firewall and Defender settings become Device CSP settings, from a verified catalog.</li>
-          <li>Anything else can be rebuilt with a custom OMA-URI.</li>
-        </ul>
-      </div>
-      <div>
-        <h3>What you control</h3>
-        <ul>
-          <li>Every source setting gets a recorded decision: migrate, rebuild or retire.</li>
-          <li>Inheritance and scope are reviewed before anything is published.</li>
-          <li>Settings with no safe equivalent stay manual and are flagged, never guessed.</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="px-who" id="who">
+<section class="px-who px-who--light" id="who">
   <div class="wrap">
     <h2>Built for the two people who own the migration</h2>
     <div class="px-who__grid">
@@ -209,9 +172,12 @@ permalink: /solutions/sccm-exit/
   <div class="wrap">
     <h2>Nothing changes without your approval</h2>
     <div class="px-band__grid">
-      <div><h3>Review before publishing</h3><p>You read every generated file, approve that exact version, then publish.</p></div>
+      <div><h3>Review before publishing</h3><p>You read every generated file, approve that exact version, then publish. A changed source cancels the old approval.</p></div>
       <div><h3>Source objects stay untouched</h3><p>SCCM Exit never deletes or modifies source objects. Retiring an item only records the decision.</p></div>
-      <div><h3>Revise, roll back, restore</h3><p>Published items can be revised or rolled back. Verified backups are built in.</p></div>
+      <div><h3>Revise, roll back, restore</h3><p>Every revision is kept, an undo is reviewed before it runs, and verified backups restore after a preview.</p></div>
+      <div><h3>Safe publishing</h3><p>Dependencies publish first, every file is checked with SHA-256, and interrupted Win32 uploads resume.</p></div>
+      <div><h3>Roles</h3><p>Read, Write and Admin roles decide who can view, prepare or publish.</p></div>
+      <div><h3>Audit and reports</h3><p>Export an audit CSV, prepared ZIP bundles and executive reports. Declared savings stay apart from real results.</p></div>
     </div>
   </div>
 </section>
@@ -230,32 +196,23 @@ permalink: /solutions/sccm-exit/
   </div>
 </section>
 
-<section class="px-sec" id="control">
-  <div class="wrap">
-    <div class="px-head"><h2>Built to publish to Intune safely</h2></div>
-    <div class="px-cols">
-      <div>
-        <h3>Publishing</h3>
-        <ul>
-          <li>Win32 apps upload to Intune with checkpoints, so an interrupted upload can resume.</li>
-          <li>SCCM collections become static or dynamic device groups. Dynamic rules are reviewed, and unsupported rules are rejected, never guessed.</li>
-          <li>App dependencies are published before the apps that need them.</li>
-          <li>Every file is checked, including its SHA-256, before publication or export.</li>
-          <li>Autopilot profiles, the Enrollment Status Page and Device Preparation policies publish with their group assignments.</li>
-        </ul>
-      </div>
-      <div>
-        <h3>Control and audit</h3>
-        <ul>
-          <li>Read, Write and Admin roles decide who can view, prepare or publish.</li>
-          <li>Verified backups, scheduled backups, and restore after a preview.</li>
-          <li>Export the source inventory, an audit CSV, prepared ZIP bundles and executive reports.</li>
-          <li>Every revision is kept, and an undo is reviewed before it runs.</li>
-          <li>Existing assignments to another pilot group are never replaced.</li>
-          <li>An incomplete scan keeps the objects already found, and a changed source cancels the old approval.</li>
-          <li>Executive reports use the savings you declare, kept apart from real results.</li>
-        </ul>
-      </div>
+<section class="px-sec" id="builder">
+  <div class="wrap sx-builder">
+    <picture>
+      <source srcset="{{ '/assets/img/mehdi.webp' | relative_url }}" type="image/webp">
+      <img src="{{ '/assets/img/mehdi.png' | relative_url }}" alt="Mehdi Fatouaki, creator of SCCM Exit" width="1023" height="1536" loading="lazy">
+    </picture>
+    <div>
+      <p class="px-eyebrow sx-eyebrow">Who built it</p>
+      <h2>Built by a consultant who runs these migrations</h2>
+      <p>I am Mehdi Fatouaki, a Modern Workplace consultant with 6 years on Intune and SCCM in large environments. I built SCCM Exit from what I needed on real projects.</p>
+      <ul>
+        <li>5,000+ devices upgraded to Windows 11 in 2 months with SCCM task sequences.</li>
+        <li>SCCM and Intune co-management, with Cloud Management Gateway and Connected Cache.</li>
+        <li>4,000 devices deployed with zero-touch Autopilot.</li>
+        <li>Microsoft Certified Trainer and Microsoft 365 Enterprise Administrator Expert.</li>
+      </ul>
+      <p><a href="{{ '/about/' | relative_url }}">More about me</a></p>
     </div>
   </div>
 </section>
@@ -263,7 +220,7 @@ permalink: /solutions/sccm-exit/
 <section class="px-sec" id="editions">
   <div class="wrap">
     <div class="px-head"><h2>Demo and Live</h2><p>Try the full workflow for free, then run it on your own environment.</p></div>
-    <div class="px-cols">
+    <div class="px-cols sx-eds">
       <div>
         <h3>Demo &middot; Free</h3>
         <ul>
@@ -318,6 +275,14 @@ permalink: /solutions/sccm-exit/
       <details>
         <summary>Does it handle OSD task sequences?</summary>
         <p>Yes. It analyzes a task sequence, maps each step to Autopilot, prepares the Autopilot profiles, the Enrollment Status Page and the Device Preparation policies, and publishes them with checkpoints.</p>
+      </details>
+      <details>
+        <summary>What do I need to run Live?</summary>
+        <p>One Windows host with SQL Server and HTTPS, Entra sign-in, and an Entra ID app registration with the Intune Graph permissions. The permissions are reviewed for your tenant.</p>
+      </details>
+      <details>
+        <summary>Who is behind SCCM Exit?</summary>
+        <p>SCCM Exit is built by Mehdi Fatouaki, a Modern Workplace consultant who has led SCCM and Intune projects in large environments. You talk to the person who builds the tool.</p>
       </details>
       <details>
         <summary>How is Live priced?</summary>

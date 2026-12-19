@@ -846,3 +846,26 @@ body.pd [id]{scroll-margin-top:76px}
 @media(max-width:700px){.post-cta{grid-template-columns:1fr;padding:26px}}
 [data-theme="dark"] .hm-product{background:var(--raised);border:1px solid var(--rule)}
 .hm-proof span{line-height:1.45;display:block;margin-top:4px}
+
+/* SCCM Exit page: object grid, builder, edition cards, light "who" */
+.sx-objs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.sx-objs li{background:var(--raised);border:1px solid var(--rule);border-radius:10px;padding:24px 26px}
+.sx-objs__k{display:inline-block;font:600 .8rem var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+.sx-objs p{margin:0;color:var(--muted);line-height:1.6}
+.px-band__grid{row-gap:36px}
+.px-who--light{background:transparent;color:var(--ink);padding-top:104px;padding-bottom:0}
+.px-who--light h2,.px-who--light h3{color:var(--ink)}
+.px-who--light ul{color:var(--muted)}
+.px-who--light .px-who__role{color:var(--accent)}
+.px-who--light .px-who__grid>div{background:var(--raised);border:1px solid var(--rule);border-radius:12px;padding:32px}
+.sx-builder{display:grid;grid-template-columns:260px minmax(0,1fr);gap:56px;align-items:center}
+.sx-builder img{display:block;width:100%;border-radius:12px;background:linear-gradient(#E6EEF7,#F5F8FC)}
+.sx-builder h2{margin:6px 0 14px;font-size:clamp(1.6rem,2.8vw,2.1rem);line-height:1.15}
+.sx-builder p{margin:0 0 14px;color:var(--muted);max-width:62ch}
+.sx-builder ul{margin:0 0 16px;padding-left:20px;color:var(--ink)}
+.sx-builder li{margin:0 0 6px}
+.pd .sx-eyebrow{color:var(--accent);margin:0}
+.sx-eds>div{background:var(--raised);border:1px solid var(--rule);border-radius:12px;padding:32px}
+.sx-eds>div:last-child{border:2px solid var(--accent)}
+@media(max-width:860px){.sx-objs{grid-template-columns:1fr}.sx-builder{grid-template-columns:1fr}.sx-builder picture{max-width:220px}}
+.pd .sx-eds>div:last-child .btn{background:var(--accent);border-color:var(--accent);color:#fff}
