@@ -40,6 +40,13 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"{{ '/' | absolute_url }}"},{"@type":"ListItem","position":2,"name":"Free apps","item":"{{ '/apps/' | absolute_url }}"},{"@type":"ListItem","position":3,"name":{{ page.app_name | jsonify }},"item":"{{ page.url | absolute_url }}"}]}
 </script>
+{% elsif page.product_name %}
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":{{ page.product_name | jsonify }},"description":{{ page_desc | strip_html | jsonify }},"applicationCategory":"BusinessApplication","applicationSubCategory":"Configuration Manager to Intune migration","operatingSystem":"Windows","image":"{{ og_path | absolute_url }}","url":"{{ page.url | absolute_url }}","author":{{ person_ld }}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"{{ '/' | absolute_url }}"},{"@type":"ListItem","position":2,"name":"Solutions","item":"{{ '/solutions/' | absolute_url }}"},{"@type":"ListItem","position":3,"name":{{ page.product_name | jsonify }},"item":"{{ page.url | absolute_url }}"}]}
+</script>
 {% elsif page.url contains '/tools/' %}
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebApplication","name":{{ page.title | jsonify }},"description":{{ page_desc | strip_html | jsonify }},"url":"{{ page.url | absolute_url }}","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"author":{{ person_ld }}}

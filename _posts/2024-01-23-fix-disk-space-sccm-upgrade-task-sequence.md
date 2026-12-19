@@ -5,6 +5,8 @@ title: "Free Disk Space Before a Windows Upgrade Task Sequence (SCCM)"
 date: 2024-01-23
 category: SCCM
 excerpt_text: "Add a disk space check and a conditional cleanup script to your SCCM upgrade task sequence, using the _TS_CRDISK variable."
+redirect_from:
+  - /2024/01/23/check-and-clean-disk-during-upgrade-ts/
 slug: fix-disk-space-sccm-upgrade-task-sequence
 ---
 

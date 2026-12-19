@@ -5,6 +5,8 @@ title: "Setting Up Microsoft Connected Cache (MCC) for Enterprise"
 date: 2026-03-26
 category: Intune
 excerpt_text: "Deploy Microsoft Connected Cache: hardware, installation, DHCP and Intune configuration, and troubleshooting."
+redirect_from:
+  - /2026/03/26/setting-up-microsoft-connected-cache-mcc-for-enterprise/
 slug: setting-up-microsoft-connected-cache-mcc-for-enterprise
 ---
 

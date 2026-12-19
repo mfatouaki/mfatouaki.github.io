@@ -4,6 +4,8 @@ title: "Intune Dynamic Group Query Cheat Sheet"
 date: 2024-01-23
 category: Intune
 excerpt_text: "A reference list of Entra ID dynamic group queries for devices, Autopilot and users."
+redirect_from:
+  - /2024/01/23/intune-dynamic-group-query-guide/
 slug: intune-dynamic-group-query-cheat-sheet
 last_modified_at: 2026-12-10
 ---
