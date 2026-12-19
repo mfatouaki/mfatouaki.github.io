@@ -18,6 +18,11 @@ permalink: /about/
         <li><b>MCT</b><span>Microsoft Certified Trainer</span></li>
       </ul>
       <p class="ab-cta"><a class="btn" href="mailto:contact@mehdifatouaki.com">Email me</a> <a class="btn btn--ghost" href="https://www.linkedin.com/in/mehdi-fatouaki/" rel="noopener">LinkedIn</a></p>
+      <ul class="certs ab-certs" aria-label="Microsoft certifications">
+        <li><img src="/assets/img/wp/2024/01/mct-program-badge-208pixel.png" alt="Microsoft Certified Trainer (MCT)" loading="lazy"></li>
+        <li><img src="/assets/img/wp/2024/01/image.png" alt="Microsoft Certified: Cybersecurity Architect Expert" loading="lazy"></li>
+        <li><img src="/assets/img/wp/2024/01/microsoft365-enterprise-adminstrator-expert-600x600-1.png" alt="Microsoft 365 Certified: Enterprise Administrator Expert" loading="lazy"></li>
+      </ul>
     </div>
     <div class="ab-side">
       <figure class="ab-photo">
@@ -26,11 +31,6 @@ permalink: /about/
           <img src="{{ '/assets/img/mehdi.jpg' | relative_url }}" alt="Portrait of Mehdi Fatouaki, Modern Workplace consultant" width="800" height="800" fetchpriority="high">
         </picture>
       </figure>
-      <ul class="certs ab-certs" aria-label="Microsoft certifications">
-        <li><img src="/assets/img/wp/2024/01/mct-program-badge-208pixel.png" alt="Microsoft Certified Trainer (MCT)" loading="lazy"></li>
-        <li><img src="/assets/img/wp/2024/01/image.png" alt="Microsoft Certified: Cybersecurity Architect Expert" loading="lazy"></li>
-        <li><img src="/assets/img/wp/2024/01/microsoft365-enterprise-adminstrator-expert-600x600-1.png" alt="Microsoft 365 Certified: Enterprise Administrator Expert" loading="lazy"></li>
-      </ul>
     </div>
   </div>
 </section>
