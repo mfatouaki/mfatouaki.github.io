@@ -1,0 +1,30 @@
+---
+layout: default
+title: Tools
+seo_title: "Free web tools for Intune admins"
+excerpt_text: "Free web tools for Intune admins: Reg to Remediation, Win32 detection script builder and IME log analyzer. They run in your browser and upload nothing."
+permalink: /tools/
+---
+<section class="px-hero px-hero--sm">
+  <div class="wrap">
+    <div class="px-hero__in">
+      <p class="px-eyebrow">Tools</p>
+      <h1>Free web tools for Intune admins</h1>
+      <p class="px-hero__lead">Small tools that run in your browser. Nothing is uploaded.</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap block">
+  <ol class="rows">
+    {% for t in site.data.tools %}
+    <li class="row">
+      <a href="{{ t.url | relative_url }}">
+        <h3 class="row__title"><span>{{ t.title }}</span></h3>
+        <p class="row__desc">{{ t.note }}</p>
+        <div class="row__meta"><span class="row__topic">{{ t.tags | join: ", " }}</span></div>
+      </a>
+    </li>
+    {% endfor %}
+  </ol>
+</section>

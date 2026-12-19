@@ -31,6 +31,22 @@ excerpt_text: "Practical guides, PowerShell scripts and free tools for Microsoft
   </div>
 </section>
 
+{% assign sx = site.data.solutions.first %}
+<section class="px-sec">
+  <div class="wrap px-rows">
+    <div class="px-row">
+      <div class="px-row__txt">
+        <p class="sl-status">{{ sx.status }}</p>
+        <h2>{{ sx.title }}</h2>
+        <p>{{ sx.lead }}</p>
+        <ul>{% for p in sx.points %}<li>{{ p }}</li>{% endfor %}</ul>
+        <p class="sl-more"><a href="{{ sx.url | relative_url }}">{{ sx.cta | default: "Learn more" }} <span aria-hidden="true">&rarr;</span></a></p>
+      </div>
+      <a class="px-frame" href="{{ sx.url | relative_url }}" tabindex="-1" aria-hidden="true"><img src="{{ sx.image | relative_url }}" alt="" width="1440" height="1000" loading="lazy"></a>
+    </div>
+  </div>
+</section>
+
 <section class="wrap block">
   <div class="block__head">
     <h2>Latest articles</h2>
