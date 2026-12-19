@@ -60,7 +60,7 @@ permalink: /about/
   <section class="ab-sec ab-end">
     <div class="ab-end__text">
       <h2 class="ab-big">Let's talk about your workplace.</h2>
-      <p>For work or technical questions, contact me. I publish what works in production on this blog: technical guides, scripts and troubleshooting notes from Intune, Entra ID, SCCM and Microsoft 365 security projects.</p>
+      <p>For work or technical questions, contact me. I publish what works in production on this blog: technical articles, scripts and troubleshooting notes from Intune, Entra ID, SCCM and Microsoft 365 security projects.</p>
     </div>
     <p class="ab-cta"><a class="btn" href="mailto:contact@mehdifatouaki.com">Email me</a> <a class="btn btn--ghost" href="https://www.linkedin.com/in/mehdi-fatouaki/" rel="noopener">LinkedIn</a></p>
   </section>

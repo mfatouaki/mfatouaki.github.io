@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Home
-excerpt_text: "Modern Workplace consultant for Microsoft Intune, Autopilot, SCCM and Microsoft 365 security. Practical guides, PowerShell scripts and free tools from real deployments."
+excerpt_text: "Modern Workplace consultant for Microsoft Intune, Autopilot, SCCM and Microsoft 365 security. Practical articles, PowerShell scripts and free tools from real deployments."
 ---
 {% assign posts = site.posts | sort: 'date' | reverse %}
 <section class="hm-hero">
@@ -10,10 +10,10 @@ excerpt_text: "Modern Workplace consultant for Microsoft Intune, Autopilot, SCCM
       <div>
         <p class="hm-eyebrow">Modern Workplace consultant · Intune · SCCM · M365 security</p>
         <h1>I help IT teams move to Intune and secure Microsoft&nbsp;365.</h1>
-        <p class="hm-lead">9 years in IT, 6 on Intune and SCCM in large environments. On this site I share what works in production: step-by-step guides, scripts and free tools.</p>
+        <p class="hm-lead">9 years in IT, 6 on Intune and SCCM in large environments. On this site I share what works in production: step-by-step articles, scripts and free tools.</p>
         <div class="hm-actions">
           <a class="btn" href="mailto:contact@mehdifatouaki.com?subject=Project">Work with me</a>
-          <a class="btn btn--ghost" href="{{ '/articles/' | relative_url }}">Read the guides</a>
+          <a class="btn btn--ghost" href="{{ '/articles/' | relative_url }}">Read the articles</a>
         </div>
       </div>
     </div>
@@ -30,14 +30,14 @@ excerpt_text: "Modern Workplace consultant for Microsoft Intune, Autopilot, SCCM
   <h2>How I can help</h2>
   <p class="hm-sub">From design (HLD, LLD, roadmap) to deployment and run. Freelance missions or project support.</p>
   <div class="hm-cards">
-    <article class="hm-card"><span class="hm-ico">01</span><h3>Intune and Autopilot</h3><p>Zero-touch Autopilot, Win32 apps, compliance, BitLocker, SCEP certificates and Windows Update for Business.</p><a href="{{ '/articles/' | relative_url }}#intune">Intune guides →</a></article>
+    <article class="hm-card"><span class="hm-ico">01</span><h3>Intune and Autopilot</h3><p>Zero-touch Autopilot, Win32 apps, compliance, BitLocker, SCEP certificates and Windows Update for Business.</p><a href="{{ '/articles/' | relative_url }}#intune">Intune articles →</a></article>
     <article class="hm-card"><span class="hm-ico">02</span><h3>SCCM to Intune</h3><p>Co-management, workload moves, Cloud Management Gateway and OSD task sequences mapped to Autopilot.</p><a href="{{ '/solutions/sccm-exit/' | relative_url }}">See SCCM Exit →</a></article>
-    <article class="hm-card"><span class="hm-ico">03</span><h3>Microsoft 365 security</h3><p>Conditional Access, MFA, PIM, Defender for Endpoint, Purview and CIS hardening.</p><a href="{{ '/articles/' | relative_url }}#security">Security guides →</a></article>
+    <article class="hm-card"><span class="hm-ico">03</span><h3>Microsoft 365 security</h3><p>Conditional Access, MFA, PIM, Defender for Endpoint, Purview and CIS hardening.</p><a href="{{ '/articles/' | relative_url }}#security">Security articles →</a></article>
   </div>
 </section>
 
 <section class="wrap hm-sec">
-  <div class="block__head"><h2>Latest guides</h2><a href="{{ '/articles/' | relative_url }}">All articles</a></div>
+  <div class="block__head"><h2>Latest articles</h2><a href="{{ '/articles/' | relative_url }}">All articles</a></div>
   <ol class="rows">
     {% for post in posts limit: 3 %}
     {% include post-stats.html html=post.content %}
