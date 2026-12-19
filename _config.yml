@@ -1,10 +1,10 @@
 title: Mehdi Fatouaki
-description: "Intune · Entra ID · Microsoft Purview · SCCM · Defender. Real-world guides and scripts for Modern Workplace and M365 security."
+description: "Intune · Entra ID · Microsoft Purview · SCCM · Defender. Real-world articles and scripts for Modern Workplace and M365 security."
 url: "https://mehdifatouaki.com"
 baseurl: ""
 author:
   name: Mehdi Fatouaki
-  bio: "Real-world guides on Intune, Entra ID, M365 security and endpoint management. Things I had to figure out myself."
+  bio: "Real-world articles on Intune, Entra ID, M365 security and endpoint management. Things I had to figure out myself."
 
 # Build
 markdown: kramdown

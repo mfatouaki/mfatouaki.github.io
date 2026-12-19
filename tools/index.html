@@ -15,16 +15,15 @@ permalink: /tools/
   </div>
 </section>
 
-<section class="wrap block">
-  <ol class="rows">
+<section class="wrap pg-body">
+  <ul class="pg-cards">
     {% for t in site.data.tools %}
-    <li class="row">
-      <a href="{{ t.url | relative_url }}">
-        <h3 class="row__title"><span>{{ t.title }}</span></h3>
-        <p class="row__desc">{{ t.note }}</p>
-        <div class="row__meta"><span class="row__topic">{{ t.tags | join: ", " }}</span></div>
-      </a>
-    </li>
+    <li><a href="{{ t.url | relative_url }}">
+      <span class="hm-tag">{{ t.tags | join: " · " }}</span>
+      <strong>{{ t.title }}</strong>
+      <span class="pg-cards__desc">{{ t.note }}</span>
+      <span class="pg-cards__go">Open the tool →</span>
+    </a></li>
     {% endfor %}
-  </ol>
+  </ul>
 </section>
