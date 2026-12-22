@@ -9,6 +9,7 @@ permalink: /solutions/sccm-exit/walkthrough/
 ---
 {% assign demo = '/solutions/sccm-exit/demo/' | relative_url %}
 <style>
+.x2-hero .x2-browser{max-height:none}
 .wt-video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#F5F8FC}
 .wt-chapters{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
 .wt-chapters button{width:100%;height:100%;text-align:left;background:#fff;border:1px solid var(--rule);border-radius:12px;padding:16px;font:600 .98rem/1.35 var(--body);color:var(--ink);cursor:pointer}
