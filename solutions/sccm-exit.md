@@ -195,6 +195,7 @@ permalink: /solutions/sccm-exit/
         <source src="{{ '/assets/video/sccm-exit-30s.mp4' | relative_url }}" type="video/mp4">
       </video>
     </div>
+    <p style="text-align:center;margin:28px 0 0"><a href="{{ '/solutions/sccm-exit/walkthrough/' | relative_url }}">Watch the full walkthrough (5 min) →</a></p>
   </div>
 </section>
 
