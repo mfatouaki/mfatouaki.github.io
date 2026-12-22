@@ -59,8 +59,6 @@ h1,h2,h3,h4{font-family:var(--display);font-weight:700;letter-spacing:-.025em;te
 .bar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--rule)}
 .bar__in{width:min(1120px,100% - 40px);margin-inline:auto;height:64px;display:flex;align-items:center;gap:28px}
 .brand{display:inline-flex;align-items:center;gap:11px;font-family:var(--display);font-weight:700;font-size:1.12rem;letter-spacing:-.02em;color:var(--ink);text-decoration:none}
-.brand__logo{width:32px;height:32px;border-radius:7px;display:block}
-[data-theme="dark"] .brand__logo{box-shadow:0 0 0 1px #3A4A5B}
 .nav{display:flex;gap:4px;margin-right:auto}
 .nav a{font-weight:500;font-size:.98rem;color:var(--muted);text-decoration:none;display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:4px}
 .nav a:hover{color:var(--ink)}
