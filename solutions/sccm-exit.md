@@ -1,4 +1,5 @@
 ---
+published: false
 layout: product
 title: "SCCM Exit"
 product_name: "SCCM Exit"

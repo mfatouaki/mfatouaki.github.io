@@ -1,4 +1,5 @@
 ---
+published: false
 layout: product
 title: "SCCM Exit: full walkthrough"
 product_name: "SCCM Exit"
