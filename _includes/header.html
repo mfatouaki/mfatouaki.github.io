@@ -4,7 +4,6 @@
     <nav class="nav" aria-label="Main">
       <a href="{{ '/articles/' | relative_url }}"{% if page.url == '/articles/' or page.layout == 'post' %} aria-current="page"{% endif %}>Articles</a>
       <a href="{{ '/apps/' | relative_url }}"{% if page.url contains '/apps/' or page.layout == 'project-doc' %} aria-current="page"{% endif %}>Free apps</a>
-      <a href="{{ '/solutions/' | relative_url }}"{% if page.url contains '/solutions/' %} aria-current="page"{% endif %}>Solutions</a>
       <a href="{{ '/about/' | relative_url }}"{% if page.url == '/about/' %} aria-current="page"{% endif %}>About</a>
     </nav>
     <div class="tools">
