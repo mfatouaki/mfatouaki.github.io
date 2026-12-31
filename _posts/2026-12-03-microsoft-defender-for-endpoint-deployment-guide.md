@@ -1,5 +1,5 @@
 ---
-thumb: "/assets/img/thumbs/defender-for-endpoint.svg"
+thumb: "/assets/img/thumbs/defender.webp"
 layout: post
 title: "Microsoft Defender for Endpoint: Deployment Guide"
 date: 2026-12-03

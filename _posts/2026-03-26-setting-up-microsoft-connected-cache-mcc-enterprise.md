@@ -1,5 +1,5 @@
 ---
-thumb: "/assets/img/thumbs/connected-cache.svg"
+thumb: "/assets/img/thumbs/connected-cache.webp"
 layout: post
 title: "Setting Up Microsoft Connected Cache (MCC) for Enterprise"
 date: 2026-03-26

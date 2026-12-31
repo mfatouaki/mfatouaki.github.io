@@ -1,5 +1,5 @@
 ---
-thumb: "/assets/img/thumbs/scep-ndes.svg"
+thumb: "/assets/img/thumbs/scep-ndes.webp"
 layout: post
 title: "SCEP with NDES and Intune: A Complete Setup Guide"
 date: 2026-12-11
