@@ -17,15 +17,7 @@ layout: default
     </div>
   </header>
 
-  <div class="post__layout">
-    <div class="post-body" id="post-body">
-      {{ content }}
-    </div>
-    <nav class="toc" id="toc" aria-label="On this page" hidden>
-      <h2>On this page</h2>
-      <ol id="toc-list"></ol>
-    </nav>
-  </div>
+  {% include post-content.html %}
 
   {% assign related = site.posts | where: "category", page.category | where_exp: "p", "p.url != page.url" %}
   {% if related.size > 0 %}

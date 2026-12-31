@@ -84,6 +84,7 @@
 
     var heads = $$('h2, h3', body);
     var list = $('#toc-list'), toc = $('#toc');
+    var mobileList = $('#toc-mobile-list'), mobileToc = $('#toc-mobile');
     if (heads.length > 2 && list) {
       heads.forEach(function (h, i) {
         if (!h.id) h.id = 'sec-' + i;
@@ -91,9 +92,21 @@
         if (h.tagName === 'H3') li.className = 'sub';
         var a = document.createElement('a'); a.href = '#' + h.id; var cl = h.cloneNode(true); $$('.anchor', cl).forEach(function (x) { x.remove(); }); a.textContent = cl.textContent.trim();
         li.appendChild(a); list.appendChild(li);
+        if (mobileList) {
+          if (!h.hasAttribute('tabindex')) h.tabIndex = -1;
+          mobileList.appendChild(li.cloneNode(true));
+        }
       });
       toc.hidden = false;
-      var links = $$('a', list);
+      if (mobileList && mobileToc) {
+        mobileToc.hidden = false;
+        mobileList.addEventListener('click', function (e) {
+          if (e.target.closest('a') && !e.defaultPrevented && e.button === 0 && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey) {
+            mobileToc.open = false;
+          }
+        });
+      }
+      var links = $$('#toc-list a, #toc-mobile-list a');
       if ('IntersectionObserver' in window) {
         var io = new IntersectionObserver(function (es) {
           es.forEach(function (e) {
