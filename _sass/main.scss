@@ -806,11 +806,12 @@ body.pd [id]{scroll-margin-top:76px}
 .hm-app img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:top;border-bottom:1px solid var(--rule)}
 .hm-app div{padding:24px 28px}
 .hm-app h3{margin:0 0 6px}.hm-app p{margin:0;color:var(--muted)}
-.hm-tools{list-style:none;margin:0;padding:0;display:grid;gap:12px}
-.hm-tools a{display:block;padding:18px 22px;border:1px solid var(--rule);border-radius:10px;text-decoration:none;color:var(--ink);background:var(--raised)}
-.hm-tools a:hover{border-color:var(--accent)}
+.hm-tools{list-style:none;margin:0;padding:0;align-self:start;border-top:1px solid var(--ink)}
+.hm-tools li{border-bottom:1px solid var(--rule)}
+.hm-tools a{display:block;padding:20px 12px;text-decoration:none;color:var(--ink)}
+.hm-tools a:hover{background:var(--raised)}
 .hm-tools strong{display:block}.hm-tools span{color:var(--muted);font-size:.95rem}
-.hm-tag{font:500 .78rem var(--mono);color:var(--accent);text-transform:uppercase;letter-spacing:.06em}
+.hm-tag{font:600 .9rem var(--body);color:var(--accent)}
 .hm-product{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;background:#0B141D;color:#E3EBF2;border-radius:14px;padding:56px;margin-top:88px}
 .hm-product h2{color:#fff;margin:8px 0 12px;font-size:2rem}
 .hm-product p{color:#A3B3C2;margin:0}
@@ -1043,19 +1044,6 @@ body:not(.pd) .px-hero:has(.px-hero__shot){border-bottom:0}
   .pg-hero--articles+.pg-body{padding-top:20px}
   .pg-hero--articles+.pg-body .index{gap:16px}
 }
-
-/* Home hero diagram */
-.hero__flow{display:none}
-@media(min-width:1000px){
-  .hero--solo .hero__in{grid-template-columns:minmax(0,1fr) 320px;gap:64px}
-  .hero--solo h1{white-space:normal;font-size:clamp(3rem,4.6vw,4.2rem)}
-  .hero__flow{display:block;width:100%;height:auto}
-}
-.hero__flow rect{fill:var(--raised);stroke:var(--rule)}
-.hero__flow .is-end{stroke:var(--accent);stroke-width:2}
-.hero__flow path{fill:none;stroke:var(--accent);stroke-width:2}
-.hero__flow text{fill:var(--ink);font-family:var(--body);font-size:16px;font-weight:600}
-.hero__flow .sub{fill:var(--muted);font-size:13px;font-weight:400}
 
 /* About: projects as a plain list */
 .ab-list{display:block;border-top:1px solid var(--ink)}
