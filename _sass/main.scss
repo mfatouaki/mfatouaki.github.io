@@ -76,7 +76,7 @@ h1,h2,h3,h4{font-family:var(--display);font-weight:700;letter-spacing:-.025em;te
 .nav .menu__list a:hover,.nav .menu__list a[aria-current="page"]{background:var(--soft);box-shadow:none}
 .nav .menu__list strong{font-weight:600}
 .tools{display:flex;gap:6px}
-@media (min-width:880px){.bar__in{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:16px}.brand{justify-self:start}.nav{margin:0}.tools{justify-self:end}}
+@media (min-width:761px){.bar__in{flex-wrap:wrap;height:auto;gap:8px;padding-block:10px 4px}.tools{margin-left:auto}.nav{order:3;flex:1 0 100%;justify-content:center;gap:24px;margin:0;border-top:1px solid var(--rule);padding-top:4px}}
 .tool{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 11px;border:1px solid var(--rule);background:transparent;color:var(--ink);border-radius:4px;font:500 .9rem var(--body);cursor:pointer}
 .tool:hover{border-color:var(--ink)}
 .tool__hint{color:var(--muted)}
@@ -1057,3 +1057,6 @@ body:not(.pd) .px-hero:has(.px-hero__shot){border-bottom:0}
 
 /* Smaller article thumbnails on phones */
 @media(max-width:760px){.rows .row__thumb{width:200px;max-width:100%;height:118px}}
+
+/* Two-line header offsets */
+@media (min-width:761px){.topics{top:136px}.toc{top:136px;max-height:calc(100vh - 160px)}.about__side{top:136px}.post-body h2,.post-body h3{scroll-margin-top:136px}}
