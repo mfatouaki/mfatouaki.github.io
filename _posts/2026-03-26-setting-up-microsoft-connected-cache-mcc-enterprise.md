@@ -1,5 +1,5 @@
 ---
-thumb: "/assets/img/wp/2026/03/image.png"
+thumb: "/assets/img/thumbs/connected-cache.svg"
 layout: post
 title: "Setting Up Microsoft Connected Cache (MCC) for Enterprise"
 date: 2026-03-26

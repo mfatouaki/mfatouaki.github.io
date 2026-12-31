@@ -1,5 +1,5 @@
 ---
-thumb: "/assets/img/wp/2024/01/image-5.png"
+thumb: "/assets/img/thumbs/automate-wim.svg"
 layout: post
 title: "Automate Scheduled Updates for WIM in SCCM"
 date: 2024-01-12

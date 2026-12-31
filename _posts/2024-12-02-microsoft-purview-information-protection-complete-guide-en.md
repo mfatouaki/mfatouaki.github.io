@@ -1,4 +1,5 @@
 ---
+thumb: "/assets/img/thumbs/purview.svg"
 layout: post
 title: "Microsoft Purview Information Protection: Complete Deployment Guide"
 date: 2024-12-02

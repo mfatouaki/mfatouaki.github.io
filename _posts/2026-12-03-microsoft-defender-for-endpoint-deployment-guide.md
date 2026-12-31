@@ -1,5 +1,5 @@
 ---
-thumb: "/assets/img/wp/2026/12/mde-ops-incident-details.png"
+thumb: "/assets/img/thumbs/defender-for-endpoint.svg"
 layout: post
 title: "Microsoft Defender for Endpoint: Deployment Guide"
 date: 2026-12-03

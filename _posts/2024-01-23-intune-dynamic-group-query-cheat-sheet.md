@@ -1,4 +1,5 @@
 ---
+thumb: "/assets/img/thumbs/dynamic-group.svg"
 layout: post
 title: "Intune Dynamic Group Query Cheat Sheet"
 date: 2024-01-23

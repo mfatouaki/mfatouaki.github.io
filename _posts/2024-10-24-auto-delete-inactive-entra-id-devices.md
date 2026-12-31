@@ -1,5 +1,5 @@
 ---
-thumb: "/assets/img/wp/2024/10/image-7.png"
+thumb: "/assets/img/thumbs/inactive-entra.svg"
 layout: post
 title: "Automatically Delete Inactive Devices from Microsoft Entra ID"
 date: 2024-10-24

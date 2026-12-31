@@ -1,5 +1,5 @@
 ---
-thumb: "/assets/img/wp/2026/03/image-10.png"
+thumb: "/assets/img/thumbs/bitlocker.svg"
 layout: post
 title: "Forcing a BitLocker PIN Prompt via Microsoft Intune"
 date: 2026-03-26

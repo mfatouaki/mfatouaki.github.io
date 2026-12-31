@@ -1,4 +1,5 @@
 ---
+thumb: "/assets/img/thumbs/backup-sccm.svg"
 layout: post
 title: "How to Back Up SCCM Task Sequences (with Dependencies)"
 date: 2024-01-12

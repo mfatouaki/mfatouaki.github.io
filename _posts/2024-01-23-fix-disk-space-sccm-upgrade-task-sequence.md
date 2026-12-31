@@ -1,5 +1,5 @@
 ---
-thumb: "/assets/img/wp/2024/01/2024-01-16_17h21_14.png"
+thumb: "/assets/img/thumbs/fix-disk-space.svg"
 layout: post
 title: "Free Disk Space Before a Windows Upgrade Task Sequence (SCCM)"
 date: 2024-01-23

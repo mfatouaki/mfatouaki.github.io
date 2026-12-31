@@ -97,8 +97,6 @@ h1,h2,h3,h4{font-family:var(--display);font-weight:700;letter-spacing:-.025em;te
 
 /* Home hero */
 .hero{position:relative;overflow:hidden;display:block;min-height:clamp(380px,56vh,500px);border-bottom:1px solid var(--rule)}
-.hero::before{content:"";position:absolute;right:-8%;top:50%;width:62%;aspect-ratio:1;transform:translateY(-50%);background:radial-gradient(closest-side,rgba(96,160,230,.22),rgba(96,160,230,.07) 55%,transparent 100%);pointer-events:none}
-[data-theme="light"] .hero::before,:root:not([data-theme="dark"]) .hero::before{background:radial-gradient(closest-side,rgba(60,120,200,.14),transparent 100%)}
 .hero__copy{position:relative;display:flex;flex-direction:column;justify-content:center;min-height:inherit;padding:72px 20px 72px max(20px,calc((100vw - 1120px)/2));max-width:calc(760px + max(20px,calc((100vw - 1120px)/2)))}
 .hero__in{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:72px;align-items:center}
 .hero h1{font-weight:760;font-size:clamp(2.4rem,4.4vw,3.9rem);line-height:1.08;letter-spacing:-.04em;margin:0 0 22px;max-width:none;text-wrap:balance}
@@ -1044,3 +1042,25 @@ body:not(.pd) .px-hero:has(.px-hero__shot){border-bottom:0}
   .pg-hero--articles+.pg-body{padding-top:20px}
   .pg-hero--articles+.pg-body .index{gap:16px}
 }
+
+/* Home hero diagram */
+.hero__flow{display:none}
+@media(min-width:1000px){
+  .hero--solo .hero__in{grid-template-columns:minmax(0,1fr) 320px;gap:64px}
+  .hero--solo h1{white-space:normal;font-size:clamp(3rem,4.6vw,4.2rem)}
+  .hero__flow{display:block;width:100%;height:auto}
+}
+.hero__flow rect{fill:var(--raised);stroke:var(--rule)}
+.hero__flow .is-end{stroke:var(--accent);stroke-width:2}
+.hero__flow path{fill:none;stroke:var(--accent);stroke-width:2}
+.hero__flow text{fill:var(--ink);font-family:var(--body);font-size:16px;font-weight:600}
+.hero__flow .sub{fill:var(--muted);font-size:13px;font-weight:400}
+
+/* About: projects as a plain list */
+.ab-list{display:block;border-top:1px solid var(--ink)}
+.ab-row{display:grid;grid-template-columns:260px minmax(0,1fr);gap:32px;padding:26px 0;border:0;border-bottom:1px solid var(--rule);border-radius:0;background:none}
+.ab-row h3,.ab-row p{margin:0}
+@media(max-width:860px){.ab-row{grid-template-columns:minmax(0,1fr);gap:8px}}
+
+/* Smaller article thumbnails on phones */
+@media(max-width:760px){.rows .row__thumb{width:200px;max-width:100%;height:118px}}

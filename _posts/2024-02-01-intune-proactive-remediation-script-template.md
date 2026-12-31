@@ -1,4 +1,5 @@
 ---
+thumb: "/assets/img/thumbs/remediation-script.svg"
 layout: post
 title: "Generate Intune Remediation Scripts from a .reg File"
 date: 2024-02-01

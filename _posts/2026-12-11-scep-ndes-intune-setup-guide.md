@@ -1,5 +1,5 @@
 ---
-thumb: "/assets/img/autopilot-entra-join/scep-flow.png"
+thumb: "/assets/img/thumbs/scep-ndes.svg"
 layout: post
 title: "SCEP with NDES and Intune: A Complete Setup Guide"
 date: 2026-12-11

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 260" width="440" height="260" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="24" font-weight="600">
+<rect width="440" height="260" fill="#F7F9F8"/>
+<rect x="40" y="16" width="360" height="60" rx="8" fill="#fff" stroke="#C5CFD6" stroke-width="2"/><text x="220" y="55" text-anchor="middle" fill="#12263A">Onboarding</text>
+<path d="M220 76v22M213 91l7 7 7-7" fill="none" stroke="#2B5A7E" stroke-width="3"/>
+<rect x="40" y="98" width="360" height="60" rx="8" fill="#fff" stroke="#C5CFD6" stroke-width="2"/><text x="220" y="137" text-anchor="middle" fill="#12263A">Security policies</text>
+<path d="M220 158v22M213 173l7 7 7-7" fill="none" stroke="#2B5A7E" stroke-width="3"/>
+<rect x="40" y="180" width="360" height="60" rx="8" fill="#fff" stroke="#2B5A7E" stroke-width="2"/><text x="220" y="219" text-anchor="middle" fill="#12263A">Daily operations</text>
+</svg>

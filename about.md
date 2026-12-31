@@ -15,7 +15,6 @@ permalink: /about/
       <ul class="ab-facts">
         <li><b>9 years</b><span>in IT</span></li>
         <li><b>6 years</b><span>on Intune and SCCM</span></li>
-        <li><b>MCT</b><span>Microsoft Certified Trainer</span></li>
       </ul>
       <p class="ab-cta"><a class="btn" href="mailto:contact@mehdifatouaki.com">Email me</a> <a class="btn btn--ghost" href="https://www.linkedin.com/in/mehdi-fatouaki/" rel="noopener">LinkedIn</a></p>
       <ul class="certs ab-certs" aria-label="Microsoft certifications">

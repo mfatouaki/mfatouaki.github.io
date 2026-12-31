@@ -1,5 +1,5 @@
 ---
-thumb: "/assets/img/wp/2024/10/image-13.png"
+thumb: "/assets/img/thumbs/compliance-report.svg"
 layout: post
 title: "Create a Windows Update Compliance Report for Intune"
 date: 2024-10-24
