@@ -8,7 +8,6 @@ permalink: /articles/
 {% assign posts = site.posts | sort: 'date' | reverse %}
 <section class="pg-hero pg-hero--articles">
   <div class="wrap">
-    <p class="hm-eyebrow">{{ posts.size }} articles</p>
     <h1>Articles from real deployments</h1>
     <p class="pg-lead">Step-by-step articles and PowerShell scripts for Intune, Entra ID, SCCM, Defender and Purview. Filter by topic or press <kbd>/</kbd> to search.</p>
   </div>
@@ -18,11 +17,10 @@ permalink: /articles/
   <div class="index">
     <div class="topics" role="group" aria-label="Filter by topic">
       <h2>Topics</h2>
-      <button class="topic" type="button" data-topic="all" aria-pressed="true">All <span>{{ posts.size }}</span></button>
+      <button class="topic" type="button" data-topic="all" aria-pressed="true">All</button>
       {% assign cats = posts | map: 'category' | uniq | sort %}
       {% for c in cats %}
-        {% assign n = 0 %}{% for p in posts %}{% if p.category == c %}{% assign n = n | plus: 1 %}{% endif %}{% endfor %}
-        <button class="topic" type="button" data-topic="{{ c | slugify }}" aria-pressed="false">{{ c }} <span>{{ n }}</span></button>
+        <button class="topic" type="button" data-topic="{{ c | slugify }}" aria-pressed="false">{{ c }}</button>
       {% endfor %}
     </div>
 
