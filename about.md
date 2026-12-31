@@ -8,14 +8,9 @@ permalink: /about/
 <section class="pg-hero ab-hero">
   <div class="wrap ab-hero__in">
     <div class="ab-intro">
-      <p class="hm-eyebrow">About</p>
       <h1>Mehdi Fatouaki</h1>
       <p class="ab-role">Modern Workplace consultant · Intune · SCCM · Microsoft 365 security</p>
       <p class="pg-lead">I have 9 years in IT, and the last 6 on Intune and SCCM in large environments. I work from design (HLD, LLD, roadmap) to deployment and run.</p>
-      <ul class="ab-facts">
-        <li><b>9 years</b><span>in IT</span></li>
-        <li><b>6 years</b><span>on Intune and SCCM</span></li>
-      </ul>
       <p class="ab-cta"><a class="btn" href="mailto:contact@mehdifatouaki.com">Email me</a> <a class="btn btn--ghost" href="https://www.linkedin.com/in/mehdi-fatouaki/" rel="noopener">LinkedIn</a></p>
       <ul class="certs ab-certs" aria-label="Microsoft certifications">
         <li><img src="/assets/img/wp/2024/01/mct-program-badge-208pixel.png" alt="Microsoft Certified Trainer (MCT)" loading="lazy" width="44" height="44"></li>
