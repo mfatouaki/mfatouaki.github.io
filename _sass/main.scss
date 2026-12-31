@@ -544,8 +544,11 @@ h1,h2,h3,h4{font-family:var(--display);font-weight:700;letter-spacing:-.025em;te
   .bar__in{flex-wrap:wrap;height:auto;row-gap:2px;gap:8px;padding-block:8px 4px}
   .brand{order:1}
   .tools{order:2;margin-left:auto}
-  .tool--ico{display:none}
   .tool--search{padding:0;width:44px;justify-content:center}
+  .tools{gap:4px}
+  .tools .tool{padding:0;width:40px;justify-content:center}
+  .brand{font-size:1rem}
+  @media (max-width:350px){.tools{gap:2px}.tools .tool{width:34px}}
   .tool__hint{display:none}
   .nav{order:3;flex:1 0 100%;margin-right:0;justify-content:space-between;border-top:1px solid var(--rule);padding-top:4px}
   .nav a{flex:1 1 0;justify-content:center;text-align:center;padding:0 4px;font-size:.92rem}
