@@ -76,6 +76,7 @@ h1,h2,h3,h4{font-family:var(--display);font-weight:700;letter-spacing:-.025em;te
 .nav .menu__list a:hover,.nav .menu__list a[aria-current="page"]{background:var(--soft);box-shadow:none}
 .nav .menu__list strong{font-weight:600}
 .tools{display:flex;gap:6px}
+@media (min-width:880px){.bar__in{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:16px}.brand{justify-self:start}.nav{margin:0}.tools{justify-self:end}}
 .tool{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 11px;border:1px solid var(--rule);background:transparent;color:var(--ink);border-radius:4px;font:500 .9rem var(--body);cursor:pointer}
 .tool:hover{border-color:var(--ink)}
 .tool__hint{color:var(--muted)}
