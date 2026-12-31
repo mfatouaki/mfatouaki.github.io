@@ -51,7 +51,7 @@ excerpt_text: "Modern Workplace consultant for Microsoft Intune, Autopilot, SCCM
   <p class="hm-sub">Built from real projects. Free to use. The web tools run in your browser and upload nothing.</p>
   <div class="hm-split">
     {% assign app = site.data.apps[0] %}
-    <a class="hm-app" href="{{ app.url | relative_url }}" style="text-decoration:none;color:inherit"><img src="{{ app.image | relative_url }}" alt=""><div><span class="hm-tag">Free app · {{ app.status }}</span><h3>{{ app.title }}</h3><p>{{ app.lead }}</p></div></a>
+    <a class="hm-app" href="{{ app.url | relative_url }}" style="text-decoration:none;color:inherit"><img src="{{ app.image | relative_url }}" alt="" width="1600" height="900" loading="lazy"><div><span class="hm-tag">Free app · {{ app.status }}</span><h3>{{ app.title }}</h3><p>{{ app.lead }}</p></div></a>
     <ul class="hm-tools">
       {% for t in site.data.tools %}<li><a href="{{ t.url | relative_url }}"><span class="hm-tag">Web tool</span><strong>{{ t.title }}</strong><span>{{ t.note }}</span></a></li>{% endfor %}
     </ul>

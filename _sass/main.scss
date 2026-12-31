@@ -38,6 +38,7 @@ html{color-scheme:light}
 [data-topic="windows"]{--tc:var(--c-windows)}
 
 *{box-sizing:border-box}
+a,button,summary{touch-action:manipulation}
 [hidden]{display:none!important}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:clip}
 body{margin:0;overflow-x:clip;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:1.0625rem;line-height:1.7;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
@@ -467,7 +468,7 @@ h1,h2,h3,h4{font-family:var(--display);font-weight:700;letter-spacing:-.025em;te
 .search__results a:hover,.search__results a.sel{background:var(--ink);color:var(--paper)}
 .search__results a:hover small,.search__results a.sel small{color:var(--paper);opacity:.8}
 .search__empty{margin:0;padding:18px 20px;color:var(--muted)}
-.lightbox{position:fixed;inset:0;z-index:60;background:rgba(7,13,20,.92);display:flex;align-items:center;justify-content:center;padding:20px;cursor:zoom-out}
+.lightbox{position:fixed;inset:0;z-index:60;background:rgba(7,13,20,.92);display:flex;align-items:center;justify-content:center;padding:20px;cursor:zoom-out;overflow:auto;overscroll-behavior:contain}
 .lightbox img{max-width:100%;max-height:100%;border-radius:6px;margin:0;border:0;cursor:zoom-out}
 
 /* One entrance: the cables on the patch panel plug in, one after another */
@@ -802,7 +803,7 @@ body.pd [id]{scroll-margin-top:76px}
 .hm-ico{width:40px;height:40px;border-radius:8px;display:grid;place-items:center;background:var(--soft);color:var(--accent);font:600 .9rem var(--mono)}
 .hm-split{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .hm-app{display:grid;grid-template-columns:1fr;gap:0;background:var(--raised);border:1px solid var(--rule);border-radius:10px;overflow:hidden}
-.hm-app img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;object-position:top;border-bottom:1px solid var(--rule)}
+.hm-app img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:top;border-bottom:1px solid var(--rule)}
 .hm-app div{padding:24px 28px}
 .hm-app h3{margin:0 0 6px}.hm-app p{margin:0;color:var(--muted)}
 .hm-tools{list-style:none;margin:0;padding:0;display:grid;gap:12px}
