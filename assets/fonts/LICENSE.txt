@@ -1,5 +1,5 @@
 Fonts in this folder are open source (SIL Open Font License 1.1):
 - Bricolage Grotesque, (c) 2022 The Bricolage Grotesque Project Authors
 - IBM Plex Mono, (c) IBM Corp.
-- Source Sans 3, (c) Adobe.
+- Inter, (c) The Inter Project Authors.
 License text: https://openfontlicense.org/
